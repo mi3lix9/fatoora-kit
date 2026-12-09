@@ -61,6 +61,8 @@ const BODY_EXCERPT = 1000
 interface Raw {
   readonly status: number
   readonly text: string
+  /** Clearance call only: the client followed a redirect, so a possible 303 was hidden from us. */
+  readonly redirected?: boolean
 }
 
 /** What an endpoint is, for error messages and fix hints. */
@@ -171,13 +173,11 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         if (input.otp !== undefined) request = HttpClientRequest.setHeader(request, "OTP", input.otp)
         if (input.clearance === true) request = HttpClientRequest.setHeader(request, "Clearance-Status", "1")
 
-        // FATOORA only redirects (303) when clearance is switched off. `Zatca.defaultHttp` uses
-        // `redirect: "manual"` so the 303 arrives as is. A client that follows redirects re-issues the
-        // clearance request as a GET elsewhere: on the clearance call only, a response from another URL
-        // (both serialized, so `HTTP://` or `:443` in `baseUrl` don't count) that is not a FATOORA answer
-        // is that followed 303. A 307/308 path move answered by FATOORA itself is kept as is.
-        // The URL is compared with the request as actually sent (`response.request`, after any client
-        // middleware such as an added query parameter), and outage statuses are never reinterpreted.
+        // FATOORA only redirects (303) when clearance is switched off, and `clear` needs to see that 303 to fall
+        // back to reporting: `Zatca.defaultHttp` uses `redirect: "manual"`. A client that follows redirects hides
+        // it, so on the clearance call a response from another URL than the request as sent (after client
+        // middleware), with no FATOORA answer in the body and no outage status, is flagged and `clear` fails
+        // loudly instead of guessing. A 307/308 path move answered by FATOORA itself still works.
         const followedRedirect = (response: HttpClientResponse.HttpClientResponse, text: string): boolean => {
           if (input.clearance !== true || response.url === "") return false
           if (response.status === 408 || response.status === 429 || response.status >= 500) return false
@@ -191,10 +191,10 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         }
         return http.execute(request).pipe(
           Effect.flatMap((response) =>
-            Effect.map(response.text, (text): Raw => ({
-              status: followedRedirect(response, text) ? 303 : response.status,
-              text
-            }))
+            Effect.map(response.text, (text): Raw =>
+              followedRedirect(response, text)
+                ? { status: response.status, text, redirected: true }
+                : { status: response.status, text })
           ),
           Effect.timeoutOrElse({
             duration: timeout,
@@ -313,7 +313,10 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         const body = duplicate
           ? Effect.orElseSucceed(parse(op, raw, WireInvoiceBody), (): typeof WireInvoiceBody.Type => ({}))
           : parse(op, raw, WireInvoiceBody)
-        return Effect.map(body, (b): InvoiceResponse => {
+        return Effect.flatMap(body, (b): Effect.Effect<InvoiceResponse, UnexpectedResponse> => {
+          if (op === OPS.clear && !duplicate && b.clearanceStatus == null && b.validationResults == null) {
+            return Effect.fail(unexpected(op, raw, "the answer has neither clearanceStatus nor validationResults, so the invoice may not be cleared"))
+          }
           const results = b.validationResults
           const errors = issues(results?.errorMessages, "error")
           const warnings = issues(results?.warningMessages, "warning")
@@ -324,13 +327,13 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
             errors
           }
           const clearedXml = b.clearedInvoice == null ? Option.none() : decodeBase64(b.clearedInvoice)
-          return {
+          return Effect.succeed({
             httpStatus: raw.status,
             validation,
             ...(b.reportingStatus == null ? {} : { reportingStatus: b.reportingStatus }),
             ...(b.clearanceStatus == null ? {} : { clearanceStatus: b.clearanceStatus }),
             ...(Option.isSome(clearedXml) ? { clearedXml: clearedXml.value } : {})
-          }
+          })
         })
       }
 
@@ -384,7 +387,13 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
           clearance: true
         }).pipe(
           Effect.flatMap((raw) =>
-            clearanceOff(raw, parseAny(raw))
+            raw.redirected === true
+              ? Effect.fail(unexpected(
+                OPS.clear,
+                raw,
+                "the HttpClient followed a redirect, which hides FATOORA's 303 (clearance switched off). Use Zatca.defaultHttp or a fetch client with RequestInit { redirect: \"manual\" }"
+              ))
+              : clearanceOff(raw, parseAny(raw))
               ? Effect.logWarning("FATOORA clearance is switched off: submitting the standard invoice through the reporting API").pipe(
                 Effect.andThen(reportOnce(auth, input))
               )
@@ -409,7 +418,8 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
 /**
  * The FATOORA API over `HttpClient` with a 30 s timeout and no retry.
  * Needs `ZatcaEnv` and an `HttpClient`: `Zatca.defaultHttp`, or your own client with its own options
- * (proxy, headers). The 303 clearance fallback works either way: with `redirect: "manual"` the 303 is
- * seen directly, and a followed redirect is detected by the response URL.
+ * (proxy, headers) and `redirect: "manual"` (a fetch `RequestInit`). The 303 clearance fallback needs to see
+ * the 303: with a client that follows redirects, a clearance answer from a followed redirect fails with
+ * `UnexpectedResponse` instead (never a guess), and `HttpClient.followRedirects` must not wrap the client.
  */
 export const layer: Layer.Layer<Fatoora, never, ZatcaEnv | HttpClient.HttpClient> = layerWith()

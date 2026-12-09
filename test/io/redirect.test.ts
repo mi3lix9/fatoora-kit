@@ -22,7 +22,7 @@ const invoice = { invoiceHash: "aGFzaA==", uuid: "3cf5ee18-ee25-44ea-a444-2c37ba
 /** A local FATOORA with clearance off: 303 on clearance (Location points at /moved), 200 on reporting. */
 const withServer = <A, E, R>(
   use: (input: { readonly baseUrl: string; readonly hits: Array<string> }) => Effect.Effect<A, E, R>,
-  mode: "clearance-off" | "clearance-on" | "moved-308" | "outage-503" = "clearance-off"
+  mode: "clearance-off" | "clearance-on" | "moved-308" | "moved-308-gateway" | "outage-503" | "moved-json" = "clearance-off"
 ) =>
   Effect.acquireUseRelease(
     Effect.promise(
@@ -32,14 +32,20 @@ const withServer = <A, E, R>(
           const server = createServer((req, res) => {
             hits.push(`${req.method} ${req.url}`)
             req.resume()
-            if (mode === "moved-308" && req.url?.startsWith("/old/")) {
+            if (mode === "moved-json" && req.url === "/moved") {
+              res.writeHead(200, { "Content-Type": "application/json" }).end("{}")
+            } else if (mode === "moved-308-gateway" && req.url?.startsWith("/old/")) {
+              res.writeHead(308, { Location: req.url.replace("/old/", "/api/") }).end()
+            } else if (mode === "moved-308-gateway") {
+              res.writeHead(404, { "Content-Type": "application/json" }).end('{"httpCode":"404","httpMessage":"Not Found","moreInformation":"The requested URL was not found on this server"}')
+            } else if (mode === "moved-308" && req.url?.startsWith("/old/")) {
               res.writeHead(308, { Location: req.url.replace("/old/", "/api/") }).end()
             } else if (mode === "outage-503" && req.url?.includes("/invoices/clearance/single")) {
               res.writeHead(503, { "Content-Type": "text/html" }).end("<html>Service Unavailable</html>")
             } else if (req.url?.includes("/invoices/reporting/single") && mode === "outage-503") {
               res.writeHead(400, { "Content-Type": "application/json" }).end('{"errors":[{"code":"invalid-invoice-type","message":"not a simplified document"}]}')
             } else if (req.url?.endsWith("/invoices/clearance/single")) {
-              if (mode === "clearance-off") res.writeHead(303, { Location: "/moved" }).end()
+              if (mode === "clearance-off" || mode === "moved-json") res.writeHead(303, { Location: "/moved" }).end()
               else res.writeHead(200, { "Content-Type": "application/json" }).end(cleared)
             } else if (req.url?.endsWith("/invoices/reporting/single")) {
               res.writeHead(200, { "Content-Type": "application/json" }).end(reported)
@@ -70,14 +76,29 @@ describe("clearance switched off (303) over real HTTP", () => {
       })
     ))
 
-  it.effect("a client that follows redirects: the followed GET is detected by its URL and the layer reports instead", () =>
+  it.effect("a client that follows redirects hides the 303: clear fails loudly and never reports", () =>
     withServer(({ baseUrl, hits }) =>
       Effect.gen(function*() {
-        const response = yield* clearWith(FetchHttpClient.layer, baseUrl)
-        assert.deepStrictEqual(hits, ["POST /api/invoices/clearance/single", "GET /moved", "POST /api/invoices/reporting/single"])
-        assert.strictEqual(response.reportingStatus, "REPORTED")
+        const failure = yield* clearWith(FetchHttpClient.layer, baseUrl).pipe(Effect.flip)
+        assert.strictEqual(failure._tag, "UnexpectedResponse")
+        assert.include(failure.message, "redirect")
+        assert.deepStrictEqual(hits, ["POST /api/invoices/clearance/single", "GET /moved"])
       })
     ))
+
+  it.effect("HttpClient.followRedirects: a verdict-less 2xx after the followed 303 is UnexpectedResponse, not a silent success", () =>
+    withServer(({ baseUrl, hits }) =>
+      Effect.gen(function*() {
+        const http = Layer.effect(
+          HttpClient.HttpClient,
+          Effect.gen(function*() {
+            return HttpClient.followRedirects(yield* HttpClient.HttpClient)
+          })
+        ).pipe(Layer.provide(defaultHttp))
+        const failure = yield* clearWith(http, baseUrl).pipe(Effect.flip)
+        assert.strictEqual(failure._tag, "UnexpectedResponse")
+        assert.notInclude(hits, "POST /api/invoices/reporting/single")
+      }), "moved-json"))
 
   it.effect("RequestInit given to the client's own layer (proxy, headers) still reaches fetch", () =>
     withServer(({ baseUrl, hits }) =>
@@ -143,5 +164,13 @@ describe("clearance switched off (303) over real HTTP", () => {
             assert.deepStrictEqual(hits, ["POST /api/invoices/clearance/single?tenant=acme"])
           }
         }), "outage-503"))
+
+    it.effect("a following client behind a 308 never reports a standard invoice on a gateway 404", () =>
+      withServer(({ baseUrl, hits }) =>
+        Effect.gen(function*() {
+          const failure = yield* fatoora(FetchHttpClient.layer, baseUrl.replace("/api", "/old"))((f) => f.clear({ auth, invoice })).pipe(Effect.flip)
+          assert.notStrictEqual(failure._tag, "InvoiceRejected")
+          assert.isFalse(hits.some((h) => h.includes("/reporting/")))
+        }), "moved-308-gateway"))
   })
 })

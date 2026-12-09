@@ -54,7 +54,7 @@ Forget `ZatcaEnv` and the program does not compile. `ZatcaEnv` is read when the 
 |---|---|---|
 | `EgsStore` | `layerMemory` | `layerFile({ dir, encryptionKey })`, `layerSql()`, your own (prove it with `conformance`) |
 | `Signer` | `layerLocal` | `Signer.make(kms)`: the key never leaves the vault |
-| `Fatoora` | `Fatoora.layer` (fetch, redirects left to the client so a 303 "clearance off" reaches it) | `Fatoora.layerWith({ retry })`, `ZatcaTest.fatoora()`, your proxy |
+| `Fatoora` | `Fatoora.layer` over `Zatca.defaultHttp` (fetch with `redirect: "manual"`, so a 303 "clearance off" reaches it) | `Fatoora.layerWith({ retry })`, `ZatcaTest.fatoora()`, your own client (keep `redirect: "manual"`; a followed redirect on clearance fails with `UnexpectedResponse`) |
 | `Outbox` | none | `Outbox.layerFile({ dir })` (survives restarts), `Outbox.layerSql()`, `Outbox.layerMemory` (lost on restart) |
 
 ## Your own storage (Promise API)
