@@ -18,7 +18,7 @@
  */
 import { Duration, Effect, Layer, Option, Schedule, Schema } from "effect"
 import { Base64 } from "effect/encoding"
-import { HttpClient, HttpClientRequest } from "effect/http"
+import { HttpClient, HttpClientRequest, type HttpClientResponse } from "effect/http"
 import {
   FatooraUnavailable,
   type FatooraError,
@@ -176,20 +176,23 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         // clearance request as a GET elsewhere: on the clearance call only, a response from another URL
         // (both serialized, so `HTTP://` or `:443` in `baseUrl` don't count) that is not a FATOORA answer
         // is that followed 303. A 307/308 path move answered by FATOORA itself is kept as is.
-        const requested = Option.map(HttpClientRequest.toUrl(request), (url) => {
-          url.hash = ""
-          return url.href
-        })
-        const followedRedirect = (responseUrl: string, text: string): boolean => {
-          if (input.clearance !== true || responseUrl === "" || Option.isNone(requested)) return false
-          if (responseUrl === requested.value) return false
+        // The URL is compared with the request as actually sent (`response.request`, after any client
+        // middleware such as an added query parameter), and outage statuses are never reinterpreted.
+        const followedRedirect = (response: HttpClientResponse.HttpClientResponse, text: string): boolean => {
+          if (input.clearance !== true || response.url === "") return false
+          if (response.status === 408 || response.status === 429 || response.status >= 500) return false
+          const sent = Option.map(HttpClientRequest.toUrl(response.request), (url) => {
+            url.hash = ""
+            return url.href
+          })
+          if (Option.isNone(sent) || response.url === sent.value) return false
           const body = parseAny({ status: 0, text })
           return body?.validationResults == null && body?.clearanceStatus == null && body?.reportingStatus == null
         }
         return http.execute(request).pipe(
           Effect.flatMap((response) =>
             Effect.map(response.text, (text): Raw => ({
-              status: followedRedirect(response.url, text) ? 303 : response.status,
+              status: followedRedirect(response, text) ? 303 : response.status,
               text
             }))
           ),

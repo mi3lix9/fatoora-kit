@@ -8,7 +8,7 @@ import type { AddressInfo } from "node:net"
 import { readFileSync } from "node:fs"
 import { assert, describe, it } from "@effect/vitest"
 import { Effect, Layer, Redacted } from "effect"
-import { FetchHttpClient } from "effect/http"
+import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"
 import { Fatoora } from "../../src/Fatoora.js"
 import * as FatooraLive from "../../src/Fatoora/index.js"
 import { defaultHttp } from "../../src/Zatca.js"
@@ -22,7 +22,7 @@ const invoice = { invoiceHash: "aGFzaA==", uuid: "3cf5ee18-ee25-44ea-a444-2c37ba
 /** A local FATOORA with clearance off: 303 on clearance (Location points at /moved), 200 on reporting. */
 const withServer = <A, E, R>(
   use: (input: { readonly baseUrl: string; readonly hits: Array<string> }) => Effect.Effect<A, E, R>,
-  mode: "clearance-off" | "clearance-on" | "moved-308" = "clearance-off"
+  mode: "clearance-off" | "clearance-on" | "moved-308" | "outage-503" = "clearance-off"
 ) =>
   Effect.acquireUseRelease(
     Effect.promise(
@@ -34,6 +34,10 @@ const withServer = <A, E, R>(
             req.resume()
             if (mode === "moved-308" && req.url?.startsWith("/old/")) {
               res.writeHead(308, { Location: req.url.replace("/old/", "/api/") }).end()
+            } else if (mode === "outage-503" && req.url?.includes("/invoices/clearance/single")) {
+              res.writeHead(503, { "Content-Type": "text/html" }).end("<html>Service Unavailable</html>")
+            } else if (req.url?.includes("/invoices/reporting/single") && mode === "outage-503") {
+              res.writeHead(400, { "Content-Type": "application/json" }).end('{"errors":[{"code":"invalid-invoice-type","message":"not a simplified document"}]}')
             } else if (req.url?.endsWith("/invoices/clearance/single")) {
               if (mode === "clearance-off") res.writeHead(303, { Location: "/moved" }).end()
               else res.writeHead(200, { "Content-Type": "application/json" }).end(cleared)
@@ -121,5 +125,23 @@ describe("clearance switched off (303) over real HTTP", () => {
           assert.strictEqual(c.clearanceStatus, "CLEARED")
           assert.deepStrictEqual(hits, ["POST /old/invoices/clearance/single", "POST /api/invoices/clearance/single"])
         }), "moved-308"))
+
+    it.effect("a client that rewrites the URL (added query) keeps a clearance 503 a retryable outage, one request", () =>
+      withServer(({ baseUrl, hits }) =>
+        Effect.gen(function*() {
+          for (const base of [defaultHttp, FetchHttpClient.layer]) {
+            hits.length = 0
+            const http = Layer.effect(
+              HttpClient.HttpClient,
+              Effect.gen(function*() {
+                const client = yield* HttpClient.HttpClient
+                return HttpClient.mapRequest(client, HttpClientRequest.setUrlParam("tenant", "acme"))
+              })
+            ).pipe(Layer.provide(base))
+            const failure = yield* fatoora(http, baseUrl)((f) => f.clear({ auth, invoice })).pipe(Effect.flip)
+            assert.strictEqual(failure._tag, "FatooraUnavailable")
+            assert.deepStrictEqual(hits, ["POST /api/invoices/clearance/single?tenant=acme"])
+          }
+        }), "outage-503"))
   })
 })
