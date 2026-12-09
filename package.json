@@ -1,5 +1,5 @@
 {
-  "name": "zatca-effect",
+  "name": "fatoora-kit",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -25,7 +25,7 @@
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
-  "description": "ZATCA (Saudi e-invoicing / FATOORA) SDK on Effect: invoices, signing, QR, PDF/A-3, onboarding, reporting and clearance",
+  "description": "Unofficial TypeScript SDK for ZATCA (FATOORA) e-invoicing: invoices, signing, QR, PDF/A-3, pre-submit validation, onboarding, reporting and clearance. Works with Effect or plain Promises.",
   "license": "MIT",
   "sideEffects": false,
   "exports": {
@@ -71,5 +71,17 @@
     "@effect/platform-node": {
       "optional": true
     }
-  }
+  },
+  "keywords": [
+    "zatca",
+    "fatoora",
+    "e-invoicing",
+    "einvoice",
+    "saudi",
+    "ksa",
+    "vat",
+    "ubl",
+    "pdf-a3",
+    "effect"
+  ]
 }

@@ -90,7 +90,7 @@ export interface Interface {
   readonly drain: <E, R>(options: DrainOptions<E, R>) => Effect.Effect<DrainResult, OutboxError, R>
 }
 
-export class Outbox extends Context.Service<Outbox, Interface>()("zatca-effect/Outbox") {}
+export class Outbox extends Context.Service<Outbox, Interface>()("fatoora-kit/Outbox") {}
 
 /** The four operations a storage backend provides. */
 export interface Backend {

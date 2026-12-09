@@ -32,4 +32,4 @@ export interface Interface {
   ) => Effect.Effect<A, E | EgsStoreError | EgsNotFound, R>
 }
 
-export class EgsStore extends Context.Service<EgsStore, Interface>()("zatca-effect/EgsStore") {}
+export class EgsStore extends Context.Service<EgsStore, Interface>()("fatoora-kit/EgsStore") {}

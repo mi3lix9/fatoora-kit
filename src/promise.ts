@@ -1,6 +1,6 @@
 /**
  * The Promise API: `await using zatca = await Zatca.create({ env: "sandbox" })`.
- * Same behavior and errors as `zatca-effect`; failures throw `ZatcaError`.
+ * Same behavior and errors as `fatoora-kit`; failures throw `ZatcaError`.
  */
 export { Zatca, ZatcaError, conformance } from "./Promise/index.js"
 export type {

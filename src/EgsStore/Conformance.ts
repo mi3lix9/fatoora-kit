@@ -43,7 +43,7 @@ const sampleRecord = (input: { readonly id: string; readonly vatNumber: string; 
         postalCode: "12211"
       }
     },
-    device: { solution: "zatca-effect", model: "conformance", serial: "1" },
+    device: { solution: "fatoora-kit", model: "conformance", serial: "1" },
     branch: { name: "Main", industry: "Retail" },
     issues: ["simplified"],
     key: { _tag: "Local", privateKeyPem: Redacted.make("-----BEGIN EC PRIVATE KEY-----\nconformance\n-----END EC PRIVATE KEY-----") },

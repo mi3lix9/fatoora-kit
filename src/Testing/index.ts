@@ -27,6 +27,9 @@ import { layerMemory as outboxMemory } from "../Outbox/Core.js"
 import type { Outbox as OutboxTag } from "../Outbox/Core.js"
 import { byName, ZatcaEnv } from "../ZatcaEnv.js"
 
+/** Kept from the package's old name: the SDK-verified goldens depend on these exact bytes. */
+const DEFAULT_SEED = "zatca-effect"
+
 export type { Call, Outcome }
 export { caPublicKey } from "./Ca.js"
 
@@ -45,7 +48,7 @@ export interface Options {
   readonly env?: Environment
   /** The frozen clock's start (ISO string, epoch millis or Date). Default `2026-12-09T09:00:00Z`. */
   readonly now?: string | number | Date
-  /** Seed of the deterministic `Random` (invoice UUIDs, key-independent). Default `"zatca-effect"`. */
+  /** Seed of the deterministic `Random` (invoice UUIDs, key-independent). Default: a fixed internal seed. */
   readonly seed?: string | number
   /** Another `EgsStore` layer (file, SQL) instead of memory. It must not need anything else: provide its dependencies first. */
   readonly store?: Layer.Layer<EgsStoreTag, any, never>
@@ -67,7 +70,7 @@ export class Control extends Context.Service<Control, {
   readonly script: (outcomes: ReadonlyArray<Outcome>) => Effect.Effect<void>
   /** Append outcomes for compliance invoice checks. */
   readonly scriptCompliance: (outcomes: ReadonlyArray<Outcome>) => Effect.Effect<void>
-}>()("zatca-effect/ZatcaTest/Control") {}
+}>()("fatoora-kit/ZatcaTest/Control") {}
 
 const DEFAULT_NOW = "2026-12-09T09:00:00Z"
 
@@ -159,13 +162,13 @@ const build = (options: Omit<Options, "outbox"> & { readonly outbox?: boolean })
   })
   return Layer.mergeAll(
     (options.store ?? Stores.layerMemory) as Layer.Layer<EgsStoreTag>,
-    seededSigner(options.seed ?? "zatca-effect"),
+    seededSigner(options.seed ?? DEFAULT_SEED),
     Layer.succeed(Fatoora, Fatoora.of(fake.service)),
     Layer.succeed(ZatcaEnv, byName[options.env ?? "sandbox"]),
     Layer.succeed(Control, control),
     options.outbox === true ? outboxMemory : (Layer.empty as unknown as Layer.Layer<OutboxTag>),
     Layer.succeed(Clock.Clock, time.clock),
-    Layer.succeed(Random.Random, makeRandom(options.seed ?? "zatca-effect"))
+    Layer.succeed(Random.Random, makeRandom(options.seed ?? DEFAULT_SEED))
   )
 }
 

@@ -32,7 +32,7 @@ const finish = async (doc: PDFDocument, src: Source, titleEn: string): Promise<U
     doc,
     {
       title: `${titleEn} ${src.info.number}`,
-      author: src.info.seller?.name ?? "zatca-effect",
+      author: src.info.seller?.name ?? "fatoora-kit",
       subject: `ZATCA e-invoice ${src.info.number}`,
       date: issueInstant(src.info),
       lang: "en"

@@ -1,9 +1,9 @@
 /**
- * zatca-effect: ZATCA (Saudi e-invoicing / FATOORA) on Effect.
+ * fatoora-kit: ZATCA (Saudi e-invoicing / FATOORA) on Effect.
  *
  * ```ts
  * import { Effect } from "effect"
- * import { Egs, Invoice, Zatca, ZatcaEnv } from "zatca-effect"
+ * import { Egs, Invoice, Zatca, ZatcaEnv } from "fatoora-kit"
  *
  * const program = Effect.gen(function* () {
  *   const egs = yield* Egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
@@ -18,8 +18,8 @@
  * ```
  *
  * Low-level pieces (`Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`)
- * are in `zatca-effect/advanced`, PDF/A-3 in `zatca-effect/pdf`, the Promise API
- * in `zatca-effect/promise` and test doubles in `zatca-effect/testing`.
+ * are in `fatoora-kit/advanced`, PDF/A-3 in `fatoora-kit/pdf`, the Promise API
+ * in `fatoora-kit/promise` and test doubles in `fatoora-kit/testing`.
  */
 export * as Egs from "./Egs/index.js"
 export * as Invoice from "./Invoice/index.js"

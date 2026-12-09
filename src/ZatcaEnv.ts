@@ -17,7 +17,7 @@ export interface Interface {
   readonly certificateTemplate: string
 }
 
-export class ZatcaEnv extends Context.Service<ZatcaEnv, Interface>()("zatca-effect/ZatcaEnv") {}
+export class ZatcaEnv extends Context.Service<ZatcaEnv, Interface>()("fatoora-kit/ZatcaEnv") {}
 
 const HOST = "https://gw-fatoora.zatca.gov.sa/e-invoicing"
 

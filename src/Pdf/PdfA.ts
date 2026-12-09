@@ -27,7 +27,7 @@ export interface Attachment {
   readonly description: string
 }
 
-const PRODUCER = "zatca-effect"
+const PRODUCER = "fatoora-kit"
 
 const xmlEscape = (s: string): string =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!)

@@ -3,7 +3,7 @@
 Pre-submit validation that reports every error and warning the official ZATCA SDK (R3.4.8) reports.
 
 ```ts
-import { Validation } from "zatca-effect"      // slice F wires the export
+import { Validation } from "fatoora-kit"      // slice F wires the export
 Validation.validate(xml, { stages?: ["XSD","EN","KSA","QR","SIGNATURE","PIH"], extraStages?: Stage[] })
   // Effect<ValidationReport, XmlError>;   validateSync(...) for plain code
 ```
@@ -34,7 +34,7 @@ Deviations from the SDK, all deliberate:
 ## Regenerating and proving
 
 ```sh
-SDK=docs/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8   # from the main checkout
+SDK=internal/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8   # from the main checkout
 node --experimental-strip-types scripts/extract-rules.ts $SDK      # rules/*.generated.ts
 node --experimental-strip-types scripts/extract-xsd.ts             # xsd.generated.ts (from xsd/)
 SDK_DIR=$SDK node --experimental-strip-types scripts/oracle-validation.ts   # needs Java 11; records test/fixtures/validation/

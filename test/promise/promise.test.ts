@@ -13,7 +13,7 @@ const lines = [{ name: "Latte", quantity: 2, unitPrice: "14.00" }] as const
 
 const create = (test: Parameters<typeof testLayer>[0] = {}) => Zatca.create({ env: "sandbox", layer: testLayer(test) })
 
-describe("zatca-effect/promise", () => {
+describe("fatoora-kit/promise", () => {
   it("the happy path: onboard, sign, report, clear, check, pdf, qr", async () => {
     await using zatca = await create()
     const egs = await zatca.egs.make(egsInput("egs-1"))

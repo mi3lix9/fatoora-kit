@@ -93,7 +93,7 @@ export interface CallbackStore {
  * Rejects with a `ZatcaError` (`_tag` `ConformanceError`) whose message names the broken step.
  *
  * ```ts
- * import { conformance } from "zatca-effect/promise"
+ * import { conformance } from "fatoora-kit/promise"
  * await conformance(myStore)
  * ```
  */

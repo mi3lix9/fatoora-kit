@@ -7,7 +7,7 @@ import { Cause, Predicate } from "effect"
 import type { Issue } from "../Errors.js"
 import { messageOf, tagOf } from "../internal/errorInfo.js"
 
-/** Failure of any `zatca-effect/promise` call. */
+/** Failure of any `fatoora-kit/promise` call. */
 export class ZatcaError extends Error {
   /** The Effect error tag: `InvalidInput`, `InvoiceRejected`, `Unauthorized`, `FatooraUnavailable`, `EgsNotReady`, `ValidationFailed`, ... `Defect` for a bug or an unexpected throw. */
   readonly _tag: string

@@ -27,4 +27,4 @@ export interface Interface {
   readonly sign: (key: KeyRef, message: Uint8Array) => Effect.Effect<Uint8Array, CryptoError>
 }
 
-export class Signer extends Context.Service<Signer, Interface>()("zatca-effect/Signer") {}
+export class Signer extends Context.Service<Signer, Interface>()("fatoora-kit/Signer") {}

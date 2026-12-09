@@ -300,7 +300,7 @@ export const Totals = Schema.Struct({
 })
 export type Totals = typeof Totals.Type
 
-export class Info extends Schema.Class<Info>("zatca-effect/Invoice/Info")({
+export class Info extends Schema.Class<Info>("fatoora-kit/Invoice/Info")({
   kind: Kind,
   type: DocumentType,
   number: Schema.String,
@@ -346,7 +346,7 @@ export class Info extends Schema.Class<Info>("zatca-effect/Invoice/Info")({
 // ---------------------------------------------------------------------------
 
 /** An invoice signed by an EGS: ready to hand out (simplified) or clear (standard). */
-export class Signed extends Schema.Class<Signed>("zatca-effect/Invoice/Signed")({
+export class Signed extends Schema.Class<Signed>("fatoora-kit/Invoice/Signed")({
   invoice: Info,
   /** Signed UBL XML (UTF-8 string). */
   xml: Schema.String,
@@ -358,7 +358,7 @@ export class Signed extends Schema.Class<Signed>("zatca-effect/Invoice/Signed")(
 }) {}
 
 /** ZATCA's answer to reporting or clearance. */
-export class Submitted extends Schema.Class<Submitted>("zatca-effect/Invoice/Submitted")({
+export class Submitted extends Schema.Class<Submitted>("fatoora-kit/Invoice/Submitted")({
   status: Schema.Literals(["REPORTED", "CLEARED", "ACCEPTED_WITH_WARNINGS", "ALREADY_SUBMITTED"]),
   /** HTTP status: 200, 202 (warnings), 208/409 (already submitted). */
   httpStatus: Schema.Number,

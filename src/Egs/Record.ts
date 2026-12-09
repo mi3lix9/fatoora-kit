@@ -56,7 +56,7 @@ export type Device = typeof Device.Type
 /** Which invoice kinds the EGS may issue: CSR `title` "1100" / "1000" / "0100". */
 export const Issues = Schema.NonEmptyArray(Schema.Literals(["standard", "simplified"]))
 
-export class Record extends Schema.Class<Record>("zatca-effect/Egs/Record")({
+export class Record extends Schema.Class<Record>("fatoora-kit/Egs/Record")({
   id: Schema.String,
   env: Environment,
   seller: Seller,

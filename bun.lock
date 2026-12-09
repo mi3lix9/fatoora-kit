@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "zatca-effect",
+      "name": "fatoora-kit",
       "dependencies": {
         "@noble/curves": "2.5.0",
         "@noble/hashes": "2.5.0",

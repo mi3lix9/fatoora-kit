@@ -1,5 +1,5 @@
 /**
- * Every error zatca-effect can raise. Each carries enough for a person or an
+ * Every error fatoora-kit can raise. Each carries enough for a person or an
  * agent to fix the cause without reading the ZATCA PDFs: a rule `code`, a
  * human `message`, an optional `fix`, the `path` into the input, and whether
  * retrying can help.

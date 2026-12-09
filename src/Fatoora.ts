@@ -63,4 +63,4 @@ export interface Interface {
   readonly clear: (input: { readonly auth: Auth; readonly invoice: InvoiceRequest }) => Effect.Effect<InvoiceResponse, FatooraError>
 }
 
-export class Fatoora extends Context.Service<Fatoora, Interface>()("zatca-effect/Fatoora") {}
+export class Fatoora extends Context.Service<Fatoora, Interface>()("fatoora-kit/Fatoora") {}

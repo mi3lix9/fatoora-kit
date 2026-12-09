@@ -1,8 +1,8 @@
 /**
- * `zatca-effect/promise`: the same API for code that does not use Effect.
+ * `fatoora-kit/promise`: the same API for code that does not use Effect.
  *
  * ```ts
- * import { Zatca } from "zatca-effect/promise"
+ * import { Zatca } from "fatoora-kit/promise"
  *
  * await using zatca = await Zatca.create({ env: "sandbox", store: { path: "./.zatca" } })
  * const egs = await zatca.egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
@@ -94,11 +94,11 @@ export interface CreateOptions {
   readonly outbox?: boolean | { readonly path: string }
   /** The `fetch` to use instead of the global one (a proxy, instrumentation, a test double). */
   readonly fetch?: typeof globalThis.fetch
-  /** Advanced: replace the FATOORA client (`ZatcaTest.fatoora()` from `zatca-effect/testing`, a recorder, a proxy). */
+  /** Advanced: replace the FATOORA client (`ZatcaTest.fatoora()` from `fatoora-kit/testing`, a recorder, a proxy). */
   readonly fatoora?: Layer.Layer<FatooraTag>
   /**
    * Advanced: a ready-made Effect layer providing `EgsStore`, `Signer`, `Fatoora` and `ZatcaEnv`
-   * (for tests: `ZatcaTest.layer()` from `zatca-effect/testing`). Replaces `env`-based wiring,
+   * (for tests: `ZatcaTest.layer()` from `fatoora-kit/testing`). Replaces `env`-based wiring,
    * `baseUrl`, `store`, `signer` and `fetch`; `env` is then only informational.
    */
   readonly layer?: Layer.Layer<Services | Outbox, any, never>
@@ -113,7 +113,7 @@ export interface DrainResult {
   readonly stoppedEarly: boolean
 }
 
-/** A running `zatca-effect` instance. Dispose it when done (`await using` does it). */
+/** A running `fatoora-kit` instance. Dispose it when done (`await using` does it). */
 export interface Zatca extends AsyncDisposable {
   readonly env: Environment
   /** EGS devices. */
@@ -188,7 +188,7 @@ const fileOutbox = async (options: { readonly path: string }): Promise<Layer.Lay
 const isCallbackStore = (store: unknown): store is CallbackStore => Predicate.hasProperty(store, "advance")
 
 /**
- * Start a `zatca-effect` instance. Fails (`ZatcaError`) when the wiring cannot be built,
+ * Start a `fatoora-kit` instance. Fails (`ZatcaError`) when the wiring cannot be built,
  * e.g. an unreadable store directory.
  */
 const create = async (options: CreateOptions): Promise<Zatca> => {

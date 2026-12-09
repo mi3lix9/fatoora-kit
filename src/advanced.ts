@@ -1,7 +1,7 @@
 /**
  * The building blocks under `Egs`: pure functions for XML, hashing, signing, QR,
  * CSRs, keys, certificates and the local pre-submit checks. Use them to inspect
- * or build invoices yourself; the high-level API in `zatca-effect` calls them.
+ * or build invoices yourself; the high-level API in `fatoora-kit` calls them.
  */
 export * as Xml from "./Xml/index.js"
 export * as Hash from "./Hash.js"

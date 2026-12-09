@@ -2,11 +2,11 @@
 // package name through `exports`, then one real flow on the fake ZATCA.
 // Run after `bun run build`: node scripts/smoke-dist.mjs
 import { Effect } from "effect"
-import { Egs, Invoice, Zatca, ZatcaEnv, EgsStore, Signer, Fatoora, Outbox, InvalidInput } from "zatca-effect"
-import { Xml, Hash, Signature, Qr, Csr, Keys, Certificate } from "zatca-effect/advanced"
-import { Pdf } from "zatca-effect/pdf"
-import { Zatca as ZatcaPromise, ZatcaError, conformance as promiseConformance } from "zatca-effect/promise"
-import { ZatcaTest, conformance } from "zatca-effect/testing"
+import { Egs, Invoice, Zatca, ZatcaEnv, EgsStore, Signer, Fatoora, Outbox, InvalidInput } from "fatoora-kit"
+import { Xml, Hash, Signature, Qr, Csr, Keys, Certificate } from "fatoora-kit/advanced"
+import { Pdf } from "fatoora-kit/pdf"
+import { Zatca as ZatcaPromise, ZatcaError, conformance as promiseConformance } from "fatoora-kit/promise"
+import { ZatcaTest, conformance } from "fatoora-kit/testing"
 
 const need = (name, value) => {
   if (value === undefined) throw new Error(`missing export ${name}`)
