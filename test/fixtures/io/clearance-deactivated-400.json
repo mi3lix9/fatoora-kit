@@ -1,0 +1,1 @@
+{ "validationResults": { "infoMessages": [], "warningMessages": [], "errorMessages": [ { "type": "ERROR", "code": null, "category": null, "message": "Clearance is deactiviated. Please use the /invoices/reporting/single endpoint instead.", "status": "ERROR" } ], "status": "ERROR" } }
