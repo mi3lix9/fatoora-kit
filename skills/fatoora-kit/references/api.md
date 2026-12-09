@@ -1,0 +1,92 @@
+# fatoora-kit API cheat sheet
+
+Source of truth: `node_modules/fatoora-kit/src/` (types and TSDoc). All Effect functions below return `Effect`; the Promise API mirrors them (see the end).
+
+## Wiring (`fatoora-kit`)
+
+| Name | Use |
+|---|---|
+| `Zatca.layer` | Defaults: fetch `HttpClient` (`redirect: "manual"`), `Fatoora.layer`, `Signer.layerLocal`, `EgsStore.layerMemory`. Needs `ZatcaEnv` |
+| `Zatca.make({ store?, signer?, outbox?, fatoora?, http? })` | Same, swapping any piece (each is a `Layer`). Needs `ZatcaEnv` plus what your layers need |
+| `Zatca.defaultHttp` | The default `HttpClient` layer (keep `redirect: "manual"` in your own) |
+| `ZatcaEnv.Sandbox / Simulation / Production` | Layers. `ZatcaEnv.make({ name, baseUrl? })`, `ZatcaEnv.layerConfig` (`ZATCA_ENV`, optional `ZATCA_BASE_URL`) |
+| `Fatoora.layer` / `Fatoora.layerWith({ timeout?, retry?: { times, schedule? } })` | The HTTP client for the 6 endpoints. Retry applies to invoice endpoints only, never to CSID calls (OTP is single use) |
+| `Fatoora.make(impl)`, `Signer.make(impl)` | Layers from your own implementation |
+
+## `Egs`
+
+```ts
+Egs.make({ id, seller, device: { solution, model, serial }, branch: { name, industry }, issues: ["simplified" | "standard", ...] })
+  // Effect<Handle, InvalidInput | CryptoError | EgsStoreError, EgsStore | Signer | ZatcaEnv>; duplicate id -> InvalidInput (EGS-DUPLICATE)
+Egs.load(id)            // Effect<Handle, EgsNotFound | EgsStoreError, EgsStore>
+Egs.list({ vatNumber?, env? })  // Effect<ReadonlyArray<Handle>, EgsStoreError, EgsStore>
+Egs.remove(id)          // deletes key, credentials and chain
+```
+
+`seller`: `{ name, vatNumber, crn? | otherId?: { scheme, value }, address: { street, building (4 digits), district, city, postalCode (5 digits), additionalNumber?, province?, country? = "SA" }, groupVatNumber? }`. `branch.name` is the CSR organizational unit.
+
+Handle (`egs`):
+
+| Member | Result |
+|---|---|
+| `egs.id` | the id |
+| `egs.record` | `Effect<Record>` (secrets: do not log) |
+| `egs.status` | `Effect<Status>`: `{ id, env, stage: "created" \| "compliance" \| "production", certificate?: { serial, expiresAt }, chain: { icv, hash }, warnings }` |
+| `egs.onboard({ otp, restart? })` | `Status`. CSR, compliance CSID, compliance samples, production CSID. Resumable; no-op when done |
+| `egs.renew({ otp, rotateKey? })` | `Status`. New production CSID before expiry |
+| `egs.sign(info)` | `Signed` `{ invoice, xml, hash, qr, egsId }` |
+| `egs.check(signed, { previousHash? }?)` | `ValidationReport` `{ valid, errors, warnings }`; never fails on errors |
+| `egs.report(signed)` | `Submitted` (simplified). No check, no queue |
+| `egs.clear(signed)` | `Submitted` (standard) with `clearedXml`, `clearedQr` |
+| `egs.submit(signed)` | `Submitted \| Queued`: `check` then `report`/`clear`; fails `ValidationFailed` before sending; queues on outage when an `Outbox` is provided |
+
+`Submitted`: `{ status: "REPORTED" | "CLEARED" | "ACCEPTED_WITH_WARNINGS" | "ALREADY_SUBMITTED", httpStatus, warnings: Issue[], clearedXml?, clearedQr? }`. `Queued`: `{ status: "QUEUED", reason, invoiceUuid, egsId }`.
+
+## `Invoice`
+
+`Invoice.simplified(input)`, `Invoice.standard(input)`, `Invoice.make({ kind, ...input })` (JSON/CLI entry), each `Effect<Info, InvalidInput>`. `Invoice.toXml(info)` (unsigned UBL), `Invoice.parse(xml)`.
+
+Input fields (`number` and `lines` required):
+
+| Field | Notes |
+|---|---|
+| `number`, `uuid?`, `issueDate?`, `issueTime?` | uuid defaults to v4; date/time to now in Riyadh |
+| `type?` | `"invoice"` (default) `\| "credit-note" \| "debit-note" \| "prepayment"` |
+| `original?`, `reason?` | credit/debit notes: `InvoiceRef \| InvoiceRef[]` (`{ number, uuid?, issueDate?, issueTime? }`; a `Signed.invoice` works) and the reason (BR-KSA-17) |
+| `flags?` | `{ thirdParty, nominal, summary }` (simplified); standard also `export`, `selfBilled` |
+| `currency?` | `"SAR"` default, or `{ code: "USD", rate: "3.75" }` (SAR per unit) |
+| `buyer?` | `{ name?, vatNumber?, otherId?: { scheme, value }, address? }`; required on standard |
+| `supplyDate?`, `supplyPeriod?` | `supplyDate` required on standard; `{ start, end }` for summary invoices |
+| `lines` | `{ id?, name, quantity, unitPrice, unitCode? = "PCE", vat? = S 15%, discount?, charge?, priceDiscount?, baseQuantity?, sellerItemId?, buyerItemId?, standardItemId? }` |
+| `allowances?`, `charges?` | `{ amount, reason?, reasonCode?, vat? }`; charges need `reasonCode` (UNTDID 7161, e.g. `"CG"`) |
+| `prepayments?` | `{ invoice: InvoiceRef, amount, vat?, name? }` |
+| `paid?`, `rounding?` | BT-113, BT-114 |
+| `payment?` | `{ means: "cash" \| "credit" \| "bank-transfer" \| "card" \| "other", terms?, account? }` |
+| `notes?`, `orderReference?`, `contractReference?` | free text and references |
+
+`Vat`: `Vat.standard`, `Vat.zero(code, reason?)`, `Vat.exempt(code, reason?)`, `Vat.outOfScope(reason)`; codes are `VATEX-SA-*` (`Vat.reasonText`, `Vat.categoryOfCode`).
+
+## `Pdf` (`fatoora-kit/pdf`)
+
+| Call | Result |
+|---|---|
+| `Pdf.make(signed \| { signed, submitted }, { arabic?, logo?, notes?, labels?, fonts? }?)` | `Uint8Array` A4 bilingual PDF/A-3b. Standard invoices need `{ signed, submitted }` (embeds `clearedXml`), else `PdfError` `NotSigned` |
+| `Pdf.receipt(input, { width: "80mm" \| "58mm", ... })` | thermal receipt, simplified only |
+| `Pdf.extract(bytes)` | embedded invoice XML (`PdfError` `NoEmbeddedInvoice` / `Read`) |
+| `Pdf.verify(bytes)` | `{ ok, pdfaPart, pdfaConformance, embedded, checks }` |
+
+## QR and low level (`fatoora-kit/advanced`)
+
+`Qr.png(qr, { size? })` -> `Uint8Array`, `Qr.svg(qr)` -> string (both sync), `Qr.decode(base64)` -> `Effect<Tags>`, `Qr.verify(qr, xml)` -> `Effect<Issue[]>`. Also `Xml.parse/canonicalize`, `Hash.invoice(xml)`, `Csr.make`, `Keys`, `Certificate.parse`, `Checks`, `PreSubmit.validate(xml, { previousHash? })`, `Validation.validate(xml)`.
+
+## Services (adapters; see skill `fatoora-kit-adapters`)
+
+`EgsStore` (`get`, `save`, `list`, `remove`, `advance`; layers `layerMemory`, `layerFile({ dir, encryptionKey? })`, `layerSql({ table?, encryptionKey? })`, `conformance`, `migrations`, `createTable`, `generateEncryptionKey`), `Signer` (`generate`, `publicKey`, `sign`; `layerLocal`), `Outbox` (`enqueue`, `pending`, `drain`; `layerMemory`, `layerFile({ dir })`, `layerSql({ table? })`, `make(backend)`, `migrations`, `createTable`).
+
+## `ZatcaTest` (`fatoora-kit/testing`)
+
+`ZatcaTest.layer(options)`, `ZatcaTest.fatoora(options)` (the fake Fatoora alone, for `Zatca.make({ fatoora })`), `ZatcaTest.Control` (`calls`, `setTime(t)`, `advance(duration)`, `script(outcomes)`, `scriptCompliance(outcomes)`), `conformance` (store suite). `Call`: `{ endpoint, uuid?, invoiceHash?, result }`.
+
+## Promise API (`fatoora-kit/promise`)
+
+`Zatca.create(options)` returns `zatca` with: `egs.make/load/list/remove`, `invoice.simplified/standard/make`, `validate(xml, { previousHash? })`, `pdf(input, options?)`, `receipt(input, { width })`, `qr.png/svg`, `outbox.pending()/drain()`, `dispose()` (and `await using`). Handles: `id`, `status()`, `onboard`, `renew`, `sign`, `check`, `report`, `clear`, `submit`. `ZatcaError`: `_tag`, `message`, `code`, `issues`, `retryable`, `fix`, `status`, `cause`. `conformance(callbackStore)` proves your own store.
