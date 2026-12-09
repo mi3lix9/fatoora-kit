@@ -15,16 +15,16 @@
  * consecutive ICVs. It only touches records whose ids it generates, and removes
  * them afterwards.
  */
-import { Data, Effect, Layer, Option, Redacted } from "effect"
+import { Effect, Layer, Option, Redacted, Schema } from "effect"
 import { INITIAL_PIH, Record } from "../Egs/Record.js"
 import { EgsNotFound, EgsStoreError } from "../Errors.js"
 import { EgsStore } from "../EgsStore.js"
 
 /** A conformance step failed. `step` names it, `message` says what was wrong. */
-export class ConformanceError extends Data.TaggedError("ConformanceError")<{
-  readonly step: string
-  readonly message: string
-}> {}
+export class ConformanceError extends Schema.TaggedError<ConformanceError>()("ConformanceError", {
+  step: Schema.String,
+  message: Schema.String
+}) {}
 
 const CONCURRENCY = 50
 

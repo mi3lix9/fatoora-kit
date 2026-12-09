@@ -11,7 +11,7 @@
  * a frozen `Clock` and a seeded `Random` (byte-identical XML on every run), and
  * the `ZatcaTest.Control` service to read the calls it received and move time.
  */
-import { Context, Duration, Effect, Layer, Random } from "effect"
+import { Context, DateTime, Duration, Effect, Layer, Random } from "effect"
 import { Clock } from "effect"
 import { makeFake } from "./Fake.js"
 import type { Call, Outcome } from "./Fake.js"
@@ -72,7 +72,7 @@ export class Control extends Context.Service<Control, {
 const DEFAULT_NOW = "2026-12-09T09:00:00Z"
 
 const millisOf = (time: string | number | Date): number =>
-  typeof time === "number" ? time : time instanceof Date ? time.getTime() : Date.parse(time)
+  DateTime.toEpochMillis(DateTime.makeUnsafe(time))
 
 /** A clock that stands still until moved. Sleeps are real, so retries and schedules still run. */
 const makeClock = (initial: number) => {

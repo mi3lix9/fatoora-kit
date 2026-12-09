@@ -68,11 +68,12 @@ it.effect("changing one digit of the invoice total fails the invoice digest (the
   Effect.gen(function*() {
     const signed = yield* signedSimplified
     const issues = yield* Signature.verify(tamperedAmount(signed.xml))
-    expect(issues.map((i) => i.code)).toEqual(["SIGNATURE-INVOICE-DIGEST"])
+    // The ECDSA value signs the invoice hash, so like the SDK we report it next to the digest.
+    expect(issues.map((i) => i.code)).toEqual(["invoiceSignedDataDigestValue", "signatureValue"])
     expect(issues[0]?.category).toBe("SIGNATURE")
     expect(issues[0]?.severity).toBe("error")
     const qrIssues = yield* Qr.verify(signed.qr, tamperedAmount(signed.xml))
-    expect(qrIssues.map((i) => i.code)).toEqual(["QR-TAG-6"])
+    expect(qrIssues.map((i) => i.code)).toEqual(["hashedXml"])
     const sdk = readGolden<{ stages: Record<string, string> }>("validate-tampered.json").stages
     expect(sdk.SIGNATURE).toBe("FAILED")
     expect(sdk.QR).toBe("FAILED")
@@ -82,14 +83,14 @@ it.effect("changing the signature value fails the ECDSA check", () =>
   Effect.gen(function*() {
     const signed = yield* signedSimplified
     const xml = signed.xml.replace(/(<ds:SignatureValue>.{10})(.)/, (_m, head: string, c: string) => `${head}${c === "A" ? "B" : "A"}`)
-    expect((yield* Signature.verify(xml)).map((i) => i.code)).toEqual(["SIGNATURE-VALUE"])
+    expect((yield* Signature.verify(xml)).map((i) => i.code)).toEqual(["signatureValue"])
   }))
 
 it.effect("changing the signing time fails the SignedProperties digest", () =>
   Effect.gen(function*() {
     const signed = yield* signedSimplified
     const xml = signed.xml.replace(SIGNING_TIME, "2026-01-01T00:00:01")
-    expect((yield* Signature.verify(xml)).map((i) => i.code)).toEqual(["SIGNATURE-PROPERTIES-DIGEST"])
+    expect((yield* Signature.verify(xml)).map((i) => i.code)).toEqual(["xadesSignedPropertiesDigestValue"])
   }))
 
 it.effect("an unsigned invoice reports a missing signature", () =>

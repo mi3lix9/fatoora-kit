@@ -107,8 +107,10 @@ export declare namespace Fatoora {
  * and `egs.submit` queues on a FATOORA outage; `drain` reports them later.
  */
 export const Outbox = Object.assign(OutboxModule.Outbox, {
-  /** In-memory outbox. */
+  /** In-memory outbox. Queued invoices are lost on restart. */
   layerMemory: OutboxModule.layerMemory,
+  /** One JSON file per queued invoice in a directory; survives restarts. Needs `FileSystem`. */
+  layerFile: OutboxModule.layerFile,
   /** SQL outbox through `effect/sql`. */
   layerSql: OutboxModule.layerSql,
   /** An outbox on your own storage backend (insert, all, update, remove). */
@@ -128,6 +130,7 @@ export declare namespace Outbox {
   export type DrainOptions<E, R> = OutboxModule.DrainOptions<E, R>
   export type DrainResult = OutboxModule.DrainResult
   export type SqlOptions = OutboxModule.SqlOptions
+  export type FileOptions = OutboxModule.FileOptions
 }
 
 export const OutboxError = OutboxModule.OutboxError

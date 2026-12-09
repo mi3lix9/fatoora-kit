@@ -5,13 +5,13 @@ import { Effect } from "effect"
 import { Egs, Invoice, Zatca, ZatcaEnv, EgsStore, Signer, Fatoora, Outbox, InvalidInput } from "zatca-effect"
 import { Xml, Hash, Signature, Qr, Csr, Keys, Certificate } from "zatca-effect/advanced"
 import { Pdf } from "zatca-effect/pdf"
-import { Zatca as ZatcaPromise, ZatcaError } from "zatca-effect/promise"
+import { Zatca as ZatcaPromise, ZatcaError, conformance as promiseConformance } from "zatca-effect/promise"
 import { ZatcaTest, conformance } from "zatca-effect/testing"
 
 const need = (name, value) => {
   if (value === undefined) throw new Error(`missing export ${name}`)
 }
-for (const [name, value] of Object.entries({ Egs, Invoice, Zatca, ZatcaEnv, EgsStore, Signer, Fatoora, Outbox, InvalidInput, Xml, Hash, Signature, Qr, Csr, Keys, Certificate, Pdf, ZatcaPromise, ZatcaError, ZatcaTest, conformance })) {
+for (const [name, value] of Object.entries({ Egs, Invoice, Zatca, ZatcaEnv, EgsStore, Signer, Fatoora, Outbox, InvalidInput, Xml, Hash, Signature, Qr, Csr, Keys, Certificate, Pdf, ZatcaPromise, ZatcaError, ZatcaTest, conformance, promiseConformance })) {
   need(name, value)
 }
 need("EgsStore.layerSql", EgsStore.layerSql)
@@ -19,6 +19,7 @@ need("Signer.layerLocal", Signer.layerLocal)
 need("Fatoora.layer", Fatoora.layer)
 need("ZatcaEnv.Sandbox", ZatcaEnv.Sandbox)
 need("Zatca.layer", Zatca.layer)
+need("Outbox.layerFile", Outbox.layerFile)
 
 const seller = {
   name: "Acme Trading LLC",

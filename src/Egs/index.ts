@@ -13,11 +13,12 @@
  * Each method's `R` names the services it uses: forget `ZatcaEnv` and the
  * program does not compile.
  */
-import { Clock, DateTime, Effect, Option, Schema, SchemaIssue } from "effect"
+import { Clock, DateTime, Effect, Option, Schema } from "effect"
+import { schemaIssues } from "../internal/schemaIssues.js"
 import { handle } from "./Handle.js"
 import type { Handle } from "./Handle.js"
 import { Device, INITIAL_PIH, Issues, Record } from "./Record.js"
-import type { CryptoError, EgsNotFound, EgsStoreError, Issue } from "../Errors.js"
+import type { CryptoError, EgsNotFound, EgsStoreError } from "../Errors.js"
 import { InvalidInput } from "../Errors.js"
 import { EgsStore } from "../EgsStore.js"
 import type { ListFilter } from "../EgsStore.js"
@@ -52,17 +53,7 @@ const MakeInputSchema = Schema.Struct({
 })
 
 const invalid = (error: Schema.SchemaError): InvalidInput => {
-  const issues = SchemaIssue.makeFormatterStandardSchemaV1()(error.issue).issues.map((entry): Issue => {
-    const path = (entry.path ?? []).map((segment) => (typeof segment === "number" ? segment : String(segment)))
-    return {
-      code: path.join(".") === "seller.vatNumber" ? "BR-KSA-39" : "INPUT-SCHEMA",
-      category: "INPUT",
-      severity: "error",
-      message: entry.message,
-      fix: `Correct the value at ${path.join(".") || "the input"}`,
-      path
-    }
-  })
+  const issues = schemaIssues(error, "Egs.MakeInput")
   return new InvalidInput({ message: `Invalid EGS input: ${issues[0]?.message ?? ""}`, issues })
 }
 

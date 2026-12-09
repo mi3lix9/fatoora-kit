@@ -2,7 +2,7 @@
  * The Promise API: `await using zatca = await Zatca.create({ env: "sandbox" })`.
  * Same behavior and errors as `zatca-effect`; failures throw `ZatcaError`.
  */
-export { Zatca, ZatcaError } from "./Promise/index.js"
+export { Zatca, ZatcaError, conformance } from "./Promise/index.js"
 export type {
   CallbackSigner,
   CallbackStore,

@@ -14,7 +14,7 @@
  * Built on `ManagedRuntime`: one runtime per `Zatca.create`, released by
  * `dispose()` (or `await using`). Failures throw `ZatcaError`.
  */
-import { Effect, Layer, ManagedRuntime, Redacted } from "effect"
+import { Effect, Layer, ManagedRuntime, Predicate, Redacted } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { type CallbackSigner, type CallbackStore, signerLayer, storeLayer } from "./Callbacks.js"
 import { ZatcaError, toZatcaError } from "./Error.js"
@@ -36,6 +36,7 @@ import { make as makeEnv } from "../ZatcaEnv.js"
 import type { Environment } from "../Egs/Record.js"
 
 export { ZatcaError } from "./Error.js"
+export { conformance } from "./Callbacks.js"
 export type { CallbackSigner, CallbackStore, RecordJson, StoreFilter } from "./Callbacks.js"
 export type { Lifecycle, Queued, Status }
 
@@ -54,7 +55,7 @@ export interface EgsHandle {
   renew(input: { readonly otp: string; readonly rotateKey?: boolean }): Promise<Status>
   /** Sign an invoice from `zatca.invoice.simplified/standard`: fills the seller, sets ICV and PIH atomically, signs, builds the QR. */
   sign(invoice: Info): Promise<Signed>
-  /** Run every local check without calling ZATCA (QR, signature, PIH, and XML rules once wired). Resolves to the report; does not throw on errors. */
+  /** Run every local check without calling ZATCA (XSD, EN 16931 and KSA rules, QR, signature, PIH). Resolves to the report; does not throw on errors. */
   check(signed: Signed, options?: { readonly previousHash?: string }): Promise<ValidationReport>
   /** Report a simplified invoice. Does not check or queue. */
   report(signed: Signed): Promise<Submitted>
@@ -62,7 +63,7 @@ export interface EgsHandle {
   clear(signed: Signed): Promise<Submitted>
   /**
    * `check`, then report or clear by kind. Throws `ZatcaError` with `_tag` `ValidationFailed` (nothing sent)
-   * when the check finds errors. With `outbox: true` a simplified invoice is queued on a FATOORA outage and
+   * when the check finds errors. With an `outbox` a simplified invoice is queued on a FATOORA outage and
    * the result is `{ status: "QUEUED", ... }`.
    */
   submit(signed: Signed): Promise<Submitted | Queued>
@@ -82,8 +83,15 @@ export interface CreateOptions {
   readonly store?: "memory" | { readonly path: string; readonly encryptionKey?: string } | CallbackStore
   /** Where signing happens. Default: in-process with keys in the EGS record. Pass async callbacks for a KMS/HSM. */
   readonly signer?: CallbackSigner
-  /** `true` keeps simplified invoices in an in-memory outbox when FATOORA is unavailable; see `zatca.outbox`. */
-  readonly outbox?: boolean
+  /**
+   * Keep simplified invoices that could not be reported (FATOORA unavailable) and report them later; see
+   * `zatca.outbox`. They are already signed and handed to the customer, so they must survive a restart:
+   * - `{ path }`: one JSON file per invoice in that directory (durable; needs `@effect/platform-node`);
+   * - `true`: in memory, lost on restart. Only allowed with the default in-memory `store`: combined with a
+   *   persistent store (`{ path }` or callbacks) `Zatca.create` throws, because the chain would remember
+   *   invoices the outbox forgot.
+   */
+  readonly outbox?: boolean | { readonly path: string }
   /** The `fetch` to use instead of the global one (a proxy, instrumentation, a test double). */
   readonly fetch?: typeof globalThis.fetch
   /** Advanced: replace the FATOORA client (`ZatcaTest.fatoora()` from `zatca-effect/testing`, a recorder, a proxy). */
@@ -125,8 +133,13 @@ export interface Zatca extends AsyncDisposable {
     standard(input: Invoice.StandardInput): Promise<Info>
     make(input: Invoice.MakeInput): Promise<Info>
   }
-  /** Validate invoice XML: QR and signature on signed documents (plus XML rules once wired). */
-  validate(xml: string): Promise<ValidationReport>
+  /**
+   * Validate invoice XML without an EGS: XSD, EN 16931 and KSA rules, plus QR and signature on signed
+   * documents. With `previousHash` (the `hash` of the preceding invoice) the PIH is checked too
+   * (`KSA-13` when it differs); without it the chain is unknown and PIH is skipped. Resolves to the
+   * report; does not throw on errors.
+   */
+  validate(xml: string, options?: { readonly previousHash?: string }): Promise<ValidationReport>
   /** PDF/A-3 with the invoice XML embedded. Standard invoices need `{ signed, submitted }` from clearance. */
   pdf(input: Pdf.PdfInput, options?: Pdf.MakeOptions): Promise<Uint8Array>
   /** Thermal receipt (80 mm or 58 mm) PDF/A-3 for a simplified invoice. */
@@ -138,7 +151,7 @@ export interface Zatca extends AsyncDisposable {
     /** SVG markup of the QR payload. */
     svg(qr: string): string
   }
-  /** Queued simplified invoices; only with `outbox: true`. */
+  /** Queued simplified invoices; only with an `outbox` option. */
   readonly outbox: {
     /** What waits to be reported. */
     pending(): Promise<ReadonlyArray<{ readonly id: string; readonly egsId: string; readonly attempts: number; readonly status: "pending" | "rejected"; readonly lastError?: string }>>
@@ -149,26 +162,30 @@ export interface Zatca extends AsyncDisposable {
   dispose(): Promise<void>
 }
 
-const fileStore = async (options: { readonly path: string; readonly encryptionKey?: string }): Promise<Layer.Layer<EgsStoreTag, any, never>> => {
-  let platform: { readonly NodeFileSystem: { readonly layer: Layer.Layer<import("effect/FileSystem").FileSystem> } }
+/** The Node `FileSystem` layer of the optional dependency `@effect/platform-node`. */
+const nodeFileSystem = async (option: string): Promise<Layer.Layer<import("effect/FileSystem").FileSystem>> => {
   try {
-    platform = await import("@effect/platform-node")
+    return (await import("@effect/platform-node")).NodeFileSystem.layer
   } catch (cause) {
     throw new ZatcaError({
       _tag: "Defect",
-      message: "store: { path } needs the optional dependency @effect/platform-node",
+      message: `${option} needs the optional dependency @effect/platform-node`,
       fix: "Install it: npm i @effect/platform-node",
       cause
     })
   }
-  return Stores.layerFile({
-    dir: options.path,
-    ...(options.encryptionKey === undefined ? {} : { encryptionKey: Redacted.make(options.encryptionKey) })
-  }).pipe(Layer.provide(platform.NodeFileSystem.layer))
 }
 
-const isCallbackStore = (store: unknown): store is CallbackStore =>
-  typeof store === "object" && store !== null && "advance" in store
+const fileStore = async (options: { readonly path: string; readonly encryptionKey?: string }): Promise<Layer.Layer<EgsStoreTag, any, never>> =>
+  Stores.layerFile({
+    dir: options.path,
+    ...(options.encryptionKey === undefined ? {} : { encryptionKey: Redacted.make(options.encryptionKey) })
+  }).pipe(Layer.provide(await nodeFileSystem("store: { path }")))
+
+const fileOutbox = async (options: { readonly path: string }): Promise<Layer.Layer<Outbox, any, never>> =>
+  Outbox.layerFile({ dir: options.path }).pipe(Layer.provide(await nodeFileSystem("outbox: { path }")))
+
+const isCallbackStore = (store: unknown): store is CallbackStore => Predicate.hasProperty(store, "advance")
 
 /**
  * Start a `zatca-effect` instance. Fails (`ZatcaError`) when the wiring cannot be built,
@@ -176,18 +193,29 @@ const isCallbackStore = (store: unknown): store is CallbackStore =>
  */
 const create = async (options: CreateOptions): Promise<Zatca> => {
   const store = options.store ?? "memory"
+  if (options.outbox === true && store !== "memory") {
+    throw new ZatcaError({
+      _tag: "InvalidInput",
+      message: "outbox: true keeps queued invoices in memory, but the store is persistent: after a restart the EGS chain would remember invoices the outbox forgot",
+      fix: 'Pass outbox: { path: "./.zatca-outbox" } for a durable outbox (or use the in-memory store too)'
+    })
+  }
   const storeLayerValue =
     store === "memory" ? Stores.layerMemory : isCallbackStore(store) ? storeLayer(store) : await fileStore(store)
   const http = options.fetch === undefined
-    ? FetchHttpClient.layer
-    : Layer.provide(FetchHttpClient.layer, Layer.succeed(FetchHttpClient.Fetch, options.fetch))
+    ? ZatcaLayers.defaultHttp
+    : Layer.provide(ZatcaLayers.defaultHttp, Layer.succeed(FetchHttpClient.Fetch, options.fetch))
   const built = options.layer ?? Layer.provide(
     ZatcaLayers.make({
       store: storeLayerValue,
       http,
       ...(options.signer === undefined ? {} : { signer: signerLayer(options.signer) }),
       ...(options.fatoora === undefined ? {} : { fatoora: options.fatoora }),
-      ...(options.outbox === true ? { outbox: Outbox.layerMemory } : {})
+      ...(options.outbox === true
+        ? { outbox: Outbox.layerMemory }
+        : typeof options.outbox === "object"
+        ? { outbox: await fileOutbox(options.outbox) }
+        : {})
     }),
     makeEnv({ name: options.env, ...(options.baseUrl === undefined ? {} : { baseUrl: options.baseUrl }) })
   )
@@ -230,7 +258,8 @@ const create = async (options: CreateOptions): Promise<Zatca> => {
       standard: (input) => run(Invoice.standard(input)),
       make: (input) => run(Invoice.make(input))
     },
-    validate: (xml) => run(validate(xml, { extraStages: defaultStages })),
+    validate: (xml, o) =>
+      run(validate(xml, { extraStages: defaultStages, ...(o?.previousHash === undefined ? {} : { previousHash: o.previousHash }) })),
     pdf: (input, o) => run(Pdf.make(input, o)),
     receipt: (input, o) => run(Pdf.receipt(input, o)),
     qr: {

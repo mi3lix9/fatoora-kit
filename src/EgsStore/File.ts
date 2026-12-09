@@ -15,7 +15,7 @@
  * `@effect/platform-node`). The directory and files are created owner-only
  * (0700 / 0600). Data is renamed into place but not fsynced.
  */
-import { Clock, Data, Duration, Effect, FileSystem, Layer, Option, type PlatformError, type Redacted, Schedule } from "effect"
+import { Clock, DateTime, Duration, Effect, FileSystem, Layer, Option, type PlatformError, type Redacted, Schedule, Schema } from "effect"
 import type { Record } from "../Egs/Record.js"
 import { EgsNotFound, EgsStoreError } from "../Errors.js"
 import { EgsStore } from "../EgsStore.js"
@@ -34,7 +34,7 @@ export interface FileOptions {
   readonly lockStaleAfter?: Duration.Input
 }
 
-class LockBusy extends Data.TaggedError("LockBusy")<{}> {}
+class LockBusy extends Schema.TaggedError<LockBusy>()("LockBusy", {}) {}
 
 const storeError = (message: string) => (cause: PlatformError.PlatformError) => new EgsStoreError({ message, cause })
 
@@ -100,7 +100,9 @@ export const layerFile = (options: FileOptions): Layer.Layer<EgsStore, EgsStoreE
         }).pipe(Effect.ignore)
 
       const tryLock = (path: string): Effect.Effect<void, LockBusy | EgsStoreError> =>
-        fs.writeFileString(path, JSON.stringify({ at: new Date().toISOString() }), { flag: "wx", mode: 0o600 }).pipe(
+        Effect.flatMap(DateTime.now, (now) =>
+          fs.writeFileString(path, JSON.stringify({ at: DateTime.formatIso(now) }), { flag: "wx", mode: 0o600 })
+        ).pipe(
           Effect.catchIf(isReason("AlreadyExists"), () => Effect.andThen(stealIfStale(path), Effect.fail(new LockBusy()))),
           Effect.mapError((error): LockBusy | EgsStoreError =>
             error instanceof LockBusy ? error : storeError(`could not lock "${path}"`)(error)

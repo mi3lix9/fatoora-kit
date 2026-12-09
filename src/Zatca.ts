@@ -5,7 +5,7 @@
  * program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox))
  * ```
  *
- * `Zatca.layer` gives you the defaults (fetch `HttpClient`, `Fatoora.layer`,
+ * `Zatca.layer` gives you the defaults (fetch `HttpClient` with manual redirects, `Fatoora.layer`,
  * `Signer.layerLocal`, `EgsStore.layerMemory`). It still needs `ZatcaEnv`: forget
  * it and the program does not compile, so nothing reaches production by accident.
  * `Zatca.make({ store, signer, outbox, fatoora, http })` swaps any of them.
@@ -27,6 +27,17 @@ import { ZatcaEnv } from "./ZatcaEnv.js"
 
 /** The services the default layers provide: what `Egs` methods ask for in `R`. `Outbox` is optional and not part of it. */
 export type Services = EgsStoreTag | SignerTag | FatooraTag | ZatcaEnv
+
+/**
+ * The default `HttpClient`: fetch with redirects left to the caller (`redirect: "manual"`).
+ * FATOORA answers a standard invoice with a 303 when clearance is switched off, and `fetch`
+ * would follow it with a GET and hide the answer; the `Fatoora` layer needs the 303 itself to
+ * fall back to the reporting endpoint.
+ */
+export const defaultHttp: Layer.Layer<HttpClient.HttpClient> = Layer.provide(
+  FetchHttpClient.layer,
+  Layer.succeed(FetchHttpClient.RequestInit, { redirect: "manual" })
+)
 
 /** Services of a layer, without the `HttpClient` the default `Fatoora` layer takes from `http`. */
 type Needs<L extends Layer.Any> = Layer.Services<L>
@@ -65,7 +76,7 @@ export const make = <
   | Needs<Http>
   | Exclude<Needs<Fat>, HttpClient.HttpClient>
 > => {
-  const http = options?.http ?? FetchHttpClient.layer
+  const http = options?.http ?? defaultHttp
   const fatoora = options?.fatoora ?? Layer.provide(FatooraLayers.layer, http)
   const env = Layer.effect(ZatcaEnv, Effect.gen(function*() {
     return yield* ZatcaEnv

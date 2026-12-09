@@ -1,10 +1,13 @@
 import { assert, describe, it } from "@effect/vitest"
 import { Effect, Fiber, Layer, Logger, References } from "effect"
 import { TestClock } from "effect/testing"
+import { NodeFileSystem } from "@effect/platform-node"
+import { writeFileSync } from "node:fs"
 import { SqliteClient } from "@effect/sql-sqlite-node"
 import { FatooraUnavailable, InvoiceRejected, Unauthorized } from "../../src/Errors.js"
 import * as Outbox from "../../src/Outbox.js"
 import { signedInvoice } from "./signedFixture.js"
+import { tempDir } from "./stores.js"
 
 const unavailable = () => new FatooraUnavailable({ message: "down", status: 503, retryable: true })
 const rejected = () =>
@@ -14,8 +17,21 @@ const sqliteOutbox = Outbox.layerSql().pipe(
   Layer.provideMerge(Layer.effectDiscard(Outbox.createTable()).pipe(Layer.provideMerge(SqliteClient.layer({ filename: ":memory:" }))))
 )
 
+// A fresh directory every time the layer is built, so tests do not see each other's files.
+const fileOutbox = Layer.unwrap(Effect.sync(() => Outbox.layerFile({ dir: tempDir() }).pipe(Layer.provide(NodeFileSystem.layer))))
+
+/** Move the TestClock until the fiber is done; a backend with real I/O (files) needs real time between steps. */
+const settle = <A, E>(fiber: Fiber.Fiber<A, E>) =>
+  Effect.gen(function*() {
+    while (fiber.pollUnsafe() === undefined) {
+      yield* Effect.promise(() => new Promise<void>((resolve) => setTimeout(resolve, 2)))
+      yield* TestClock.adjust("1 second")
+    }
+  })
+
 const backends = [
   ["memory", Outbox.layerMemory],
+  ["file", fileOutbox],
   ["sqlite", sqliteOutbox]
 ] as const
 
@@ -75,7 +91,7 @@ describe.each(backends)("Outbox on %s", (_, layer) => {
         submit: (s) => Effect.sync(() => calls.push(s.invoice.uuid)).pipe(Effect.andThen(Effect.fail(unavailable()))),
         retry: { times: 2 }
       }))
-      yield* TestClock.adjust("1 minute")
+      yield* settle(fiber)
       const result = yield* Fiber.join(fiber)
       assert.deepStrictEqual(calls, ["a", "a", "a"]) // 1 try + 2 retries, then the outage ends the drain
       assert.deepStrictEqual(result, { submitted: 0, failed: 1, rejected: 0, remaining: 2, stoppedEarly: true })
@@ -92,7 +108,7 @@ describe.each(backends)("Outbox on %s", (_, layer) => {
       const fiber = yield* Effect.forkChild(outbox.drain({
         submit: () => (++n < 3 ? Effect.fail(unavailable()) : Effect.void)
       }))
-      yield* TestClock.adjust("1 minute")
+      yield* settle(fiber)
       const result = yield* Fiber.join(fiber)
       assert.strictEqual(result.submitted, 1)
       assert.strictEqual(n, 3)
@@ -139,6 +155,47 @@ describe.each(backends)("Outbox on %s", (_, layer) => {
       assert.include(warned[0]!, "22.0 h old")
       assert.lengthOf(yield* outbox.pending(), 2)
     })))
+})
+
+describe("Outbox on file", () => {
+  it.effect("queued invoices survive a restart: a new outbox on the same directory sees them, in order", () =>
+    Effect.gen(function*() {
+      const dir = tempDir()
+      const open = () => Outbox.layerFile({ dir }).pipe(Layer.provide(NodeFileSystem.layer))
+      yield* Effect.gen(function*() {
+        const outbox = yield* Outbox.Outbox
+        // Same millisecond on purpose: the order must come from the file, not from the clock.
+        for (const id of ["b", "a", "c"]) yield* outbox.enqueue(signedInvoice({ uuid: id }))
+        yield* outbox.drain({ submit: (s) => (s.invoice.uuid === "b" ? Effect.fail(unavailable()) : Effect.void), retry: { times: 0 } })
+      }).pipe(Effect.provide(open()))
+      const after = yield* Effect.flatMap(Outbox.Outbox, (outbox) => outbox.pending()).pipe(Effect.provide(open()))
+      // The outage on "b" ended the drain: nothing was lost, and the queue order is the enqueue order.
+      assert.deepStrictEqual(after.map((i) => [i.id, i.attempts, i.status]), [["b", 1, "pending"], ["a", 0, "pending"], ["c", 0, "pending"]])
+      assert.include(after[0]!.lastError ?? "", "FatooraUnavailable")
+      assert.deepStrictEqual(after[0]!.signed.invoice.uuid, "b")
+    }))
+
+  it.effect("keeps the first-in-first-out order across a restart", () =>
+    Effect.gen(function*() {
+      const dir = tempDir()
+      const open = () => Outbox.layerFile({ dir }).pipe(Layer.provide(NodeFileSystem.layer))
+      yield* Effect.gen(function*() {
+        const outbox = yield* Outbox.Outbox
+        for (const id of ["z", "m", "a"]) yield* outbox.enqueue(signedInvoice({ uuid: id }))
+      }).pipe(Effect.provide(open()))
+      const ids = yield* Effect.flatMap(Outbox.Outbox, (outbox) => outbox.pending()).pipe(Effect.provide(open()))
+      assert.deepStrictEqual(ids.map((i) => i.id), ["z", "m", "a"])
+    }))
+
+  it.effect("an unreadable file fails with OutboxError instead of being skipped", () =>
+    Effect.gen(function*() {
+      const dir = tempDir()
+      const layer = Outbox.layerFile({ dir }).pipe(Layer.provide(NodeFileSystem.layer))
+      writeFileSync(`${dir}/broken.json`, "{ not json")
+      const failure = yield* Effect.flatMap(Outbox.Outbox, (outbox) => outbox.pending()).pipe(Effect.provide(layer), Effect.flip)
+      assert.strictEqual(failure._tag, "OutboxError")
+      assert.include(failure.message, "broken.json")
+    }))
 })
 
 describe("Outbox on sql", () => {

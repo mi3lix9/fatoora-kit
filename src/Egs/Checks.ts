@@ -2,6 +2,17 @@
  * The checks `egs.check` adds to the XML validation: QR, SIGNATURE and PIH,
  * built on slice A (`Qr.verify`, `Signature.verify`) and the invoice chain
  * fields. Each is a `Stage` so `Validation.validate({ extraStages })` can run it.
+ *
+ * Issue codes are the official SDK's (R3.4.8): QR `QRCODE_INVALID`, `sellerName`,
+ * `hashedXml`, ...; SIGNATURE `invoiceSignedDataDigestValue`, `signatureValue`, ...;
+ * PIH `KSA-13`. `test/validation/stages.test.ts` compares every stage with the SDK's
+ * result on 21 tampered invoices.
+ *
+ * Stricter than the SDK on purpose: the SDK runs QR and SIGNATURE only on simplified
+ * invoices (`InvoiceTypeCode/@name` starting `02`), while `egs.check` runs them on every
+ * invoice this library signed, standard ones too, because a broken signature there is
+ * rejected by clearance. The SDK also compares the PIH with one configured value; here
+ * it is compared with the previous invoice's hash (`previousHash`) or the chain head.
  */
 import { Effect } from "effect"
 import { INITIAL_PIH } from "./Record.js"
@@ -63,11 +74,11 @@ export const qrIssues = (doc: XmlDocument, xml: string): Effect.Effect<ReadonlyA
   const embedded = Qr.embeddedQr(doc)
   if (embedded === undefined || embedded === "") {
     return Effect.succeed([
-      error("QR", "QR-MISSING", "The invoice has no QR code (AdditionalDocumentReference ID QR)", "Sign the invoice with egs.sign")
+      error("QR", "QRCODE_INVALID", "The invoice has no QR code (AdditionalDocumentReference ID QR)", "Sign the invoice with egs.sign")
     ])
   }
   return Qr.verify(embedded, xml).pipe(
-    Effect.catchTag("XmlError", (e) => Effect.succeed([error("QR", "QR-INVALID", e.message)]))
+    Effect.catchTag("XmlError", (e) => Effect.succeed([error("QR", "QRCODE_INVALID", e.message)]))
   )
 }
 
@@ -88,7 +99,8 @@ export interface PihExpectation {
 }
 
 /**
- * PIH issues: the ICV and PIH are present and well formed; PIH equals the
+ * PIH issues: the ICV and PIH are present and well formed (a missing or wrong PIH is
+ * `KSA-13`, the SDK's code; ICV problems have no SDK code); PIH equals the
  * previous hash when it is known (an explicit `previousHash`, or the initial
  * PIH for ICV 1); and the invoice does not claim an ICV beyond the device's
  * chain head, nor the head's ICV with a different hash.
@@ -100,13 +112,13 @@ export const pihIssues = (doc: XmlDocument, expected: PihExpectation = {}): Read
     out.push(error("PIH", "ICV-INVALID", `The invoice counter (ICV) is ${icv === undefined ? "missing" : `"${icv}"`}`, "Sign through egs.sign, which sets ICV = previous + 1"))
   }
   if (pih === undefined) {
-    out.push(error("PIH", "PIH-MISSING", "The invoice has no previous invoice hash (PIH)", "Sign through egs.sign, which sets PIH = previous hash"))
+    out.push(error("PIH", "KSA-13", "The invoice has no previous invoice hash (PIH)", "Sign through egs.sign, which sets PIH = previous hash"))
     return out
   }
   const number = icv !== undefined && /^\d+$/.test(icv) ? Number(icv) : undefined
   const previous = expected.previousHash ?? (number === 1 ? INITIAL_PIH : undefined)
   if (previous !== undefined && pih !== previous) {
-    out.push(error("PIH", "PIH-MISMATCH", `The PIH is ${pih} but the previous invoice's hash is ${previous}`, "Sign the invoice again so it chains onto the previous one"))
+    out.push(error("PIH", "KSA-13", `The PIH is ${pih} but the previous invoice's hash is ${previous}`, "Sign the invoice again so it chains onto the previous one"))
   }
   if (expected.head !== undefined && number !== undefined) {
     if (number > expected.head.icv) {

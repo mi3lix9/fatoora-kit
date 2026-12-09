@@ -1,6 +1,8 @@
 import { secp256k1 } from "@noble/curves/secp256k1.js"
 import { assert, describe, it } from "@effect/vitest"
 import { Effect, Redacted } from "effect"
+import { InvoiceRejected } from "../../src/Errors.js"
+import { Fatoora } from "../../src/Fatoora.js"
 import { parse as parseCertificate } from "../../src/Crypto/Certificate.js"
 import { readTlv, readChildren } from "../../src/Crypto/Der.js"
 import * as Egs from "../../src/Egs/index.js"
@@ -151,4 +153,47 @@ describe("renewal and expiry", () => {
       assert.strictEqual(gone._tag, "EgsNotReady")
       assert.match((yield* egs.status).warnings[0]!, /expired/)
     })))
+
+  describe("a compliance sample ZATCA already holds", () => {
+    const message = "Compliance check already completed for SIMPLIFIED."
+    /** Every compliance invoice check is answered with a rejection of this status and the "Submitted before" body. */
+    const rejectingWith = (status: number) =>
+      Effect.gen(function*() {
+        const base = yield* Fatoora
+        const egs = yield* Egs.make(egsInput("egs-1"))
+        const fatoora = Fatoora.of({
+          ...base,
+          // The fake records the sample, then answers as ZATCA does when it already holds one.
+          complianceInvoice: (request) =>
+            Effect.flatMap(base.complianceInvoice(request), () =>
+              Effect.fail(
+                new InvoiceRejected({
+                  message,
+                  status,
+                  errors: [{ code: "Submitted before", category: "SERVER", severity: "error", message }],
+                  warnings: [],
+                  retryable: false
+                })
+              ))
+        })
+        return yield* egs.onboard({ otp: "123345" }).pipe(Effect.provideService(Fatoora, fatoora), Effect.result)
+      })
+
+    it.effect("HTTP 406 \"Submitted before\" counts as done: onboarding continues to the production CSID", () =>
+      withZatca(Effect.gen(function*() {
+        const result = yield* rejectingWith(406)
+        assert.strictEqual(result._tag, "Success")
+        if (result._tag === "Success") assert.strictEqual(result.success.stage, "production")
+      })))
+
+    it.effect("the same words in a 400 are a real rejection and are not swallowed", () =>
+      withZatca(Effect.gen(function*() {
+        const result = yield* rejectingWith(400)
+        assert.strictEqual(result._tag, "Failure")
+        if (result._tag === "Failure") {
+          assert.strictEqual(result.failure._tag, "InvoiceRejected")
+          if (result.failure._tag === "InvoiceRejected") assert.strictEqual(result.failure.status, 400)
+        }
+      })))
+  })
 })

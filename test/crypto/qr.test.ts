@@ -64,7 +64,7 @@ it.effect("Qr.verify accepts the embedded QR of every official sample and flags 
     const xml = readSample("Simplified/Invoice/Simplified_Invoice.xml")
     const tags = yield* Qr.fromSignedXml(xml)
     const issues = yield* Qr.verify(Qr.encode({ ...tags, total: "999.99" }), xml)
-    expect(issues.map((i) => i.code)).toEqual(["QR-TAG-4"])
+    expect(issues.map((i) => i.code)).toEqual(["invoiceTotal"])
     expect(issues[0]?.category).toBe("QR")
   }))
 

@@ -16,7 +16,7 @@
 import { secp256k1 } from "@noble/curves/secp256k1.js"
 import { sha256 } from "@noble/hashes/sha2.js"
 import { DOMParser } from "@xmldom/xmldom"
-import { Clock, Effect } from "effect"
+import { Clock, DateTime, Effect } from "effect"
 import type { Certificate } from "./Crypto/Certificate.js"
 import * as CertificateModule from "./Crypto/Certificate.js"
 import { fromBase64, toBase64, toHex } from "./Crypto/Der.js"
@@ -186,7 +186,7 @@ const firstByNs = (doc: XmlDocument | XmlElement, ns: string, local: string): Xm
 
 const textOf = (el: XmlElement | undefined): string | undefined => el?.textContent?.trim()
 
-const formatSigningTime = (millis: number): string => new Date(millis).toISOString().slice(0, 19)
+const formatSigningTime = (millis: number): string => DateTime.formatIso(DateTime.makeUnsafe(millis)).slice(0, 19)
 
 /** Parse an XML fragment (with the invoice namespaces in scope) and import its top-level nodes into `doc`. */
 const importFragment = (doc: XmlDocument, xml: string): Array<XmlNode> => {
@@ -288,10 +288,14 @@ const issue = (code: string, message: string, fix?: string): Issue => ({
 })
 
 /**
- * Verify the signature block of a signed invoice and return every problem:
- * invoice digest vs recomputed hash, `SignedProperties` digest, the ECDSA
- * signature with the embedded certificate, the certificate digest and the
- * issuer/serial it claims. An empty list means the signature is valid.
+ * Verify the signature block of a signed invoice and return every problem, with the
+ * SDK's issue codes (`SignatureValidator`): `invoiceSignedDataDigestValue` (digest vs
+ * recomputed hash), `xadesSignedPropertiesDigestValue`, `signatureValue` (the ECDSA
+ * signature over the recomputed hash with the embedded certificate), `certificate`
+ * (unreadable), `signingCertificateDigestValue`, `X509IssuerName` and `X509SerialNumber`.
+ * Structural problems (`SIGNATURE-MISSING`, `SIGNATURE-INCOMPLETE`,
+ * `SIGNATURE-PROPERTIES-MISSING`) have no SDK code: the SDK fails with an exception there.
+ * An empty list means the signature is valid.
  */
 export const verify = (xml: string): Effect.Effect<ReadonlyArray<Issue>, XmlError> =>
   Effect.gen(function*() {
@@ -315,7 +319,7 @@ export const verify = (xml: string): Effect.Effect<ReadonlyArray<Issue>, XmlErro
     const copy = yield* parse(xml)
     const actualHash = sha256Base64(canonicalize(stripSignatureParts(copy)))
     if (actualHash !== claimedHash) {
-      issues.push(issue("SIGNATURE-INVOICE-DIGEST", `The invoice digest is ${claimedHash} but the invoice hashes to ${actualHash}`, "The invoice changed after signing; sign it again"))
+      issues.push(issue("invoiceSignedDataDigestValue", `The invoice digest is ${claimedHash} but the invoice hashes to ${actualHash}`, "The invoice changed after signing; sign it again"))
     }
 
     // 2. SignedProperties digest.
@@ -323,19 +327,20 @@ export const verify = (xml: string): Effect.Effect<ReadonlyArray<Issue>, XmlErro
     if (properties === undefined) {
       issues.push(issue("SIGNATURE-PROPERTIES-MISSING", "The signature has no xades:SignedProperties"))
     } else if (hexDigestBase64(signedPropertiesText(properties)) !== claimedProps) {
-      issues.push(issue("SIGNATURE-PROPERTIES-DIGEST", "The SignedProperties digest does not match the signed properties"))
+      issues.push(issue("xadesSignedPropertiesDigestValue", "The SignedProperties digest does not match the signed properties"))
     }
 
-    // 3. ECDSA signature over SHA-256(invoice hash bytes), with the embedded certificate.
+    // 3. ECDSA signature over SHA-256(invoice hash bytes), with the embedded certificate. Like the
+    // SDK it is checked against the recomputed hash, so a tampered digest is reported once, as a digest error.
     const parsed = yield* Effect.result(CertificateModule.parse(certText))
     if (parsed._tag === "Failure") {
-      issues.push(issue("SIGNATURE-CERTIFICATE", parsed.failure.message))
+      issues.push(issue("certificate", parsed.failure.message))
       return issues
     }
     const cert = parsed.success
     const valid = (() => {
       try {
-        return secp256k1.verify(fromBase64(signatureValue), fromBase64(claimedHash), cert.publicKey, {
+        return secp256k1.verify(fromBase64(signatureValue), fromBase64(actualHash), cert.publicKey, {
           format: "der",
           prehash: true,
           lowS: false
@@ -345,7 +350,7 @@ export const verify = (xml: string): Effect.Effect<ReadonlyArray<Issue>, XmlErro
       }
     })()
     if (!valid) {
-      issues.push(issue("SIGNATURE-VALUE", "The ECDSA signature does not verify with the embedded certificate's public key"))
+      issues.push(issue("signatureValue", "The ECDSA signature does not verify with the embedded certificate's public key"))
     }
 
     // 4. Certificate digest, issuer and serial claimed in SignedProperties.
@@ -353,15 +358,15 @@ export const verify = (xml: string): Effect.Effect<ReadonlyArray<Issue>, XmlErro
       const certDigest = firstByNs(properties, XADES, "CertDigest")
       const claimedCertDigest = certDigest === undefined ? undefined : textOf(firstByNs(certDigest, DS, "DigestValue"))
       if (claimedCertDigest !== cert.digest) {
-        issues.push(issue("SIGNATURE-CERTIFICATE-DIGEST", "xades:CertDigest does not match the embedded certificate"))
+        issues.push(issue("signingCertificateDigestValue", "xades:CertDigest does not match the embedded certificate"))
       }
       const claimedIssuer = textOf(firstByNs(properties, DS, "X509IssuerName"))
       if (claimedIssuer !== cert.issuer) {
-        issues.push(issue("SIGNATURE-ISSUER", `X509IssuerName is "${claimedIssuer ?? ""}" but the certificate issuer is "${cert.issuer}"`))
+        issues.push(issue("X509IssuerName", `X509IssuerName is "${claimedIssuer ?? ""}" but the certificate issuer is "${cert.issuer}"`))
       }
       const claimedSerial = textOf(firstByNs(properties, DS, "X509SerialNumber"))
       if (claimedSerial !== cert.serialNumber) {
-        issues.push(issue("SIGNATURE-SERIAL", `X509SerialNumber is "${claimedSerial ?? ""}" but the certificate serial is "${cert.serialNumber}"`))
+        issues.push(issue("X509SerialNumber", `X509SerialNumber is "${claimedSerial ?? ""}" but the certificate serial is "${cert.serialNumber}"`))
       }
     }
     return issues

@@ -7,7 +7,7 @@
  * the field name as additional data, so a ciphertext cannot be moved to another
  * record or field. Everything else is stored as plain JSON.
  */
-import { Effect, Redacted, Schema } from "effect"
+import { Effect, Predicate, Redacted, Schema } from "effect"
 import { Base64 } from "effect/encoding"
 import { Record } from "../Egs/Record.js"
 import { EgsStoreError } from "../Errors.js"
@@ -98,11 +98,10 @@ type Json = { [k: string]: unknown }
 /** The secret strings inside an encoded record: [field name, container, key]. */
 const secretSlots = (json: Json): ReadonlyArray<readonly [string, Json, string]> => {
   const slots: Array<readonly [string, Json, string]> = []
-  const key = json.key as Json | undefined
-  if (key?._tag === "Local") slots.push(["key", key, "privateKeyPem"])
+  if (Predicate.isObject(json.key) && json.key._tag === "Local") slots.push(["key", json.key, "privateKeyPem"])
   for (const name of ["compliance", "production"] as const) {
-    const credentials = json[name] as Json | undefined
-    if (credentials !== undefined) slots.push([`${name}.secret`, credentials, "secret"])
+    const credentials = json[name]
+    if (Predicate.isObject(credentials)) slots.push([`${name}.secret`, credentials, "secret"])
   }
   return slots
 }
@@ -125,14 +124,16 @@ export const encodeRecord = (record: Record, cipher: Cipher | undefined): Effect
 /** Parse JSON text into a validated `Record`, opening sealed secrets. */
 export const decodeRecord = (text: string, cipher: Cipher | undefined): Effect.Effect<Record, EgsStoreError> =>
   Effect.gen(function*() {
-    const json = yield* Effect.try({
-      try: () => JSON.parse(text) as Json,
+    const parsed = yield* Effect.try({
+      try: (): unknown => JSON.parse(text),
       catch: (cause) => fail("stored record is not valid JSON", cause)
     })
-    const id = typeof json.id === "string" ? json.id : "?"
+    if (!Predicate.isObject(parsed)) return yield* fail("stored record is not a JSON object")
+    const json: Json = parsed
+    const id = Predicate.isString(json.id) ? json.id : "?"
     for (const [field, holder, name] of secretSlots(json)) {
       const value = holder[name]
-      if (typeof value === "string" && value.startsWith(PREFIX)) {
+      if (Predicate.isString(value) && value.startsWith(PREFIX)) {
         if (cipher === undefined) {
           return yield* fail(`record "${id}" is encrypted but no encryptionKey was configured`)
         }

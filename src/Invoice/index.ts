@@ -4,7 +4,8 @@
  * `Info`; `Invoice.toXml` writes it as unsigned UBL 2.1 and `Invoice.parse`
  * reads any UBL invoice back.
  */
-import { Clock, DateTime, Effect, Random, Schema, SchemaIssue } from "effect"
+import { Clock, DateTime, Effect, Random, Schema } from "effect"
+import { schemaIssues } from "../internal/schemaIssues.js"
 import { InvalidInput, type Issue } from "../Errors.js"
 import { build, type Resolved } from "./Calc.js"
 import { check } from "./Check.js"
@@ -29,29 +30,6 @@ export type MakeInput =
 
 /** Saudi Arabia has no daylight saving: Asia/Riyadh is always UTC+03:00. */
 const RIYADH_OFFSET_MS = 3 * 60 * 60 * 1000
-
-const schemaCode = (path: ReadonlyArray<string | number>): string => {
-  const key = path.join(".")
-  if (key === "issueDate" || key.endsWith("Date") || key.endsWith("start") || key.endsWith("end")) return "BR-KSA-F-01"
-  if (key === "issueTime" || key.endsWith("issueTime")) return "BR-KSA-F-02"
-  if (key === "seller.vatNumber") return "BR-KSA-39"
-  if (key === "buyer.vatNumber") return "BR-KSA-44"
-  if (key === "number") return "BR-02"
-  return "INPUT-SCHEMA"
-}
-
-const schemaIssues = (error: Schema.SchemaError): ReadonlyArray<Issue> =>
-  SchemaIssue.makeFormatterStandardSchemaV1()(error.issue).issues.map((entry): Issue => {
-    const path = (entry.path ?? []).map((segment) => (typeof segment === "number" ? segment : String(segment)))
-    return {
-      code: schemaCode(path),
-      category: "INPUT",
-      severity: "error",
-      message: entry.message,
-      fix: path.length === 0 ? "Pass an object as documented for Invoice.Input" : `Correct the value at ${path.join(".")}`,
-      path
-    }
-  })
 
 const invalid = (issues: ReadonlyArray<Issue>): InvalidInput =>
   new InvalidInput({
@@ -96,7 +74,7 @@ const dropUndefined = (value: unknown): unknown => {
 
 const construct = Effect.fnUntraced(function*(kind: Kind, raw: unknown): Effect.fn.Return<Info, InvalidInput> {
   const input = yield* Schema.decodeUnknownEffect(Input, { errors: "all" })(dropUndefined(raw)).pipe(
-    Effect.mapError((error) => invalid(schemaIssues(error)))
+    Effect.mapError((error) => invalid(schemaIssues(error, "Invoice.Input")))
   )
   const issues = check(kind, input)
   if (issues.length > 0) return yield* invalid(issues)

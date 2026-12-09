@@ -5,6 +5,7 @@
  */
 import { secp256k1 } from "@noble/curves/secp256k1.js"
 import { sha256 } from "@noble/hashes/sha2.js"
+import { DateTime } from "effect"
 import {
   bitString,
   bytesToBigInt,
@@ -86,9 +87,9 @@ const pad = (n: number, width = 2) => String(n).padStart(width, "0")
 
 /** UTCTime up to 2049, GeneralizedTime after. */
 const time = (millis: number): Uint8Array => {
-  const d = new Date(millis)
-  const tail = `${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`
-  const year = d.getUTCFullYear()
+  const d = DateTime.toPartsUtc(DateTime.makeUnsafe(millis))
+  const tail = `${pad(d.month)}${pad(d.day)}${pad(d.hour)}${pad(d.minute)}${pad(d.second)}Z`
+  const year = d.year
   return year < 2050 ? tlv(0x17, utf8(`${pad(year % 100)}${tail}`)) : tlv(0x18, utf8(`${pad(year, 4)}${tail}`))
 }
 

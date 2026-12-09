@@ -27,7 +27,8 @@
  * - Two drains running at once may submit the same item twice; ZATCA's 409 makes
  *   that harmless, but run one drainer per outbox where you can.
  */
-import { Clock, Context, DateTime, Duration, Effect, Layer, Ref, Schedule, Schema } from "effect"
+import { Clock, Context, DateTime, Duration, Effect, Layer, Option, Ref, Schedule, Schema } from "effect"
+import { describeError, tagOf } from "../internal/errorInfo.js"
 import { Signed } from "../Invoice/Model.js"
 
 /** The outbox storage failed. */
@@ -105,28 +106,13 @@ const SAUDI_OFFSET = "+03:00"
 
 const iso = (millis: number) => DateTime.formatIso(DateTime.makeUnsafe(millis))
 
-const messageOf = (error: unknown): string => {
-  if (typeof error === "object" && error !== null) {
-    const record = error as { readonly _tag?: unknown; readonly message?: unknown }
-    const tag = typeof record._tag === "string" ? record._tag : undefined
-    const message = typeof record.message === "string" ? record.message : undefined
-    if (tag !== undefined && message !== undefined) return `${tag}: ${message}`
-    if (message !== undefined) return message
-    if (tag !== undefined) return tag
-  }
-  return String(error)
-}
-
-const tagOf = (error: unknown): string | undefined =>
-  typeof error === "object" && error !== null && typeof (error as { _tag?: unknown })._tag === "string"
-    ? (error as { _tag: string })._tag
-    : undefined
-
-/** When the invoice was issued, in epoch millis (issue date/time are Saudi local time). */
-const issuedAt = (item: Item): number => {
-  const parsed = Date.parse(`${item.signed.invoice.issueDate}T${item.signed.invoice.issueTime}${SAUDI_OFFSET}`)
-  return Number.isNaN(parsed) ? Date.parse(item.enqueuedAt) : parsed
-}
+/** When the invoice was issued, in epoch millis (issue date/time are Saudi local time); the enqueue time when they do not parse. */
+const issuedAt = (item: Item): number =>
+  DateTime.make(`${item.signed.invoice.issueDate}T${item.signed.invoice.issueTime}${SAUDI_OFFSET}`).pipe(
+    Option.orElse(() => DateTime.make(item.enqueuedAt)),
+    Option.map(DateTime.toEpochMillis),
+    Option.getOrElse(() => Number.NaN)
+  )
 
 /** Build the `Outbox` service on a storage backend. */
 export const make = (backend: Backend): Interface => {
@@ -194,7 +180,7 @@ export const make = (backend: Backend): Interface => {
                   ...item,
                   attempts: item.attempts + made,
                   lastAttemptAt: iso(now),
-                  lastError: messageOf(error),
+                  lastError: describeError(error),
                   status
                 })
                 if (status === "rejected") rejected++

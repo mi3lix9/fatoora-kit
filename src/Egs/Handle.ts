@@ -126,10 +126,14 @@ export interface Handle {
    */
   readonly sign: (info: Info) => Effect.Effect<Signed, SignError, EgsStore | Signer | ZatcaEnv>
   /**
-   * Run every local check without calling ZATCA: XML rules (once slice C is wired),
+   * Run every local check without calling ZATCA: the XML rules (XSD, EN 16931, KSA),
    * QR, SIGNATURE and PIH. `options.previousHash` is the hash the previous invoice
    * must have; without it PIH is checked for ICV 1 and against the chain head.
-   * Returns the report; it does not fail on errors.
+   * Returns the report; it does not fail on errors. Issue codes are the official SDK's.
+   *
+   * Stricter than the SDK on purpose: QR and SIGNATURE are checked on every invoice
+   * signed here, standard ones too (the SDK verifies them only for simplified invoices),
+   * and the PIH is compared with the chain, not with one configured value.
    */
   readonly check: (signed: Signed, options?: { readonly previousHash?: string }) => Effect.Effect<ValidationReport, StoreError | XmlError, EgsStore>
   /**
@@ -160,7 +164,8 @@ export interface Handle {
 const EXPIRY_WARNING_DAYS = 30
 const DAY_MS = 24 * 60 * 60 * 1000
 
-const iso = (millis: number) => DateTime.formatIso(DateTime.makeUnsafe(millis))
+/** Epoch millis of an ISO timestamp; none when it does not parse. */
+const millisOf = (value: string): Option.Option<number> => Option.map(DateTime.make(value), DateTime.toEpochMillis)
 
 const getRecord = Effect.fnUntraced(function*(id: string) {
   const store = yield* EgsStore
@@ -171,15 +176,33 @@ const getRecord = Effect.fnUntraced(function*(id: string) {
   return found.value
 })
 
-const isStale = (error: StoreError): boolean => error._tag === "EgsStoreError" && error.message.startsWith("stale version")
+const UPDATE_ATTEMPTS = 5
 
-/** Read, change and save a record, re-reading when another writer (a concurrent sign) bumped its version. */
+/**
+ * Read, change and save a record, re-reading when another writer got in between.
+ *
+ * `change` runs on a fresh read and cannot touch the chain: the chain written is always the store's
+ * own. The record is read again right before it is written, so a sign that landed since the first
+ * read is picked up even when the store does not bump `version` on `advance` (such a store breaks the
+ * `EgsStore` contract and is caught by `EgsStore.conformance`). A rejected save is retried, up to
+ * `UPDATE_ATTEMPTS` times, whenever the stored version moved: stores report a stale version in their
+ * own words (a callback store cannot use ours), so the version is compared instead of the message.
+ */
 const update = Effect.fnUntraced(function*(id: string, change: (record: Record) => Record) {
   const store = yield* EgsStore
-  yield* Effect.gen(function*() {
-    const record = yield* getRecord(id)
-    yield* store.save(change(record))
-  }).pipe(Effect.retry({ times: 3, while: isStale }))
+  for (let attempt = 1;; attempt++) {
+    const read = yield* getRecord(id)
+    const fresh = yield* getRecord(id)
+    const moved = fresh.version !== read.version || fresh.chain.icv !== read.chain.icv || fresh.chain.hash !== read.chain.hash
+    if (!moved) {
+      const saved = yield* Effect.result(store.save(new Record({ ...change(fresh), chain: fresh.chain })))
+      if (saved._tag === "Success") break
+      const now = yield* getRecord(id)
+      if (now.version === fresh.version || attempt >= UPDATE_ATTEMPTS) return yield* saved.failure
+    } else if (attempt >= UPDATE_ATTEMPTS) {
+      return yield* new EgsStoreError({ message: `EGS "${id}" kept changing while it was being updated (${UPDATE_ATTEMPTS} attempts)` })
+    }
+  }
   return yield* getRecord(id)
 })
 
@@ -251,8 +274,13 @@ const makeCsr = (record: Record, env: ZatcaEnv["Service"], key: KeyRef) => {
   })
 }
 
+/**
+ * ZATCA answers a compliance sample it already holds with HTTP 406 and the code "Submitted before"
+ * (forum topics 8432, 8996, 8219). Only that status counts: any other rejection that merely mentions
+ * the words (a 400 validation error, say) is a real failure.
+ */
 const submittedBefore = (error: InvoiceRejected): boolean =>
-  error.errors.some((issue) => /submitted before|already completed/i.test(`${issue.code} ${issue.message}`))
+  error.status === 406 && error.errors.some((issue) => /submitted before|already completed/i.test(`${issue.code} ${issue.message}`))
 
 const certificateInfo = Effect.fnUntraced(function*(record: Record) {
   const credentials = record.production ?? record.compliance
@@ -266,7 +294,8 @@ const statusOf = Effect.fnUntraced(function*(record: Record) {
   const now = yield* Clock.currentTimeMillis
   const warnings: Array<string> = []
   if (certificate !== undefined) {
-    const left = Date.parse(certificate.expiresAt) - now
+    const expiry = millisOf(certificate.expiresAt)
+    const left = Option.isSome(expiry) ? expiry.value - now : Number.POSITIVE_INFINITY
     if (left < 0) warnings.push(`The certificate expired on ${certificate.expiresAt}: run egs.renew({ otp }) (or egs.onboard if it never reached production)`)
     else if (left < EXPIRY_WARNING_DAYS * DAY_MS) {
       warnings.push(`The certificate expires on ${certificate.expiresAt} (in ${Math.ceil(left / DAY_MS)} days): run egs.renew({ otp }) with a fresh OTP`)
@@ -434,7 +463,7 @@ export const handle = (id: string): Handle => {
     }
     const certificate = yield* parseCertificate(production.binarySecurityToken)
     const now = yield* Clock.currentTimeMillis
-    if (Date.parse(certificate.notAfter) < now) {
+    if (Option.exists(millisOf(certificate.notAfter), (end) => end < now)) {
       return yield* new EgsNotReady({
         id,
         message: `The production certificate of EGS "${id}" expired on ${certificate.notAfter}`,

@@ -1,5 +1,6 @@
 import qrcode from "qrcode-generator"
 import { PDFDocument, type PDFImage } from "pdf-lib"
+import { DateTime, Option } from "effect"
 import { PdfError } from "../Errors.js"
 import type { Info } from "../Invoice/Model.js"
 import { type Sheet } from "./Canvas.js"
@@ -31,13 +32,13 @@ export const resolveSource = (input: PdfInput): Source => {
 /** Filesystem-safe name of the embedded XML: `<invoice number>.xml`. */
 export const attachmentName = (info: Info): string => `${info.number.replace(/[^A-Za-z0-9._-]+/g, "_")}.xml`
 
-/** The invoice issue instant. Issue times are Saudi local time (UTC+3). */
+/** The invoice issue instant, as the `Date` pdf-lib takes. Issue times are Saudi local time (UTC+3). */
 export const issueInstant = (info: Info): Date => {
-  const date = new Date(`${info.issueDate}T${info.issueTime}+03:00`)
-  if (Number.isNaN(date.getTime())) {
+  const instant = DateTime.make(`${info.issueDate}T${info.issueTime}+03:00`)
+  if (Option.isNone(instant)) {
     throw new PdfError({ reason: "Render", message: `Invalid issue date/time: ${info.issueDate} ${info.issueTime}` })
   }
-  return date
+  return DateTime.toDateUtc(instant.value)
 }
 
 /** Embed a PNG or JPEG logo. */

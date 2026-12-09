@@ -196,6 +196,17 @@ describe("file store, shared directory", () => {
       assert.deepStrictEqual(readdirSync(dir).sort(), ["crashed.json"])
     }))
 
+  it.live("a record file that is not a record fails with EgsStoreError instead of crashing", () =>
+    Effect.gen(function*() {
+      const dir = tempDir()
+      const layer = Store.layerFile({ dir }).pipe(Layer.provide(NodeFileSystem.layer))
+      for (const [id, content] of [["null", "null"], ["array", "[]"], ["number", "5"], ["holes", '{"id":"holes","key":null,"production":null}']] as const) {
+        writeFileSync(join(dir, `${id}.json`), content)
+        const error = yield* Effect.flip(Effect.flatMap(EgsStore, (s) => s.get(id)).pipe(Effect.provide(layer)))
+        assert.strictEqual(error._tag, "EgsStoreError")
+      }
+    }))
+
   it.live("ids with path characters stay inside the directory", () =>
     Effect.gen(function*() {
       const dir = tempDir()

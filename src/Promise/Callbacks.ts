@@ -4,6 +4,8 @@
  * three functions.
  */
 import { Cause, Effect, Exit, Layer, Option, Schema } from "effect"
+import { ZatcaError, toZatcaError } from "./Error.js"
+import { conformance as effectConformance } from "../EgsStore/Conformance.js"
 import { type Device, Record } from "../Egs/Record.js"
 import type { Seller } from "../Invoice/Model.js"
 import type { ChainHead } from "../Egs/Record.js"
@@ -26,8 +28,14 @@ export interface CredentialsJson {
 /**
  * A stored EGS as plain JSON, the `Record` schema encoded. Secrets (`key.privateKeyPem`,
  * `compliance.secret`, `production.secret`) are plain strings: encrypt them in your storage,
- * or hold keys in a KMS (`key: { _tag: "Ref" }`). `version` is the optimistic-lock counter:
- * `save` receives the version you handed out and must store `version + 1`.
+ * or hold keys in a KMS (`key: { _tag: "Ref" }`). `version` is the optimistic-lock counter,
+ * and EVERY write bumps it by one:
+ * - `save` receives the version you handed out, rejects it when it is not the stored one, and stores `version + 1`;
+ * - `advance` stores the new chain head together with `version + 1`.
+ *
+ * `advance` must bump it too: a `save` of a record read before an `advance` (a renewal racing a
+ * signature) has to be rejected, otherwise it writes the old ICV/PIH chain back and the next invoice
+ * reuses an ICV. Prove your store with `conformance(store)`.
  */
 export interface RecordJson {
   readonly id: string
@@ -57,11 +65,17 @@ export interface StoreFilter {
  * mutex), call `sign(head)`, store the `head` it returns and return its
  * `value`, so two app instances never issue the same ICV. Throw to abort: the
  * head stays as it was.
+ *
+ * The contract, which `conformance(store)` checks:
+ * - `save` rejects a stale `version` and stores `version + 1`;
+ * - `advance` stores the new head AND `version + 1`, so a record read before it can no longer be
+ *   saved (otherwise that save would roll the chain back);
+ * - concurrent `advance` calls for one id are serialized.
  */
 export interface CallbackStore {
   /** The record, or `undefined` / `null` when there is none. */
   readonly get: (id: string) => Promise<RecordJson | undefined | null>
-  /** Insert or replace. Reject a stale `version` (optimistic lock) with an error. */
+  /** Insert or replace. Reject a stale `version` (optimistic lock) with an error; store `version + 1`. */
   readonly save: (record: RecordJson) => Promise<void>
   readonly list: (filter?: StoreFilter) => Promise<ReadonlyArray<RecordJson>>
   readonly remove: (id: string) => Promise<void>
@@ -69,6 +83,29 @@ export interface CallbackStore {
     id: string,
     sign: (head: ChainHead) => Promise<{ readonly value: A; readonly head: ChainHead }>
   ) => Promise<A>
+}
+
+/**
+ * Check that your `CallbackStore` honours the contract: get / save / list / remove, a stale `version`
+ * rejected, `advance` bumping `version`, secrets round-tripping, and 50 concurrent `advance` calls
+ * yielding 50 distinct consecutive ICVs. Run it in your test suite (or at startup) against a
+ * scratch database or the real one: it only touches records whose ids it generates, and removes them.
+ * Rejects with a `ZatcaError` (`_tag` `ConformanceError`) whose message names the broken step.
+ *
+ * ```ts
+ * import { conformance } from "zatca-effect/promise"
+ * await conformance(myStore)
+ * ```
+ */
+export const conformance = async (callbacks: CallbackStore): Promise<void> => {
+  const exit = await Effect.runPromiseExit(
+    effectConformance(storeLayer(callbacks)).pipe(
+      Effect.mapError((error) =>
+        error._tag === "ConformanceError" ? new ZatcaError({ _tag: "ConformanceError", message: `${error.step}: ${error.message}` }) : error
+      )
+    )
+  )
+  if (Exit.isFailure(exit)) throw toZatcaError(exit.cause)
 }
 
 /** Wraps a failure of the signing step so it can cross your `advance` callback and come back as the original error. */

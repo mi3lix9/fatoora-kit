@@ -17,6 +17,7 @@ import * as Hash from "../Hash.js"
 import { NS } from "../Hash.js"
 import { parse } from "../Xml/index.js"
 import type { XmlDocument, XmlElement } from "../Xml/index.js"
+import { parse as parseCertificate } from "../Crypto/Certificate.js"
 import { concat, fromBase64, toBase64 } from "../Crypto/Der.js"
 
 /** Decoded QR contents. Tags 6-9 are absent on a Phase 1 QR. */
@@ -196,56 +197,72 @@ export const fromSignedXml = (xml: string): Effect.Effect<Tags, XmlError> =>
       : decode(value)
   })
 
-const issue = (code: string, message: string, fix?: string): Issue => ({
+const issue = (code: string, message: string, fix?: string, severity: Issue["severity"] = "error"): Issue => ({
   code,
   category: "QR",
-  severity: "error",
+  severity,
   message,
   ...(fix === undefined ? {} : { fix })
 })
 
+const sameBytes = (a: Uint8Array | undefined, b: Uint8Array): boolean =>
+  a !== undefined && a.length === b.length && a.every((x, i) => x === b[i])
+
 /**
- * Check a QR payload against its invoice: tags 1-5 equal the invoice fields,
- * tag 6 equals the recomputed invoice hash and `ds:DigestValue`, tag 7 equals
- * `ds:SignatureValue`, and simplified invoices carry tags 8 and 9. Returns
- * every problem found; an empty list means the QR is consistent.
+ * Check a QR payload against its invoice, with the SDK's issue codes (`QrCodeValidator`):
+ * `QRCODE_INVALID` (not a ZATCA TLV), `sellerName` (tag 1), `vatRegistrationNumber` (2),
+ * `timeStamp` (3, a warning like the SDK's), `invoiceTotal` (4), `hashedXml` (6: the
+ * recomputed invoice hash), `digital signature` (7: `ds:SignatureValue`), `publicKey` (8)
+ * and `certificate signature` (9) against the embedded certificate. Returns every problem;
+ * an empty list means the QR is consistent.
+ *
+ * Stricter than the SDK on purpose: tag 5 (VAT total) is compared with the invoice too
+ * (`vatTotal`), and tags 8 and 9 are required on simplified invoices.
  */
 export const verify = (qr: string, xml: string): Effect.Effect<ReadonlyArray<Issue>, XmlError> =>
   Effect.gen(function*() {
     const doc = yield* parse(xml)
     const decoded = yield* Effect.result(decode(qr))
-    if (decoded._tag === "Failure") return [issue("QR-TLV", decoded.failure.message)]
+    if (decoded._tag === "Failure") {
+      return [issue("QRCODE_INVALID", `Invalid QR code format: ${decoded.failure.message}`, "Regenerate the QR with egs.sign; it must be the ZATCA TLV, base64 encoded")]
+    }
     const tags = decoded.success
     const issues: Array<Issue> = []
     const expected = invoiceFields(doc)
-    const pairs: ReadonlyArray<readonly [number, string, string, string]> = [
-      [1, "sellerName", tags.sellerName, expected.sellerName],
-      [2, "vatNumber", tags.vatNumber, expected.vatNumber],
-      [3, "timestamp", tags.timestamp, expected.timestamp],
-      [4, "total", tags.total, expected.total],
-      [5, "vatTotal", tags.vatTotal, expected.vatTotal]
+    const pairs: ReadonlyArray<readonly [number, string, string, string, string, Issue["severity"]]> = [
+      [1, "seller name", "sellerName", tags.sellerName, expected.sellerName, "error"],
+      [2, "VAT number", "vatRegistrationNumber", tags.vatNumber, expected.vatNumber, "error"],
+      [3, "timestamp", "timeStamp", tags.timestamp, expected.timestamp, "warning"],
+      [4, "invoice total", "invoiceTotal", tags.total, expected.total, "error"],
+      [5, "VAT total", "vatTotal", tags.vatTotal, expected.vatTotal, "error"]
     ]
-    for (const [tag, name, got, want] of pairs) {
+    for (const [tag, name, code, got, want, severity] of pairs) {
       if (got !== want) {
-        issues.push(issue(`QR-TAG-${tag}`, `QR tag ${tag} (${name}) is "${got}" but the invoice says "${want}"`, "Regenerate the QR from the final invoice"))
+        issues.push(issue(code, `QR tag ${tag} (${name}) is "${got}" but the invoice says "${want}"`, "Regenerate the QR from the final invoice", severity))
       }
     }
     const DS = "http://www.w3.org/2000/09/xmldsig#"
-    const digest = doc.getElementsByTagNameNS(DS, "DigestValue").item(0)?.textContent?.trim()
     const sigValue = doc.getElementsByTagNameNS(DS, "SignatureValue").item(0)?.textContent?.trim()
-    if (tags.hash === undefined) issues.push(issue("QR-TAG-6", "QR tag 6 (invoice hash) is missing"))
+    if (tags.hash === undefined) issues.push(issue("hashedXml", "QR tag 6 (invoice hash) is missing"))
     else if (tags.hash !== (yield* Hash.invoice(xml))) {
-      issues.push(issue("QR-TAG-6", "QR tag 6 does not match the hash of the invoice", "The invoice changed after signing; sign it again"))
-    } else if (digest !== undefined && tags.hash !== digest) {
-      issues.push(issue("QR-TAG-6", "QR tag 6 differs from the invoice's ds:DigestValue", "Copy the digest, do not recompute it"))
+      issues.push(issue("hashedXml", "QR tag 6 does not match the hash of the invoice", "The invoice changed after signing; sign it again"))
     }
-    if (tags.signature === undefined) issues.push(issue("QR-TAG-7", "QR tag 7 (signature) is missing"))
+    if (tags.signature === undefined) issues.push(issue("digital signature", "QR tag 7 (signature) is missing"))
     else if (sigValue !== undefined && tags.signature !== sigValue) {
-      issues.push(issue("QR-TAG-7", "QR tag 7 differs from the invoice's ds:SignatureValue"))
+      issues.push(issue("digital signature", "QR tag 7 differs from the invoice's ds:SignatureValue"))
     }
-    if (tags.publicKey === undefined) issues.push(issue("QR-TAG-8", "QR tag 8 (public key) is missing"))
-    if (isSimplified(doc) && tags.certificateSignature === undefined) {
-      issues.push(issue("QR-TAG-9", "QR tag 9 (certificate signature) is missing on a simplified invoice"))
+    const certText = doc.getElementsByTagNameNS(DS, "X509Certificate").item(0)?.textContent?.trim()
+    const certificate = certText === undefined ? undefined : yield* Effect.result(parseCertificate(certText))
+    if (certificate === undefined || certificate._tag === "Failure") {
+      issues.push(issue("publicKey", "QR tag 8 cannot be checked: the invoice has no readable certificate", "Sign the invoice with egs.sign"))
+      if (isSimplified(doc)) issues.push(issue("certificate signature", "QR tag 9 cannot be checked: the invoice has no readable certificate"))
+    } else {
+      if (!sameBytes(tags.publicKey, certificate.success.publicKeyDer)) {
+        issues.push(issue("publicKey", "QR tag 8 is not the public key of the embedded certificate"))
+      }
+      if (isSimplified(doc) && !sameBytes(tags.certificateSignature, certificate.success.signature)) {
+        issues.push(issue("certificate signature", "QR tag 9 is missing or is not the certificate's signature"))
+      }
     }
     return issues
   })

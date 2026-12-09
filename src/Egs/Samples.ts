@@ -6,7 +6,7 @@
  * `0100` simplified: 3, `1100`: all 6). They are signed with the compliance
  * certificate on a throwaway chain that never touches the production chain.
  */
-import { Clock, Effect } from "effect"
+import { Clock, DateTime, Effect } from "effect"
 import type { Record } from "./Record.js"
 import type { InvalidInput } from "../Errors.js"
 import * as Invoice from "../Invoice/index.js"
@@ -51,6 +51,6 @@ export const sample = (
     }
     if (input.kind === "simplified") return yield* Invoice.simplified(common)
     const now = yield* Clock.currentTimeMillis
-    const supplyDate = new Date(now + 3 * 60 * 60 * 1000).toISOString().slice(0, 10)
+    const supplyDate = DateTime.formatIso(DateTime.makeUnsafe(now + 3 * 60 * 60 * 1000)).slice(0, 10)
     return yield* Invoice.standard({ ...common, buyer: BUYER, supplyDate })
   })

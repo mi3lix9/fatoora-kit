@@ -3,8 +3,9 @@
  * `_tag`, so `catch (e) { if (e instanceof ZatcaError && e._tag === "InvoiceRejected") ... }`
  * reads like `Effect.catchTag`.
  */
-import { Cause } from "effect"
+import { Cause, Predicate } from "effect"
 import type { Issue } from "../Errors.js"
+import { messageOf, tagOf } from "../internal/errorInfo.js"
 
 /** Failure of any `zatca-effect/promise` call. */
 export class ZatcaError extends Error {
@@ -42,14 +43,10 @@ export class ZatcaError extends Error {
   }
 }
 
-const record = (value: unknown): Record<string, unknown> | undefined =>
-  typeof value === "object" && value !== null ? (value as Record<string, unknown>) : undefined
-
-const issuesOf = (e: Record<string, unknown>): ReadonlyArray<Issue> => {
+const issuesOf = (e: { readonly [x: PropertyKey]: unknown }): ReadonlyArray<Issue> => {
   if (Array.isArray(e.issues)) return e.issues as ReadonlyArray<Issue>
   if (Array.isArray(e.errors)) return e.errors as ReadonlyArray<Issue>
-  const report = record(e.report)
-  if (report !== undefined && Array.isArray(report.errors)) return report.errors as ReadonlyArray<Issue>
+  if (Predicate.isObject(e.report) && Array.isArray(e.report.errors)) return e.report.errors as ReadonlyArray<Issue>
   return []
 }
 
@@ -57,18 +54,18 @@ const issuesOf = (e: Record<string, unknown>): ReadonlyArray<Issue> => {
 export const toZatcaError = (cause: Cause.Cause<unknown>): ZatcaError => {
   const failure = Cause.findErrorOption(cause)
   const value = failure._tag === "Some" ? failure.value : Cause.squash(cause)
-  const e = record(value)
   if (value instanceof ZatcaError) return value
-  if (e !== undefined && typeof e._tag === "string") {
-    const issues = issuesOf(e)
+  const tag = tagOf(value)
+  if (tag !== undefined && Predicate.isObject(value)) {
+    const issues = issuesOf(value)
     return new ZatcaError({
-      _tag: e._tag,
-      message: typeof e.message === "string" ? e.message : e._tag,
+      _tag: tag,
+      message: messageOf(value) ?? tag,
       code: issues[0]?.code,
       issues,
-      retryable: e.retryable === true,
-      fix: typeof e.fix === "string" ? e.fix : issues[0]?.fix,
-      status: typeof e.status === "number" ? e.status : undefined,
+      retryable: value.retryable === true,
+      fix: Predicate.isString(value.fix) ? value.fix : issues[0]?.fix,
+      status: Predicate.isNumber(value.status) ? value.status : undefined,
       cause: value
     })
   }
