@@ -1,0 +1,72 @@
+{
+ "name": "qr-invoice-total",
+ "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+ "edits": [
+  {
+   "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+   "value": "999.99"
+  }
+ ],
+ "global": "FAILED",
+ "stages": {
+  "XSD": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "EN": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "BR-CO-15",
+     "message": "[BR-CO-15]-Invoice total amount with VAT (BT-112) = Invoice total amount without VAT (BT-109) + Invoice total VAT amount (BT-110)."
+    }
+   ],
+   "warnings": [
+    {
+     "code": "BR-CO-16",
+     "message": "[BR-CO-16]-Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) -Pre-Paid amount (BT-113) + Rounding amount (BT-114)."
+    }
+   ]
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": [
+    {
+     "code": "BR-KSA-98",
+     "message": "[BR-KSA-98] - The simplified invoice should be submitted within 24 hours of issuing the invoice."
+    }
+   ]
+  },
+  "QR": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "hashedXml",
+     "message": "hashedXml does not match with qr code hashedXml or the hashedXml is missing"
+    }
+   ],
+   "warnings": []
+  },
+  "SIGNATURE": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "invoiceSignedDataDigestValue",
+     "message": "wrong invoice hashing"
+    },
+    {
+     "code": "signatureValue",
+     "message": "wrong signature Value"
+    }
+   ],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  }
+ }
+}

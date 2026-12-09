@@ -28,14 +28,14 @@ export const ksaRules: RuleSet = {
     "ubl": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
     "udt": "urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2"
   },
-  "patterns": [
+  "modes": [
     {
       "id": "d7e29",
-      "name": "CustomRules",
       "rules": [
         {
           "context": "cac:AccountingSupplierParty | cac:AccountingCustomerParty",
           "priority": 50,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-F-08",
@@ -74,6 +74,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "/ubl:Invoice[cac:LegalMonetaryTotal/cbc:PrepaidAmount > 0]/cac:InvoiceLine",
           "priority": 49,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-74",
@@ -176,6 +177,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "/ubl:Invoice[not(cac:LegalMonetaryTotal/cbc:PrepaidAmount > 0)]/cac:InvoiceLine",
           "priority": 49,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-79",
@@ -198,11 +200,13 @@ export const ksaRules: RuleSet = {
         {
           "context": "/ubl:Invoice/cac:LegalMonetaryTotal[exists(cbc:PrepaidAmount)]/cac:InvoiceLine",
           "priority": 49,
+          "pattern": "d7e29",
           "asserts": []
         },
         {
           "context": "/ubl:Invoice | /cn:CreditNote",
           "priority": 49,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-F-06-C3",
@@ -345,6 +349,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cbc:TaxExemptionReasonCode = 'VATEX-SA-EDU'] | cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[cbc:TaxExemptionReasonCode = 'VATEX-SA-HEA']",
           "priority": 48,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-49",
@@ -359,6 +364,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:IssueDate",
           "priority": 47,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-04",
@@ -373,6 +379,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:InvoiceTypeCode",
           "priority": 46,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-05",
@@ -403,6 +410,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification/cbc:ID",
           "priority": 44,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-14",
@@ -441,6 +449,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AccountingSupplierParty/cac:Party/cac:PostalAddress",
           "priority": 43,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-F-06-C4",
@@ -495,6 +504,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AdditionalDocumentReference[normalize-space(cbc:ID) = 'PIH']/cac:Attachment",
           "priority": 41,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-26",
@@ -509,6 +519,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AdditionalDocumentReference/cac:Attachment",
           "priority": 40,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-28",
@@ -539,6 +550,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:Delivery/cbc:LatestDeliveryDate",
           "priority": 39,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-35",
@@ -561,6 +573,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AccountingSupplierParty/cac:Party",
           "priority": 38,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-37",
@@ -575,6 +588,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cac:TaxScheme[cbc:ID = 'VAT'][//cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID]",
           "priority": 37,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-40",
@@ -589,6 +603,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AccountingCustomerParty/cac:Party",
           "priority": 36,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-42",
@@ -603,6 +618,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "/ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID | /ubl:Invoice/cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID | /ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:ID | /ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:ID",
           "priority": 35,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-18",
@@ -617,6 +633,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:InvoiceLine/cac:TaxTotal",
           "priority": 35,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-51",
@@ -631,6 +648,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'Z'] | /*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'E'] | /*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'O']",
           "priority": 33,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-F-06-C16",
@@ -645,6 +663,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country[cbc:IdentificationCode = 'SA']",
           "priority": 29,
+          "pattern": "d7e212",
           "asserts": [
             {
               "id": "BR-KSA-63",
@@ -699,6 +718,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:InvoiceTypeCode[substring(@name, 1, 2) = '01'] | cbc:InvoiceTypeCode[substring(@name, 1, 2) = '02']",
           "priority": 28,
+          "pattern": "d7e225",
           "asserts": [
             {
               "id": "BR-KSA-52",
@@ -801,6 +821,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:InvoiceTypeCode[substring(@name, 1, 2) = '01'][/ubl:Invoice[cbc:InvoiceTypeCode ='388']]",
           "priority": 27,
+          "pattern": "d7e246",
           "asserts": [
             {
               "id": "BR-KSA-15",
@@ -815,11 +836,13 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:InvoiceTypeCode[substring(@name, 1, 2) = '01'][/ubl:Invoice/cac:AccountingCustomerParty/cac:Party]",
           "priority": 26,
+          "pattern": "d7e255",
           "asserts": []
         },
         {
           "context": "/ubl:Invoice[cbc:InvoiceTypeCode = '381'] | /ubl:Invoice[cbc:InvoiceTypeCode = '383']",
           "priority": 25,
+          "pattern": "d7e264",
           "asserts": [
             {
               "id": "BR-KSA-17",
@@ -874,6 +897,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:InvoiceTypeCode[substring(@name, 1, 2) = '02']",
           "priority": 24,
+          "pattern": "d7e276",
           "asserts": [
             {
               "id": "BR-KSA-25",
@@ -912,6 +936,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:InvoiceTypeCode[substring(@name, 5, 1) = '1']",
           "priority": 23,
+          "pattern": "d7e291",
           "asserts": [
             {
               "id": "BR-KSA-07",
@@ -926,6 +951,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "/ubl:Invoice/cac:TaxExchangeRate | cbc:DocumentCurrencyCode | cbc:TaxCurrencyCode",
           "priority": 22,
+          "pattern": "d7e29",
           "asserts": [
             {
               "id": "BR-KSA-87",
@@ -964,6 +990,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "//cac:AccountingCustomerParty/cac:Party/cac:Contact",
           "priority": 22,
+          "pattern": "d7e301",
           "asserts": [
             {
               "id": "BR-KSA-85",
@@ -994,6 +1021,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "//cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
           "priority": 22,
+          "pattern": "d7e301",
           "asserts": [
             {
               "id": "BR-KSA-99",
@@ -1016,6 +1044,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "/ubl:Invoice",
           "priority": 19,
+          "pattern": "d7e328",
           "asserts": [
             {
               "id": "BR-KSA-DEC-01",
@@ -1126,6 +1155,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AllowanceCharge/cac:TaxCategory/cbc:Percent | cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent | cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent | cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
           "priority": 18,
+          "pattern": "d7e328",
           "asserts": [
             {
               "id": "BR-KSA-DEC-02",
@@ -1140,6 +1170,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:InvoiceLine",
           "priority": 17,
+          "pattern": "d7e328",
           "asserts": [
             {
               "id": "BR-KSA-DEC-03",
@@ -1162,6 +1193,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:DocumentCurrencyCode | cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount/@currencyID | cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount/@currencyID | cac:LegalMonetaryTotal / cbc:PayableRoundingAmount / @currencyID",
           "priority": 16,
+          "pattern": "d7e355",
           "asserts": [
             {
               "id": "BR-KSA-CL-01",
@@ -1176,6 +1208,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:Amount | cbc:BaseAmount | ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount | ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount | cbc:LineExtensionAmount |cbc:PriceAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount | cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount | cac:InvoiceLine/cac:TaxTotal/cbc:RoundingAmount |cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount | cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount | cac:LegalMonetaryTotal / cbc:PayableRoundingAmount",
           "priority": 15,
+          "pattern": "d7e355",
           "asserts": [
             {
               "id": "BR-KSA-CL-02",
@@ -1190,6 +1223,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
           "priority": 14,
+          "pattern": "d7e355",
           "asserts": [
             {
               "id": "BR-KSA-CL-03",
@@ -1204,6 +1238,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AllowanceCharge[cbc:ChargeIndicator=false() or cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 13,
+          "pattern": "d7e355",
           "asserts": [
             {
               "id": "BR-KSA-84",
@@ -1290,6 +1325,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'Z'] |ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'E'] | ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'O']",
           "priority": 13,
+          "pattern": "d7e355",
           "asserts": [
             {
               "id": "BR-KSA-83",
@@ -1336,11 +1372,13 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:* | cbc:*",
           "priority": 12,
+          "pattern": "d7e385",
           "asserts": []
         },
         {
           "context": "cac:InvoiceLine/cac:DocumentReference/cbc:IssueTime",
           "priority": 11,
+          "pattern": "d7e395",
           "asserts": [
             {
               "id": "BR-KSA-F-05",
@@ -1355,6 +1393,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:IssueDate | cbc:DueDate | cac:Delivery/cbc:ActualDeliveryDate |cac:Delivery/cbc:LatestDeliveryDate| cac:BillingReference/cac:InvoiceDocumentReference/cbc:IssueDate | cac:InvoiceLine/cac:DocumentReference/cbc:IssueDate | cbc:TaxPointDate",
           "priority": 11,
+          "pattern": "d7e395",
           "asserts": [
             {
               "id": "BR-KSA-F-01",
@@ -1369,6 +1408,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AllowanceCharge/cbc:ChargeIndicator | cac:InvoiceLine/cac:AllowanceCharge/cbc:ChargeIndicator",
           "priority": 10,
+          "pattern": "d7e395",
           "asserts": [
             {
               "id": "BR-KSA-F-02",
@@ -1383,6 +1423,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[normalize-space(cac:TaxCategory/cbc:ID)!='O']/cbc:TaxableAmount | ubl:Invoice/cac:AllowanceCharge/cbc:Amount | ubl:Invoice/cac:AllowanceCharge/cbc:BaseAmount | ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount | ubl:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount | ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount | ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount | ubl:Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount | ubl:Invoice/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount | ubl:Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount | ubl:Invoice/cac:TaxTotal/cbc:TaxAmount | ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:Amount | ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount | ubl:Invoice/cac:InvoiceLine/cac:TaxTotal/cbc:TaxAmount | ubl:Invoice/cac:InvoiceLine/cac:Price/cbc:PriceAmount | ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:Amount | ubl:Invoice/cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount | ubl:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity | ubl:Invoice/cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount | ubl:Invoice/cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount | ubl:Invoice/cac:TaxExchangeRate/cbc:CalculationRate",
           "priority": 9,
+          "pattern": "d7e395",
           "asserts": [
             {
               "id": "BR-KSA-F-04",
@@ -1397,6 +1438,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "/ubl:Invoice",
           "priority": 8,
+          "pattern": "d7e416",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-01",
@@ -1427,6 +1469,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cbc:TaxCurrencyCode",
           "priority": 7,
+          "pattern": "d7e416",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-02",
@@ -1449,6 +1492,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "/ubl:Invoice/cac:AllowanceCharge[cbc:BaseAmount][/ubl:Invoice/cac:AllowanceCharge[cbc:Amount]] | /ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:BaseAmount][/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:Amount]]",
           "priority": 6,
+          "pattern": "d7e416",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-03",
@@ -1463,6 +1507,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "ubl:Invoice/cac:AllowanceCharge/cbc:BaseAmount | cac:InvoiceLine/cac:AllowanceCharge/cbc:BaseAmount",
           "priority": 5,
+          "pattern": "d7e416",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-05",
@@ -1477,6 +1522,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:AllowanceCharge/cbc:MultiplierFactorNumeric | cac:InvoiceLine/cac:AllowanceCharge/cbc:MultiplierFactorNumeric",
           "priority": 4,
+          "pattern": "d7e416",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-04",
@@ -1491,6 +1537,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:InvoiceLine/cac:Price/cac:AllowanceCharge",
           "priority": 3,
+          "pattern": "d7e416",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-06",
@@ -1505,6 +1552,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:InvoiceLine",
           "priority": 2,
+          "pattern": "d7e416",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-11",
@@ -1512,7 +1560,7 @@ export const ksaRules: RuleSet = {
               "message": "[BR-KSA-EN16931-11]-Invoice line net amount (BT-131) must equal (Invoiced quantity (BT-129) * (Item net price (BT-146) / item price base quantity (BT-149))-) + Sum of invoice line charge amount (BT-141) - Sum of invoice line allowance amount (BT-136).",
               "category": "KSA - EN16931 (BR-KSA-EN16931)",
               "test": "((exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = xs:decimal(cbc:InvoicedQuantity) * ((xs:decimal(cac:Price/cbc:PriceAmount) div xs:decimal(cac:Price/cbc:BaseQuantity)) - xs:decimal(sum(cac:Price/cac:AllowanceCharge/cbc:Amount))))) or ((not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) - xs:decimal(sum(cac:Price/cac:AllowanceCharge/cbc:Amount))))",
-              "expr": "if (count((.)) > 0 and not ( ( ( not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = round( (( (floor((xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) ) * 10 * 10 *10 )div 10 + 0.00000000001) ) div 100 )+ sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))),2) +0.01) ) or ( ( not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = round( (( (floor((xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) ) * 10 * 10 *10 )div 10 + 0.00000000001) ) div 100 )+ sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))),2) -0.01) ) or ( ( not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = round( (( (floor((xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) ) * 10 * 10 *10 )div 10 + 0.00000000001) ) div 100 )+ sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))),2) ) ) or ( exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = round(( (floor((xs:decimal(cbc:InvoicedQuantity) * (xs:decimal(cac:Price/cbc:PriceAmount) div xs:decimal(cac:Price/cbc:BaseQuantity)) ) * 10 * 10 * 10) div 10 + 0.00000000001 ) div 100 ) + sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))) ,2 ) ) or ( exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = round(( (floor((xs:decimal(cbc:InvoicedQuantity) * (xs:decimal(cac:Price/cbc:PriceAmount) div xs:decimal(cac:Price/cbc:BaseQuantity)) ) * 10 * 10 * 10) div 10 + 0.00000000001 ) div 100 ) + sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))) ,2 ) +0.01) or ( exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = round(( (floor((xs:decimal(cbc:InvoicedQuantity) * (xs:decimal(cac:Price/cbc:PriceAmount) div xs:decimal(cac:Price/cbc:BaseQuantity)) ) * 10 * 10 * 10) div 10 + 0.00000000001 ) div 100 ) + sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))) ,2 ) -0.01) )) then (.) else ()"
+              "expr": "if (count((.)) > 0 and not ( ( ( not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = round( (( (floor((xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) ) * 10 * 10 *10 )div 10 + 0.00000000001) ) div 100 )+ sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))),2) +0.01) ) or ( ( not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = round( (( (floor((xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) ) * 10 * 10 *10 )div 10 + 0.00000000001) ) div 100 )+ sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))),2) -0.01) ) or ( ( not(exists(cac:Price/cbc:BaseQuantity)) and xs:decimal(cbc:LineExtensionAmount) = round( (( (floor((xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount) ) * 10 * 10 *10 )div 10 + 0.00000000001) ) div 100 )+ sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))),2) ) ) or ( exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = round(( (floor((xs:decimal(cbc:InvoicedQuantity) * (xs:decimal(cac:Price/cbc:PriceAmount) div (let $d := xs:decimal(cac:Price/cbc:BaseQuantity) return if ($d = 0) then error() else $d)) ) * 10 * 10 * 10) div 10 + 0.00000000001 ) div 100 ) + sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))) ,2 ) ) or ( exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = round(( (floor((xs:decimal(cbc:InvoicedQuantity) * (xs:decimal(cac:Price/cbc:PriceAmount) div (let $d := xs:decimal(cac:Price/cbc:BaseQuantity) return if ($d = 0) then error() else $d)) ) * 10 * 10 * 10) div 10 + 0.00000000001 ) div 100 ) + sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))) ,2 ) +0.01) or ( exists(cac:Price/cbc:BaseQuantity) and xs:decimal(cbc:LineExtensionAmount) = round(( (floor((xs:decimal(cbc:InvoicedQuantity) * (xs:decimal(cac:Price/cbc:PriceAmount) div (let $d := xs:decimal(cac:Price/cbc:BaseQuantity) return if ($d = 0) then error() else $d)) ) * 10 * 10 * 10) div 10 + 0.00000000001 ) div 100 ) + sum((cac:AllowanceCharge[cbc:ChargeIndicator=true()]/xs:decimal(cbc:Amount))) - sum((cac:AllowanceCharge[cbc:ChargeIndicator=false()]/xs:decimal(cbc:Amount))) ,2 ) -0.01) )) then (.) else ()"
             },
             {
               "id": "BR-KSA-F-06-C21",
@@ -1527,6 +1575,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:InvoiceLine/cac:Price/cbc:BaseQuantity",
           "priority": 1,
+          "pattern": "d7e416",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-12",
@@ -1541,6 +1590,7 @@ export const ksaRules: RuleSet = {
         {
           "context": "cac:InvoiceLine/cac:Price/cac:AllowanceCharge/cbc:BaseAmount",
           "priority": 0,
+          "pattern": "d7e474",
           "asserts": [
             {
               "id": "BR-KSA-EN16931-07",
@@ -1553,101 +1603,6 @@ export const ksaRules: RuleSet = {
           ]
         }
       ]
-    },
-    {
-      "id": "d7e185",
-      "name": "CustomRules_Attachment_QR_binary",
-      "rules": []
-    },
-    {
-      "id": "d7e194",
-      "name": "CustomRules_customerParty_HQ",
-      "rules": []
-    },
-    {
-      "id": "d7e203",
-      "name": "CustomRules_companyId_HQ",
-      "rules": []
-    },
-    {
-      "id": "d7e212",
-      "name": "CustomRules_customerParty_SA",
-      "rules": []
-    },
-    {
-      "id": "d7e225",
-      "name": "CustomRules_typeCode_01",
-      "rules": []
-    },
-    {
-      "id": "d7e246",
-      "name": "CustomRules_typeCode_01_388",
-      "rules": []
-    },
-    {
-      "id": "d7e255",
-      "name": "CustomRules_typeCode_01_Registration",
-      "rules": []
-    },
-    {
-      "id": "d7e264",
-      "name": "CustomRules_Code_383_381",
-      "rules": []
-    },
-    {
-      "id": "d7e276",
-      "name": "CustomRules_typeCode_02",
-      "rules": []
-    },
-    {
-      "id": "d7e291",
-      "name": "CustomRules_typeCode_5",
-      "rules": []
-    },
-    {
-      "id": "d7e301",
-      "name": "CustomRules_typeCode_5_0_Company",
-      "rules": []
-    },
-    {
-      "id": "d7e310",
-      "name": "CustomRules_typeCode_5__HQ",
-      "rules": []
-    },
-    {
-      "id": "d7e319",
-      "name": "CustomRules_typeCode_5_0_HQ",
-      "rules": []
-    },
-    {
-      "id": "d7e328",
-      "name": "Decimals",
-      "rules": []
-    },
-    {
-      "id": "d7e355",
-      "name": "CodeList",
-      "rules": []
-    },
-    {
-      "id": "d7e385",
-      "name": "Formats_allfields",
-      "rules": []
-    },
-    {
-      "id": "d7e395",
-      "name": "Formats",
-      "rules": []
-    },
-    {
-      "id": "d7e416",
-      "name": "EN16931",
-      "rules": []
-    },
-    {
-      "id": "d7e474",
-      "name": "EN16931_baseAmount",
-      "rules": []
     }
   ]
 }

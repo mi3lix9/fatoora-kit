@@ -1,0 +1,63 @@
+{
+ "name": "sig-signature-value",
+ "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+ "edits": [
+  {
+   "text": "//ds:SignatureValue",
+   "value": "MEUCIQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  }
+ ],
+ "global": "FAILED",
+ "stages": {
+  "XSD": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "SAXParseException",
+     "message": "Schema validation failed; XML does not comply with UBL 2.1 standards in line with ZATCA specifications. ERROR: org.xml.sax.SAXParseException; lineNumber: 35; columnNumber: 162; cvc-datatype-valid.1.2.1: 'MEUCIQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=' is not a valid value for 'base64Binary'."
+    }
+   ],
+   "warnings": []
+  },
+  "EN": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": [
+    {
+     "code": "BR-KSA-98",
+     "message": "[BR-KSA-98] - The simplified invoice should be submitted within 24 hours of issuing the invoice."
+    }
+   ]
+  },
+  "QR": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "digital signature",
+     "message": "invoice signature value in the invoice doesn't match the invoice signature value in tag 7 of the QR code or invoice signature value missing in invoice"
+    }
+   ],
+   "warnings": []
+  },
+  "SIGNATURE": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "signatureValue",
+     "message": "wrong signature Value"
+    }
+   ],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  }
+ }
+}

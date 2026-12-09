@@ -23,18 +23,26 @@ export interface RuleAssert {
   readonly expr: string
 }
 
-/** One schematron rule (an XSLT template of a pattern). */
+/** One schematron rule (an XSLT template). */
 export interface Rule {
   /** XSLT match pattern of the rule context. */
   readonly context: string
+  /** Template priority: higher fires first. */
   readonly priority: number
+  /**
+   * Id of the schematron pattern the rule belongs to. A context node fires only the first
+   * matching rule of each schematron pattern (the others are "shadowed", as in schxslt).
+   */
+  readonly pattern: string
   readonly asserts: ReadonlyArray<RuleAssert>
 }
 
-/** A schematron pattern: a context node fires only the first matching rule (listed in firing order). */
-export interface Pattern {
+/**
+ * The templates of one XSLT mode, in firing order (priority descending, then stylesheet order
+ * descending). A node walks this list; schematron patterns inside it shadow each other per node.
+ */
+export interface Mode {
   readonly id: string
-  readonly name: string
   readonly rules: ReadonlyArray<Rule>
 }
 
@@ -44,5 +52,5 @@ export interface RuleSet {
   readonly source: { readonly file: string; readonly sha256: string; readonly sdk: string }
   /** Prefix → namespace URI declared by the XSL (used by every expression). */
   readonly namespaces: Readonly<Record<string, string>>
-  readonly patterns: ReadonlyArray<Pattern>
+  readonly modes: ReadonlyArray<Mode>
 }

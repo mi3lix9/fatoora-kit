@@ -1,40 +1,40 @@
 /**
  * Evaluates a generated schematron {@link RuleSet} with fontoxpath (XPath 3.1)
- * over an xmldom document, keeping the SDK's schxslt semantics: inside one
- * pattern a context node fires only the first matching rule, in priority order.
+ * over an xmldom document, keeping the SDK's schxslt semantics: a node walks the
+ * rules of a mode in priority order and each schematron pattern fires at most once per node.
  */
-import { evaluateXPathToNodes, evaluateXPath, registerCustomXPathFunction } from "fontoxpath"
+import { evaluateXPath, evaluateXPathToNodes, registerCustomXPathFunction } from "../Fontoxpath.js"
 import type { Issue } from "../../Errors.js"
 import type { RuleAssert, RuleSet } from "./types.js"
 
 const FN_NS = "http://www.w3.org/2005/xpath-functions"
 
+/** Plain decimal expansion of a finite double's shortest round-trip form (no exponent). */
+const plainDecimal = (x: number): { int: string; frac: string } => {
+  const [mantissa, exponent] = Math.abs(x).toString().split("e") as [string, string | undefined]
+  const [i, f = ""] = mantissa.split(".") as [string, string | undefined]
+  const shift = Number(exponent ?? 0)
+  const digits = i + f
+  const point = i.length + shift
+  if (point <= 0) return { int: "0", frac: "0".repeat(-point) + digits }
+  if (point >= digits.length) return { int: digits + "0".repeat(point - digits.length), frac: "" }
+  return { int: digits.slice(0, point), frac: digits.slice(point) }
+}
+
 /**
- * Exact `round-half-even` of the binary double `x` to `digits` fraction digits,
- * as a plain decimal string (no exponent). XSLT `format-number` promotes its
- * argument to double and rounds that exact value, so JS `toFixed` is not enough
- * (it rounds exact ties up).
+ * `round-half-even` of `x` to `digits` fraction digits. Like Saxon (the SDK's XSLT processor) it rounds
+ * the double's shortest decimal form (2.675 gives 2.68), not its exact binary value.
  */
 const roundHalfEven = (x: number, digits: number): { int: string; frac: string } => {
-  const view = new DataView(new ArrayBuffer(8))
-  view.setFloat64(0, Math.abs(x))
-  const bits = view.getBigUint64(0)
-  const expBits = Number((bits >> 52n) & 0x7ffn)
-  const frac = bits & 0xfffffffffffffn
-  const mantissa = expBits === 0 ? frac : frac | (1n << 52n)
-  const exponent = (expBits === 0 ? 1 : expBits) - 1075
-  const scale = 10n ** BigInt(digits)
-  let scaled: bigint
-  if (exponent >= 0) scaled = mantissa * (1n << BigInt(exponent)) * scale
-  else {
-    const num = mantissa * scale
-    const den = 1n << BigInt(-exponent)
-    const q = num / den
-    const r = num % den
-    const twice = r * 2n
-    scaled = twice > den || (twice === den && (q & 1n) === 1n) ? q + 1n : q
-  }
-  const s = scaled.toString().padStart(digits + 1, "0")
+  const { int, frac } = plainDecimal(x)
+  const padded = frac.padEnd(digits, "0")
+  const kept = BigInt(int + padded.slice(0, digits))
+  const rest = padded.slice(digits)
+  const first = rest.charAt(0)
+  const pastHalf = first > "5" || (first === "5" && /[1-9]/.test(rest.slice(1)))
+  const tie = first === "5" && !pastHalf
+  const half = pastHalf || (tie && kept % 2n === 1n) ? 1 : 0
+  const s = (kept + BigInt(half)).toString().padStart(digits + 1, "0")
   return { int: s.slice(0, s.length - digits), frac: s.slice(s.length - digits) }
 }
 
@@ -57,8 +57,7 @@ export const formatNumber = (value: number | null, picture: string): string => {
   while (frac.length > minFrac && frac.endsWith("0")) frac = frac.slice(0, -1)
   let body = frac.length > 0 ? `${int}.${frac}` : int
   if (body === "") body = "0"
-  const negative = value < 0 && /[1-9]/.test(rounded.int + rounded.frac)
-  return negative ? `-${body}` : body
+  return value < 0 ? `-${body}` : body
 }
 
 let registered = false
@@ -106,8 +105,8 @@ export interface RuleFailure {
 
 /** A rule set compiled for repeated evaluation. */
 export interface CompiledRules {
-  /** Runs every pattern against `doc`; `now` replaces `current-dateTime()` / `current-date()`. */
-  readonly run: (doc: Node, now?: Date) => ReadonlyArray<RuleFailure>
+  /** Runs every pattern against `doc` and returns one failure per failing node. */
+  readonly run: (doc: Node) => ReadonlyArray<RuleFailure>
 }
 
 /**
@@ -118,19 +117,22 @@ export const compileRules = (set: RuleSet): CompiledRules => {
   registerFunctions()
   const namespaceResolver = (prefix: string): string | null => set.namespaces[prefix] ?? null
   const options = { language: evaluateXPath.XPATH_3_1_LANGUAGE, namespaceResolver }
-  const patterns = set.patterns.map((p) => ({
-    rules: p.rules.map((r) => ({ match: patternToXPath(r.context), asserts: r.asserts }))
+  const modes = set.modes.map((mode) => ({
+    rules: mode.rules.map((r) => ({ match: patternToXPath(r.context), pattern: r.pattern, asserts: r.asserts }))
   }))
   return {
-    run: (doc, _now) => {
+    run: (doc) => {
       const failures: RuleFailure[] = []
-      for (const pattern of patterns) {
-        const seen = new Set<Node>()
-        for (const rule of pattern.rules) {
+      for (const mode of modes) {
+        // schxslt: a node walks the rules in priority order; each schematron pattern fires at most once per node.
+        const fired = new Map<Node, Set<string>>()
+        for (const rule of mode.rules) {
           const nodes = evaluateXPathToNodes<Node>(rule.match, doc, null, null, options)
           for (const node of nodes) {
-            if (seen.has(node)) continue
-            seen.add(node)
+            const patterns = fired.get(node) ?? new Set<string>()
+            fired.set(node, patterns)
+            if (patterns.has(rule.pattern)) continue
+            patterns.add(rule.pattern)
             for (const assert of rule.asserts) {
               for (const failed of evaluateXPathToNodes<Node>(assert.expr, node, null, null, options)) {
                 failures.push({ assert, node: failed })

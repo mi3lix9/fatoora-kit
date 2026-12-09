@@ -46,11 +46,25 @@ const rules = () => (compiled ??= { en: compileRules(enRules), ksa: compileRules
 const schematron = (which: "en" | "ksa", doc: Document): ReadonlyArray<Issue> => {
   const set = which === "en" ? enRules : ksaRules
   const category = which === "en" ? "EN" : "KSA"
-  return rules()[which].run(doc).map((f) => {
-    const issue = toIssue(f, category, set.namespaces, undefined)
-    const fix = fixFor(issue.code, issue.message)
-    return fix === undefined ? issue : { ...issue, fix }
-  })
+  try {
+    return rules()[which].run(doc).map((f) => {
+      const issue = toIssue(f, category, set.namespaces, undefined)
+      const fix = fixFor(issue.code, issue.message)
+      return fix === undefined ? issue : { ...issue, fix }
+    })
+  } catch (cause) {
+    // The SDK aborts the whole stage when a rule raises a dynamic XPath error (a value of the
+    // wrong type, such as a non-boolean ChargeIndicator) and reports it as `SaxonApiException`.
+    return [
+      {
+        code: "SaxonApiException",
+        category,
+        severity: "error",
+        message: `A rule could not be evaluated: ${cause instanceof Error ? cause.message : String(cause)}`,
+        fix: "A field holds a value of the wrong type or format (for example a non-numeric amount); correct the field named in the message."
+      }
+    ]
+  }
 }
 
 const builtin: Readonly<Record<"XSD" | "EN" | "KSA", Stage>> = {

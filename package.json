@@ -14,8 +14,7 @@
     "fontoxpath": "^3.34.0",
     "libxml2-wasm": "^0.7.2",
     "pdf-lib": "1.17.1",
-    "qrcode-generator": "2.0.4",
-    "xmllint-wasm": "^5.3.0"
+    "qrcode-generator": "2.0.4"
   },
   "devDependencies": {
     "@effect/platform-node": "4.2.1",

@@ -1,0 +1,58 @@
+{
+ "name": "qr-invalid-base64",
+ "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+ "edits": [
+  {
+   "text": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='QR']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+   "value": "not-a-qr"
+  }
+ ],
+ "global": "FAILED",
+ "stages": {
+  "XSD": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "SAXParseException",
+     "message": "Schema validation failed; XML does not comply with UBL 2.1 standards in line with ZATCA specifications. ERROR: org.xml.sax.SAXParseException; lineNumber: 93; columnNumber: 112; cvc-datatype-valid.1.2.1: 'not-a-qr' is not a valid value for 'base64Binary'."
+    }
+   ],
+   "warnings": []
+  },
+  "EN": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": [
+    {
+     "code": "BR-KSA-98",
+     "message": "[BR-KSA-98] - The simplified invoice should be submitted within 24 hours of issuing the invoice."
+    }
+   ]
+  },
+  "QR": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "QRCODE_INVALID",
+     "message": "Invalid QR code format, Please follow the ZATCA QR code specifications"
+    }
+   ],
+   "warnings": []
+  },
+  "SIGNATURE": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  }
+ }
+}

@@ -13,7 +13,6 @@ import { readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 
 const XSL_NS = "http://www.w3.org/1999/XSL/Transform"
-const SVRL_NS = "http://purl.oclc.org/dsdl/svrl"
 
 const sdkDir = resolve(
   process.argv[2] ?? process.env["SDK_DIR"] ?? "docs/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8"
@@ -132,7 +131,7 @@ const walk = (nodes: Element[], wrap: Wrap, out: AssertOut[]): void => {
         message: sdkText(text.textContent ?? ""),
         category: sdkText(category?.textContent ?? ""),
         test: squash(testAttr?.textContent ?? ""),
-        expr: wrapWithLets(".")
+        expr: fixups(wrapWithLets("."))
       })
     } else if (qn === "xsl:next-match" || qn === "xsl:comment") {
       continue
@@ -142,33 +141,16 @@ const walk = (nodes: Element[], wrap: Wrap, out: AssertOut[]): void => {
   }
 }
 
-/** Splits a union pattern on its top-level `|`. */
-const splitUnion = (pattern: string): string[] => {
-  const parts: string[] = []
-  let depth = 0
-  let quote = ""
-  let start = 0
-  for (let i = 0; i < pattern.length; i++) {
-    const c = pattern[i]!
-    if (quote !== "") {
-      if (c === quote) quote = ""
-    } else if (c === "'" || c === '"') quote = c
-    else if (c === "[" || c === "(") depth++
-    else if (c === "]" || c === ")") depth--
-    else if (c === "|" && depth === 0) {
-      parts.push(pattern.slice(start, i))
-      start = i + 1
-    }
-  }
-  parts.push(pattern.slice(start))
-  return parts.map((p) => p.trim())
-}
-
-/** XPath expression selecting every node matched by an XSLT pattern. */
-export const patternToXPath = (pattern: string): string =>
-  splitUnion(pattern)
-    .map((alt) => (alt.startsWith("/") ? alt : `//${alt}`))
-    .join(" | ")
+/**
+ * fontoxpath returns INF for `xs:decimal div 0` where XPath 3.1 (and Saxon, which the SDK uses)
+ * raises FOAR0001. The only data-dependent divisor in the stylesheets is the price base quantity;
+ * guard it so a zero base quantity is a dynamic error like in the SDK.
+ */
+const fixups = (expr: string): string =>
+  expr.replaceAll(
+    "div xs:decimal(cac:Price/cbc:BaseQuantity)",
+    "div (let $d := xs:decimal(cac:Price/cbc:BaseQuantity) return if ($d = 0) then error() else $d)"
+  )
 
 const header = (job: Job, sha: string, sdk: string) =>
   `${job.license}\n// source: ${job.xsl} sha256:${sha} (${sdk})\n`
@@ -187,55 +169,52 @@ for (const job of jobs) {
   for (const p of ["xsl", "xs", "svrl", "schxslt", "schxslt-api", "error", "rdf", "sch"]) delete namespaces[p]
 
   const top = children(root)
-  // pattern id → display name (svrl:active-pattern/@id in the call-template)
-  const patternNames = new Map<string, string>()
-  for (const p of root.getElementsByTagName("schxslt:pattern")) {
-    const ap = p.getElementsByTagNameNS(SVRL_NS, "active-pattern")[0]
-    if (ap !== undefined) patternNames.set(attr(p, "id"), attr(ap, "id"))
-  }
+  // XSLT modes in use (one per `apply-templates mode=…` of the entry template)
+  const modes = new Set<string>()
+  for (const t of top) if (t.nodeName === "xsl:template" && attr(t, "mode") !== "" && attr(t, "mode") !== "#all") modes.add(attr(t, "mode"))
 
   interface Tpl {
-    id: string
     context: string
     priority: number
     order: number
+    pattern: string
     asserts: AssertOut[]
   }
-  const byPattern = new Map<string, Tpl[]>()
+  const byMode = new Map<string, Tpl[]>()
   top.forEach((t, order) => {
     if (t.nodeName !== "xsl:template") return
     const mode = attr(t, "mode")
-    if (!patternNames.has(mode)) return
+    if (!modes.has(mode)) return
     const rules = t.getElementsByTagName("schxslt:rule")
     // the last schxslt:rule is the one inside xsl:otherwise (the firing branch)
     const fired = rules[rules.length - 1]!
+    const pattern = attr(fired, "pattern")
     const asserts: AssertOut[] = []
     walk(children(fired), (x) => x, asserts)
-    const list = byPattern.get(mode) ?? []
-    list.push({ id: mode, context: squash(attr(t, "match")), priority: Number(attr(t, "priority")), order, asserts })
-    byPattern.set(mode, list)
+    const list = byMode.get(mode) ?? []
+    list.push({ context: squash(attr(t, "match")), priority: Number(attr(t, "priority")), order, pattern, asserts })
+    byMode.set(mode, list)
   })
 
-  const patterns = [...patternNames.entries()].map(([id, name]) => ({
+  const modeList = [...modes].map((id) => ({
     id,
-    name,
-    rules: (byPattern.get(id) ?? [])
+    rules: (byMode.get(id) ?? [])
       // XSLT: highest priority first; on a tie the template last in the stylesheet wins (Saxon).
       .sort((a, b) => b.priority - a.priority || b.order - a.order)
-      .map((r) => ({ context: r.context, priority: r.priority, asserts: r.asserts }))
+      .map((r) => ({ context: r.context, priority: r.priority, pattern: r.pattern, asserts: r.asserts }))
   }))
 
   const set = {
     source: { file: job.xsl, sha256: sha, sdk: "zatca-einvoicing-sdk-Java-238-R3.4.8" },
     namespaces,
-    patterns
+    modes: modeList
   }
-  const total = patterns.reduce((n, p) => n + p.rules.reduce((m, r) => m + r.asserts.length, 0), 0)
+  const total = modeList.reduce((n, p) => n + p.rules.reduce((m, r) => m + r.asserts.length, 0), 0)
   const body =
     `${header(job, sha, set.source.sdk)}` +
     `import type { RuleSet } from "./types.js"\n\n` +
-    `/** ${total} asserts in ${patterns.reduce((n, p) => n + p.rules.length, 0)} rules, from \`${job.xsl}\`. */\n` +
+    `/** ${total} asserts in ${modeList.reduce((n, p) => n + p.rules.length, 0)} rules, from \`${job.xsl}\`. */\n` +
     `export const ${job.exportName}: RuleSet = ${JSON.stringify(set, null, 2)}\n`
   writeFileSync(resolve(job.out), body)
-  console.log(`${job.out}: ${patterns.length} patterns, ${total} asserts (sha256 ${sha.slice(0, 12)})`)
+  console.log(`${job.out}: ${modeList.length} modes, ${total} asserts (sha256 ${sha.slice(0, 12)})`)
 }

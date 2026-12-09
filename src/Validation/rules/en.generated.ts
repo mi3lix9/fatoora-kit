@@ -27,14 +27,14 @@ export const enRules: RuleSet = {
     "ubl": "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
     "udt": "urn:oasis:names:specification:ubl:schema:xsd:UnqualifiedDataTypes-2"
   },
-  "patterns": [
+  "modes": [
     {
       "id": "d7e42",
-      "name": "UBL-model",
       "rules": [
         {
           "context": "cac:AdditionalDocumentReference",
           "priority": 32,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-52",
@@ -49,6 +49,7 @@ export const enRules: RuleSet = {
         {
           "context": "//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = true()]",
           "priority": 31,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-43",
@@ -79,6 +80,7 @@ export const enRules: RuleSet = {
         {
           "context": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = true()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = true()]",
           "priority": 31,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-36",
@@ -117,11 +119,13 @@ export const enRules: RuleSet = {
         {
           "context": "/ubl:Invoice/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()]",
           "priority": 31,
+          "pattern": "d7e42",
           "asserts": []
         },
         {
           "context": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | /cn:CreditNote/cac:AllowanceCharge[cbc:ChargeIndicator = false()]",
           "priority": 31,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-31",
@@ -160,6 +164,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:LegalMonetaryTotal",
           "priority": 30,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-13",
@@ -310,6 +315,7 @@ export const enRules: RuleSet = {
         {
           "context": "/ubl:Invoice | /cn:CreditNote",
           "priority": 28,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-02",
@@ -516,6 +522,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:InvoiceLine | cac:CreditNoteLine",
           "priority": 27,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-KSA-F-06-C18",
@@ -602,6 +609,7 @@ export const enRules: RuleSet = {
         {
           "context": "//cac:InvoiceLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()] | //cac:CreditNoteLine/cac:AllowanceCharge[cbc:ChargeIndicator = false()]",
           "priority": 26,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-41",
@@ -632,6 +640,7 @@ export const enRules: RuleSet = {
         {
           "context": "//cac:AdditionalItemProperty",
           "priority": 25,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-54",
@@ -646,6 +655,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:PaymentMeans",
           "priority": 24,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-49",
@@ -660,6 +670,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:BillingReference",
           "priority": 23,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-55",
@@ -674,6 +685,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:AccountingSupplierParty/cac:Party/cac:PostalAddress",
           "priority": 22,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-09",
@@ -688,6 +700,7 @@ export const enRules: RuleSet = {
         {
           "context": "/ubl:Invoice/cac:TaxTotal | /cn:CreditNote/cac:TaxTotal",
           "priority": 21,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-CO-14",
@@ -702,6 +715,7 @@ export const enRules: RuleSet = {
         {
           "context": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal",
           "priority": 20,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-45",
@@ -764,6 +778,7 @@ export const enRules: RuleSet = {
         {
           "context": "/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 19,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-E-08",
@@ -786,6 +801,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 18,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-E-06",
@@ -800,6 +816,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'E'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 17,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-E-05",
@@ -814,6 +831,7 @@ export const enRules: RuleSet = {
         {
           "context": "/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'O'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 16,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-O-08",
@@ -836,6 +854,7 @@ export const enRules: RuleSet = {
         {
           "context": "/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 13,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-S-08",
@@ -866,6 +885,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID)='S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 12,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-S-05",
@@ -880,6 +900,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:AllowanceCharge[cbc:ChargeIndicator=true()]/cac:TaxCategory[normalize-space(cbc:ID)='S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 12,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-S-07",
@@ -894,6 +915,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='S'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 12,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-S-06",
@@ -908,6 +930,7 @@ export const enRules: RuleSet = {
         {
           "context": "/*/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 11,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-Z-08",
@@ -930,6 +953,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:AllowanceCharge[cbc:ChargeIndicator=false()]/cac:TaxCategory[normalize-space(cbc:ID)='Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 10,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-Z-06",
@@ -944,6 +968,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT'] | cac:CreditNoteLine/cac:Item/cac:ClassifiedTaxCategory[normalize-space(cbc:ID) = 'Z'][cac:TaxScheme/normalize-space(upper-case(cbc:ID))='VAT']",
           "priority": 9,
+          "pattern": "d7e42",
           "asserts": [
             {
               "id": "BR-Z-05",
@@ -958,6 +983,7 @@ export const enRules: RuleSet = {
         {
           "context": "ubl:Invoice/cac:TaxTotal/cbc:TaxAmount[@currencyID = //cbc:DocumentCurrencyCode]",
           "priority": 8,
+          "pattern": "d7e353",
           "asserts": [
             {
               "id": "BR-DEC-13",
@@ -972,6 +998,7 @@ export const enRules: RuleSet = {
         {
           "context": "ubl:Invoice/cac:TaxTotal/cbc:TaxAmount[@currencyID = //cbc:TaxCurrencyCode]",
           "priority": 7,
+          "pattern": "d7e362",
           "asserts": [
             {
               "id": "BR-DEC-15",
@@ -986,6 +1013,7 @@ export const enRules: RuleSet = {
         {
           "context": "cbc:InvoiceTypeCode | cbc:CreditNoteTypeCode",
           "priority": 6,
+          "pattern": "d7e371",
           "asserts": [
             {
               "id": "BR-CL-01",
@@ -1000,6 +1028,7 @@ export const enRules: RuleSet = {
         {
           "context": "cbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cbc:TaxAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount",
           "priority": 5,
+          "pattern": "d7e371",
           "asserts": [
             {
               "id": "BR-CL-03",
@@ -1014,6 +1043,7 @@ export const enRules: RuleSet = {
         {
           "context": "cbc:DocumentCurrencyCode",
           "priority": 4,
+          "pattern": "d7e371",
           "asserts": [
             {
               "id": "BR-CL-04",
@@ -1028,6 +1058,7 @@ export const enRules: RuleSet = {
         {
           "context": "cbc:TaxCurrencyCode",
           "priority": 3,
+          "pattern": "d7e371",
           "asserts": [
             {
               "id": "BR-CL-05",
@@ -1042,6 +1073,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:Country/cbc:IdentificationCode",
           "priority": 2,
+          "pattern": "d7e371",
           "asserts": [
             {
               "id": "BR-CL-14",
@@ -1056,6 +1088,7 @@ export const enRules: RuleSet = {
         {
           "context": "cac:PaymentMeans/cbc:PaymentMeansCode",
           "priority": 1,
+          "pattern": "d7e371",
           "asserts": [
             {
               "id": "BR-CL-16",
@@ -1070,6 +1103,7 @@ export const enRules: RuleSet = {
         {
           "context": "/ubl:Invoice / cac:TaxTotal / cac:TaxSubtotal / cac:TaxCategory / cbc:ID | /ubl:Invoice/cac:InvoiceLine/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID | /ubl:Invoice / cac:AllowanceCharge / cac:TaxCategory / cbc:ID | /ubl:Invoice / cac:InvoiceLine / cac:Item / cac:ClassifiedTaxCategory / cbc:ID",
           "priority": 0,
+          "pattern": "d7e371",
           "asserts": [
             {
               "id": "BR-CL-18",
@@ -1082,21 +1116,6 @@ export const enRules: RuleSet = {
           ]
         }
       ]
-    },
-    {
-      "id": "d7e353",
-      "name": "CustomRules_documentCurrency",
-      "rules": []
-    },
-    {
-      "id": "d7e362",
-      "name": "CustomRules_taxCurrency",
-      "rules": []
-    },
-    {
-      "id": "d7e371",
-      "name": "Codesmodel",
-      "rules": []
     }
   ]
 }

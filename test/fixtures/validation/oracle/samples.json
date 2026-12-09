@@ -1,0 +1,537 @@
+{
+ "Simplified/Credit/Simplified_Credit_Note.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Simplified/Debit/Simplified_Debit_Note.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Simplified/Invoice/Nominal supply invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Simplified/Invoice/Simplified_Invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Credit/Standard_Credit_Note.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Debit/Standard_Debit_Note.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Advance Payment adjustments with foreign currency invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Advance Payment adjustments with rate change scenarios.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Advance Payment adjustments.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Exempt Tax Invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Export invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Out of Scope Standard Tax Invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Self-billing invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Standard Invoice with Document Level Charge.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Standard Invoice with Payable Rounding Adjustment.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Standard_Invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Summary Invoice.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "Standard/Invoice/Third party billing.xml": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ }
+}

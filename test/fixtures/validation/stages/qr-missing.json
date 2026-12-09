@@ -1,0 +1,56 @@
+{
+ "name": "qr-missing",
+ "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+ "edits": [
+  {
+   "remove": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='QR']"
+  }
+ ],
+ "global": "FAILED",
+ "stages": {
+  "XSD": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "EN": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": [
+    {
+     "code": "BR-KSA-98",
+     "message": "[BR-KSA-98] - The simplified invoice should be submitted within 24 hours of issuing the invoice."
+    },
+    {
+     "code": "BR-KSA-27",
+     "message": "[BR-KSA-27]-The document must contain a QR code (KSA-14), and this code must be base64Binary."
+    }
+   ]
+  },
+  "QR": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "QRCODE_INVALID",
+     "message": "Invalid QR code format, Please follow the ZATCA QR code specifications"
+    }
+   ],
+   "warnings": []
+  },
+  "SIGNATURE": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  }
+ }
+}

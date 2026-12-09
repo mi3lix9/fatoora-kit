@@ -1,0 +1,67 @@
+{
+ "name": "qr-timestamp",
+ "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+ "edits": [
+  {
+   "text": "/ubl:Invoice/cbc:IssueTime",
+   "value": "10:00:00"
+  }
+ ],
+ "global": "FAILED",
+ "stages": {
+  "XSD": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "EN": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": [
+    {
+     "code": "BR-KSA-98",
+     "message": "[BR-KSA-98] - The simplified invoice should be submitted within 24 hours of issuing the invoice."
+    }
+   ]
+  },
+  "QR": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "hashedXml",
+     "message": "hashedXml does not match with qr code hashedXml or the hashedXml is missing"
+    }
+   ],
+   "warnings": [
+    {
+     "code": "timeStamp",
+     "message": "timeStamp does not match with qr code timeStamp or timeStamp missing in invoice"
+    }
+   ]
+  },
+  "SIGNATURE": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "invoiceSignedDataDigestValue",
+     "message": "wrong invoice hashing"
+    },
+    {
+     "code": "signatureValue",
+     "message": "wrong signature Value"
+    }
+   ],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  }
+ }
+}

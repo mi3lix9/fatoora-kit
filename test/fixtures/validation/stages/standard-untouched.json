@@ -1,0 +1,29 @@
+{
+ "name": "standard-untouched",
+ "sample": "Standard/Invoice/Standard_Invoice.xml",
+ "note": "control: standard invoices skip the QR and SIGNATURE stages in the SDK",
+ "edits": [],
+ "global": "PASSED",
+ "stages": {
+  "XSD": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "EN": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  }
+ }
+}
