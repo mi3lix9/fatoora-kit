@@ -34,7 +34,7 @@ Handle (`egs`):
 | `egs.status` | `Effect<Status>`: `{ id, env, stage: "created" \| "compliance" \| "production", certificate?: { serial, expiresAt }, chain: { icv, hash }, warnings }` |
 | `egs.onboard({ otp, restart? })` | `Status`. CSR, compliance CSID, compliance samples, production CSID. Resumable; no-op when done |
 | `egs.renew({ otp, rotateKey? })` | `Status`. New production CSID before expiry |
-| `egs.sign(info)` | `Signed` `{ invoice, xml, hash, qr, egsId }` |
+| `egs.sign(info)` | `Signed` `{ invoice, xml, hash, qr, egsId }`. The types `Signed`, `Submitted` and `Info` are importable from `fatoora-kit` (or as `Invoice.Signed` etc.) |
 | `egs.check(signed, { previousHash? }?)` | `ValidationReport` `{ valid, errors, warnings }`; never fails on errors |
 | `egs.report(signed)` | `Submitted` (simplified). No check, no queue |
 | `egs.clear(signed)` | `Submitted` (standard) with `clearedXml`, `clearedQr` |

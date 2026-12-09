@@ -5,6 +5,7 @@
 import { it } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import { Egs, EgsStore, Fatoora, Invoice, Signer, Zatca, ZatcaEnv } from "../../src/index.js"
+import type { Info, Signed, Submitted } from "../../src/index.js"
 import { layer as testLayer } from "../../src/Testing/index.js"
 import type { Handle } from "../../src/Egs/index.js"
 import { egsInput } from "./helpers.js"
@@ -51,4 +52,11 @@ it("Zatca.make requires what the adapters require, plus ZatcaEnv", () => {
   const store = Layer.succeed(EgsStore, {} as never) as Layer.Layer<EgsStore, never, never>
   const layer = Zatca.make({ store })
   requires(Effect.provide(program, layer))<ZatcaEnv>()
+})
+
+it("Signed, Submitted and Info are exported from the root and are the Invoice.* types", () => {
+  const same = <A, B>(..._ok: [A] extends [B] ? ([B] extends [A] ? [] : [never]) : [never]) => undefined
+  same<Signed, Invoice.Signed>()
+  same<Submitted, Invoice.Submitted>()
+  same<Info, Invoice.Info>()
 })

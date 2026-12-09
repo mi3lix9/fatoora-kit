@@ -23,6 +23,7 @@
  */
 export * as Egs from "./Egs/index.js"
 export * as Invoice from "./Invoice/index.js"
+export type { Info, Signed, Submitted } from "./Invoice/Model.js"
 export * as Vat from "./Vat.js"
 export * as Zatca from "./Zatca.js"
 export { EgsStore, Fatoora, Outbox, OutboxError, Signer, ZatcaEnv } from "./Egs/Services.js"
