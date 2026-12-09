@@ -26,7 +26,7 @@ An EGS (e-invoicing generation solution) is one signing unit: a POS terminal, a 
 | `device` | `solution`, `model`, `serial`: written into the CSR as `1-<solution>\|2-<model>\|3-<serial>` |
 | `branch` | `name` (CSR organizational unit) and `industry` (business category) |
 | `issues` | `["simplified"]`, `["standard"]` or both. Fixes what the certificate may sign |
-| key | A secp256k1 key, held by the [store](08-storage.md) or by a KMS ([Signer](08-storage.md#signer-local-keys-vs-kmshsm)) |
+| key | A secp256k1 key, held by the [store](08-storage.md) or by a KMS ([Signer](08-storage.md#-signer-local-keys-vs-kmshsm)) |
 | chain | The last signed invoice: `{ icv, hash }` |
 
 A handle only holds the id. Every method reads fresh state from the `EgsStore`, so handles never go stale and work across processes.
@@ -70,7 +70,7 @@ const chain = Effect.gen(function* () {
 })
 ```
 
-`egs.sign` takes the next ICV and PIH inside `EgsStore.advance`, which the store must serialize per device. Concurrent signs never share an ICV. If the store breaks that rule, [`conformance`](08-storage.md#prove-your-store-with-the-conformance-test) catches it.
+`egs.sign` takes the next ICV and PIH inside `EgsStore.advance`, which the store must serialize per device. Concurrent signs never share an ICV. If the store breaks that rule, [`conformance`](08-storage.md#-prove-your-store-with-the-conformance-test) catches it.
 
 Do not sign an invoice and throw it away: it already advanced the chain.
 
@@ -84,15 +84,15 @@ Do not sign an invoice and throw it away: it already advanced the chain.
 | Legal document | The cleared XML (`submitted.clearedXml`) | Your signed XML |
 | Buyer | Required, with `supplyDate` | Optional |
 | Flags | `thirdParty`, `nominal`, `export`, `summary`, `selfBilled` | `thirdParty`, `nominal`, `summary` |
-| When ZATCA is down | `FatooraUnavailable`: do not hand it over | Queue in the [Outbox](05-submitting.md#outbox) |
+| When ZATCA is down | `FatooraUnavailable`: do not hand it over | Queue in the [Outbox](05-submitting.md#-outbox) |
 
 ## 🌍 Environments
 
 | `ZatcaEnv` layer | `env` (Promise) | Portal | OTP | Certificates |
 |---|---|---|---|---|
-| `ZatcaEnv.Sandbox` | `"sandbox"` | Developer portal | Any | Test |
-| `ZatcaEnv.Simulation` | `"simulation"` | Pre-production simulation | Real | Test-signed |
-| `ZatcaEnv.Production` | `"production"` | Production | Real | Legally binding |
+| `ZatcaEnv.Sandbox` | `"sandbox"` | Developer portal | From the developer portal | Test |
+| `ZatcaEnv.Simulation` | `"simulation"` | Pre-production simulation | From the FATOORA portal (main account) | Test-signed |
+| `ZatcaEnv.Production` | `"production"` | Production | From the FATOORA portal (main account) | Legally binding |
 
 ```ts
 import { ZatcaEnv } from "fatoora-kit"

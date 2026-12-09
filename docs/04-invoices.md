@@ -34,7 +34,7 @@ Amounts are decimal strings (`"14.00"`) or finite numbers. Strings are exact.
 | Field | Type | Notes |
 |---|---|---|
 | `number` | string | Your invoice number. Required |
-| `lines` | non-empty array | See [Lines](#lines) |
+| `lines` | non-empty array | See [Lines](#-lines) |
 | `uuid`, `issueDate`, `issueTime` | string | `YYYY-MM-DD`, `HH:mm:ss` (Saudi local time) |
 | `type` | `"invoice"` \| `"credit-note"` \| `"debit-note"` \| `"prepayment"` | Default `"invoice"` |
 | `original` | ref or array of refs | Credit/debit notes: the invoice(s) corrected |
@@ -42,9 +42,9 @@ Amounts are decimal strings (`"14.00"`) or finite numbers. Strings are exact.
 | `buyer` | `Buyer` | Required on standard invoices |
 | `supplyDate` | `YYYY-MM-DD` | Required on standard invoices |
 | `supplyPeriod` | `{ start, end }` | Summary invoices, continuous supply |
-| `currency` | `"SAR"` or `{ code, rate }` | See [Currencies](#currencies) |
-| `allowances`, `charges` | arrays | Document level. See [Allowances](#allowances-and-charges) |
-| `prepayments` | array | See [Prepayments](#prepayments) |
+| `currency` | `"SAR"` or `{ code, rate }` | See [Currencies](#-currencies) |
+| `allowances`, `charges` | arrays | Document level. See [Allowances](#-allowances-and-charges) |
+| `prepayments` | array | See [Prepayments](#-prepayments) |
 | `paid` | amount | Already paid, excluding prepayment invoices (BT-113) |
 | `rounding` | amount | Payable rounding (BT-114) |
 | `payment` | `{ means, terms?, account? }` | `means`: `cash`, `credit`, `bank-transfer`, `card`, `other` |

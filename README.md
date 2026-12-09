@@ -45,20 +45,22 @@ Paste this into Claude Code, Cursor, Codex or any coding agent, in your app's re
 ```text
 Integrate this app with ZATCA e-invoicing (FATOORA, Phase 2) using the fatoora-kit npm package.
 
-1. Install it with this repo's package manager (npm install fatoora-kit), then run `npx skills sync`
-   and read the zatca-einvoicing and fatoora-kit skills before writing code.
-2. Match the codebase: use the Effect API (`fatoora-kit`) if the app uses Effect, otherwise the
-   Promise API (`fatoora-kit/promise`).
-3. Store EGS devices in the app's real database (fatoora-kit-adapters skill), not in memory.
-   Never log or commit private keys, CSIDs or secrets.
-4. Add one-time onboarding: create the EGS from the seller's details and onboard it with an OTP
-   passed in at run time. Sandbox OTPs come from https://sandbox.zatca.gov.sa/ (Integration
-   Sandbox); simulation and production OTPs from https://fatoora.zatca.gov.sa/ (main account only).
-5. Wire invoicing into the existing sales flow: build, sign, submit (report or clear), save the
-   signed XML, hash and QR, and show the QR on receipts.
-6. Write tests with fatoora-kit/testing (the fake ZATCA), no network.
-7. Ask me for anything you can't find in the code: VAT number, CRN, address, branch, which invoice
-   kinds we issue (simplified, standard or both), and the OTP. Never make up an OTP.
+1. Install fatoora-kit with this repo's package manager, run `npx skills sync`, and read the
+   zatca-einvoicing and fatoora-kit skills before writing any code.
+2. Before coding, ask me with your question tool (one question per decision, with options):
+   - Which invoices we issue: simplified (B2C), standard (B2B) or both.
+   - Where to keep the EGS devices, keys and invoice chain: in memory (tests only), a file on
+     the device, our database, object storage such as S3, or a KMS/HSM for keys.
+   - Where the outbox lives, so invoices survive a ZATCA outage.
+   - Which environment to start in (sandbox, simulation or production).
+   - The seller details I haven't put in the code: VAT number, CRN, address, branch.
+3. Use the Effect API (`fatoora-kit`) if this app uses Effect, otherwise `fatoora-kit/promise`.
+4. Add a one-time onboarding step that takes the OTP at run time. Ask me for the OTP; never
+   make one up, hard-code it or commit it. Never log or commit keys or certificates.
+5. Wire invoicing into the existing sales flow: build, sign, submit, keep the signed XML, hash,
+   QR and ZATCA response, and show the QR on receipts and invoices.
+6. Test with `fatoora-kit/testing` (a fake ZATCA, no network), then list what is left before
+   going live, using the production checklist in the zatca-einvoicing skill.
 ```
 
 ## 🚀 Quick start
@@ -178,6 +180,7 @@ Your own store has to pass the same `conformance` suite as the built-in ones. Se
 | 🧪 [Testing](docs/10-testing.md) | The fake FATOORA |
 | 🚨 [Errors](docs/11-errors.md) | Every error, and what to do about it |
 | 🛠️ [Advanced](docs/12-advanced.md) | Hashing, signing, QR and CSR by hand |
+| 🚦 [Going live](docs/13-going-live.md) | Sandbox → simulation → production, checklist, renewal, monitoring |
 
 ## 🤖 Agent skills
 

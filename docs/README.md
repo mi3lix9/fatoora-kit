@@ -43,6 +43,7 @@ program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox))
 | [Storage](08-storage.md) | Memory, file and SQL stores, your own store, KMS/HSM signers, swapping the HTTP client |
 | [Promise API](09-promise-api.md) | Using fatoora-kit without Effect; `ZatcaError` |
 | [Testing](10-testing.md) | `ZatcaTest`: a fake FATOORA with scripted outcomes, no network |
+| [Going live](13-going-live.md) | Sandbox → simulation → production, the production checklist, renewal, monitoring, recovery |
 
 ## 📚 Reference
 

@@ -148,7 +148,7 @@ await using other = await Zatca.create({ env: "sandbox", fatoora: ZatcaTest.fato
 
 ## ✅ Test your own store
 
-`conformance` runs the shared suite against your `EgsStore` layer. See [Storage](08-storage.md#prove-your-store-with-the-conformance-test).
+`conformance` runs the shared suite against your `EgsStore` layer. See [Storage](08-storage.md#-prove-your-store-with-the-conformance-test).
 
 ```ts
 import { conformance } from "fatoora-kit/testing"

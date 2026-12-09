@@ -74,7 +74,7 @@ export const retry = Effect.gen(function* () {
 export const startOver = Effect.gen(function* () {
   const egs = yield* Egs.load("riyadh-pos-1")
   // Discard the saved compliance CSID and begin again with a fresh OTP.
-  yield* egs.onboard({ otp: "654321", restart: true })
+  yield* egs.onboard({ otp: "<OTP>", restart: true })
 })
 ```
 
@@ -108,7 +108,7 @@ import { Egs } from "fatoora-kit"
 
 export const renew = Effect.gen(function* () {
   const egs = yield* Egs.load("riyadh-pos-1")
-  const status = yield* egs.renew({ otp: "654321", rotateKey: false })
+  const status = yield* egs.renew({ otp: "<OTP>", rotateKey: false })
   console.log(status.certificate?.expiresAt)
 })
 ```

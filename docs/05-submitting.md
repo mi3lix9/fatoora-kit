@@ -145,7 +145,7 @@ export const createTables = Effect.all([EgsStore.createTable(), Outbox.createTab
 // or run EgsStore.migrations / Outbox.migrations (ids 0001 and 0002) with a Migrator
 ```
 
-The Promise API has `Zatca.create({ outbox: { path } })`, `zatca.outbox.pending()` and `zatca.outbox.drain()`. See [Promise API](09-promise-api.md#outbox).
+The Promise API has `Zatca.create({ outbox: { path } })`, `zatca.outbox.pending()` and `zatca.outbox.drain()`. See [Promise API](09-promise-api.md#-outbox).
 
 ## ♊ Duplicates
 
@@ -168,7 +168,7 @@ When ZATCA switches clearance off, it answers the clearance call with a `303` (o
 | No `clearedXml`, no `clearedQr` | ZATCA did not stamp it. Your signed XML is the document |
 | `Pdf.make({ signed, submitted })` fails with `NotSigned` | A standard PDF needs `clearedXml` |
 
-This needs the default HTTP client, which uses `fetch` with `redirect: "manual"` so the 303 reaches the library. If you swap the client, keep that setting. A clearance call that met a followed redirect fails with `UnexpectedResponse` (not retryable) and nothing is reported on a guess. See [Storage](08-storage.md#swap-the-httpclient-and-the-fatoora-layer).
+This needs the default HTTP client, which uses `fetch` with `redirect: "manual"` so the 303 reaches the library. If you swap the client, keep that setting. A clearance call that met a followed redirect fails with `UnexpectedResponse` (not retryable) and nothing is reported on a guess. See [Storage](08-storage.md#-swap-the-httpclient-and-the-fatoora-layer).
 
 ## 🚧 Nothing is sent when the invoice is invalid
 

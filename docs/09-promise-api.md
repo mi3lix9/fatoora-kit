@@ -122,7 +122,7 @@ const waiting = await zatca.outbox.pending() // [{ id, egsId, attempts, status, 
 console.log(result, waiting)
 ```
 
-`drain` reports each item through its own EGS. Semantics are in [Submitting](05-submitting.md#outbox). `outbox: true` combined with a persistent `store` throws at `Zatca.create`: the chain would remember invoices the outbox forgot.
+`drain` reports each item through its own EGS. Semantics are in [Submitting](05-submitting.md#-outbox). `outbox: true` combined with a persistent `store` throws at `Zatca.create`: the chain would remember invoices the outbox forgot.
 
 ## 🗄️ Your own store
 
@@ -135,7 +135,7 @@ declare const myStore: CallbackStore
 await using zatca = await Zatca.create({ env: "production", store: myStore })
 ```
 
-`CallbackStore` is five async functions: `get`, `save`, `list`, `remove`, `advance`. The contract and a full example are in [Storage](08-storage.md#writing-a-custom-store). Prove it with `await conformance(myStore)`.
+`CallbackStore` is five async functions: `get`, `save`, `list`, `remove`, `advance`. The contract and a full example are in [Storage](08-storage.md#-writing-a-custom-store). Prove it with `await conformance(myStore)`.
 
 ## 🔐 KMS/HSM signer
 
