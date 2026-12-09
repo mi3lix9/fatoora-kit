@@ -27,7 +27,7 @@ const ksaFixes: Readonly<Record<string, string>> = {
   "BR-KSA-22": "Add cbc:AllowanceChargeReason to each line-level charge.",
   "BR-KSA-23": "Add cbc:TaxExemptionReasonCode (VATEX-SA-*) to the VAT breakdown with category E.",
   "BR-KSA-24": "Add cbc:TaxExemptionReasonCode (VATEX-SA-OOS) to the VAT breakdown with category O.",
-  "BR-KSA-25": "On simplified invoices do not use VATEX-SA-EDU or VATEX-SA-HEA; choose another exemption code.",
+  "BR-KSA-25": "On a simplified invoice with VATEX-SA-EDU or VATEX-SA-HEA, give the buyer a name (cac:AccountingCustomerParty … cac:PartyLegalEntity/cbc:RegistrationName).",
   "BR-KSA-26": "Set the PIH EmbeddedDocumentBinaryObject to the base64 SHA-256 hash of the previous invoice.",
   "BR-KSA-27": "Add a cac:AdditionalDocumentReference with cbc:ID QR holding a base64 cbc:EmbeddedDocumentBinaryObject.",
   "BR-KSA-28": "Set sbc:ReferencedSignatureID to urn:oasis:names:specification:ubl:signature:1.",

@@ -60,6 +60,11 @@ describe("validate", () => {
 })
 
 describe("fix hints", () => {
+  it("BR-KSA-25 asks for the buyer name; EDU/HEA stay allowed on simplified invoices (SDK: buyer name mandatory)", () => {
+    const fix = fixFor("BR-KSA-25", "")
+    expect(fix).toContain("buyer a name")
+    expect(fix).not.toMatch(/do not use/i)
+  })
   it("exist for every KSA rule", () => {
     const missing = ksaRules.modes
       .flatMap((m) => m.rules.flatMap((r) => r.asserts))

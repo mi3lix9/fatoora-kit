@@ -136,7 +136,7 @@ export const reduced = { category: "S", rate: "5" } as const // a custom rate is
 | Exempt (`Vat.exempt`) | `VATEX-SA-29`, `-29-7`, `-30` |
 | Out of scope | `VATEX-SA-OOS` |
 
-`Vat.reasonText[code]` has the official English | Arabic reason. `Vat.categoryOfCode[code]` gives the category. `VATEX-SA-EDU` and `VATEX-SA-HEA` are not allowed on simplified invoices.
+`Vat.reasonText[code]` has the official English | Arabic reason. `Vat.categoryOfCode[code]` gives the category. `VATEX-SA-EDU` and `VATEX-SA-HEA` need the buyer national ID (`buyer.otherId: { scheme: "NAT", value }`, BR-KSA-49) and, on simplified invoices, `buyer.name` (BR-KSA-25).
 
 ## 🏷️ Allowances and charges
 
