@@ -23,7 +23,7 @@ fatoora-kit runs the checks of the official ZATCA SDK locally, in the SDK's stag
 | Stage (`category`) | Checks |
 |---|---|
 | `INPUT` | Your input, before any XML exists (`Invoice.*` and `Egs.make` builders) |
-| `XSD` | UBL 2.1 Invoice schema |
+| `XSD` | UBL 2.1 Invoice schema. Where WebAssembly can't run (Cloudflare Workers) it is skipped with one `XSD-UNAVAILABLE` warning ([Runtimes](15-runtimes-and-pos.md)) |
 | `EN` | EN 16931 business rules (`BR-*`, `BR-CO-*`, `BR-S-*`, ...) |
 | `KSA` | ZATCA rules (`BR-KSA-*`) |
 | `QR` | QR TLV content against the invoice fields, hash and signature |
@@ -126,7 +126,8 @@ export const run = Effect.gen(function* () {
 | Function | Stages |
 |---|---|
 | `Validation.validate(xml, { stages?, extraStages? })` | `XSD`, `EN`, `KSA` plus any `extraStages` |
-| `Validation.validateSync(xml, options)` | Same, synchronous. Throws `XmlError` |
+| `Validation.validateSync(xml, options)` | Same, synchronous. Throws `XmlError`. `await Validation.load()` once before it (it loads the XSD validator) |
+| `Validation.load()` | Loads the XSD validator. `validate` does it by itself |
 | `PreSubmit.validate(xml, { extraStages?, previousHash? })` | Same, plus PIH when `previousHash` is given |
 | `PreSubmit.defaultStages` | QR and SIGNATURE, run only on signed documents |
 | Promise: `zatca.validate(xml, { previousHash? })` | `XSD`, `EN`, `KSA`, and QR and SIGNATURE on signed documents |

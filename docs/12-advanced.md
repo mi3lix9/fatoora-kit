@@ -161,7 +161,7 @@ The stages `egs.check` adds to the XML rules. Each is a `Stage` with a `name` an
 
 ## Validation
 
-`Validation.validate(xml, { stages?, extraStages? })` and `Validation.validateSync`. Stages `XSD`, `EN`, `KSA` are built in. See [Validation](06-validation.md#-custom-stages).
+`Validation.validate(xml, { stages?, extraStages? })` and `Validation.validateSync` (after `await Validation.load()`). Stages `XSD`, `EN`, `KSA` are built in. See [Validation](06-validation.md#-custom-stages).
 
 ## 🧱 Build a signed invoice by hand
 

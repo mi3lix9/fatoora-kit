@@ -34,8 +34,8 @@ Onboard devices, build and sign invoices, validate them like ZATCA does, submit 
 ## 📦 Install
 
 ```sh
-npm install fatoora-kit
-# or: bun add fatoora-kit · pnpm add fatoora-kit
+npm install fatoora-kit effect
+# or: bun add fatoora-kit effect · pnpm add fatoora-kit effect
 ```
 
 ### 🤖 Or let your coding agent do it
@@ -151,6 +151,7 @@ flowchart LR
 | `fatoora-kit/promise` | The same API with Promises; failures throw `ZatcaError` |
 | `fatoora-kit/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` |
 | `fatoora-kit/testing` | `ZatcaTest`: a fake FATOORA, no network |
+| `fatoora-kit/invoice` | Lightweight, for POS apps and React Native: build invoices, unsigned XML, preview QR, `toJson` to send to your server |
 | `fatoora-kit/advanced` | Low-level building blocks: `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Validation` |
 
 ## 🔌 Bring your own infrastructure
@@ -180,6 +181,7 @@ Your own store has to pass the same `conformance` suite as the built-in ones. Se
 | 🧪 [Testing](docs/10-testing.md) | The fake FATOORA |
 | 🚨 [Errors](docs/11-errors.md) | Every error, and what to do about it |
 | 🛠️ [Advanced](docs/12-advanced.md) | Hashing, signing, QR and CSR by hand |
+| 📱 [Runtimes and POS apps](docs/15-runtimes-and-pos.md) | Cloudflare Workers, React Native, building on the device and signing on the server |
 | 🌍 [Environments](docs/14-environments.md) | Sandbox vs simulation vs production, and sandbox quirks |
 | 🚦 [Going live](docs/13-going-live.md) | Sandbox → simulation → production, checklist, renewal, monitoring |
 

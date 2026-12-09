@@ -24,6 +24,8 @@ bun install
 | `bun run typecheck` | Types for `src/` and `test/` |
 | `bun run test` | Unit, end-to-end (on the fake FATOORA) and SDK golden tests |
 | `bun run build && bun run smoke` | The built package imports and runs from `dist/` |
+| `bun run smoke:workerd` | After a build: the package runs in real workerd (Miniflare), without `nodejs_compat` |
+| `bun run smoke:hermes` | After a build: `fatoora-kit/invoice` bundles with Metro and runs on Hermes. The first run installs Metro, Expo's Babel preset and the Hermes CLI into `~/.cache` |
 
 Run all three before opening a pull request.
 

@@ -43,6 +43,7 @@ program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox))
 | [Storage](08-storage.md) | Memory, file and SQL stores, your own store, KMS/HSM signers, swapping the HTTP client |
 | [Promise API](09-promise-api.md) | Using fatoora-kit without Effect; `ZatcaError` |
 | [Testing](10-testing.md) | `ZatcaTest`: a fake FATOORA with scripted outcomes, no network |
+| [Runtimes and POS apps](15-runtimes-and-pos.md) | Workers, React Native, build on the device and sign on the server |
 | [Environments](14-environments.md) | Sandbox vs simulation vs production, where each OTP comes from, sandbox quirks |
 | [Going live](13-going-live.md) | Sandbox → simulation → production, the production checklist, renewal, monitoring, recovery |
 
@@ -61,6 +62,7 @@ program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox))
 | `fatoora-kit/promise` | The same API with Promises: `Zatca.create`, `ZatcaError`, `conformance` |
 | `fatoora-kit/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` |
 | `fatoora-kit/testing` | `ZatcaTest` (the fake FATOORA) and `conformance` |
+| `fatoora-kit/invoice` | `Invoice`, `Qr`, `Vat` only: for POS apps and React Native (no signing) |
 | `fatoora-kit/advanced` | `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Checks`, `PreSubmit`, `Validation` |
 
 Next: [Getting started](01-getting-started.md)

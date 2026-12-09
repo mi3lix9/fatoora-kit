@@ -6,7 +6,7 @@
 npm install fatoora-kit effect
 ```
 
-Pure JavaScript: no Java and no OpenSSL at runtime. It needs a runtime with `fetch` and Web Crypto (Node, for example). The bundled PDF fonts are read with `node:fs` unless you pass your own.
+Pure JavaScript: no Java and no OpenSSL at runtime. It needs a runtime with `fetch` and Web Crypto (Node, Bun, Deno or Cloudflare Workers). `effect` is a peer dependency: install it next to fatoora-kit. React Native apps use `fatoora-kit/invoice`: see [Runtimes and POS apps](15-runtimes-and-pos.md). The bundled PDF fonts are read with `node:fs` unless you pass your own.
 
 Install `@effect/platform-node` too if you want the file store or a file Outbox (`npm install @effect/platform-node`). It is an optional peer dependency.
 

@@ -107,3 +107,42 @@ export const sandboxLayer = Zatca.make({ signer: Signer.layerSandbox(readFileSyn
 ```
 
 With Promises: `Zatca.create({ env: "sandbox", signer: { sandboxKey: readFileSync("./ec-secp256k1-priv-key.pem", "utf8") } })`.
+
+## POS: build on the device, sign on the server
+
+The device (React Native, browser) imports only `fatoora-kit/invoice`; the key and the hash chain stay on the server. Print the receipt with the server's `signed.qr`: `previewQr` has tags 1-5 only (no signature), for the screen.
+
+On the device:
+
+```ts
+import { Effect } from "effect"
+import { Invoice } from "fatoora-kit/invoice"
+
+declare const seller: Invoice.Seller
+
+export const checkout = Effect.gen(function*() {
+  const info = yield* Invoice.simplified({
+    number: "POS-1001",
+    lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }],
+    payment: { means: "cash" }
+  })
+  const preview = yield* Invoice.previewQr(info, seller) // tags 1-5, for the screen
+  const body = JSON.stringify(Invoice.toJson(info)) // send this to your server
+  return { info, preview, body }
+})
+```
+
+On the server:
+
+```ts
+import { Effect } from "effect"
+import { Egs, Invoice } from "fatoora-kit"
+
+export const signAndSubmit = (egsId: string, body: unknown) =>
+  Effect.gen(function*() {
+    const egs = yield* Egs.load(egsId)
+    const signed = yield* egs.sign(yield* Invoice.fromJson(body))
+    const submitted = yield* egs.submit(signed)
+    return { qr: signed.qr, xml: signed.xml, status: submitted.status }
+  })
+```

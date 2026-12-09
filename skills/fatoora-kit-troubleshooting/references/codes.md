@@ -108,4 +108,6 @@ ZATCA-side signature errors: `certificate-permissions` / `SIGNATURE_ERROR` (sell
 
 ## Schema (category XSD)
 
+`XSD-UNAVAILABLE` (warning): the runtime cannot run WebAssembly (Cloudflare Workers, React Native), so the schema check was skipped and every other check ran. Not an invoice problem; check foreign XML on Node.
+
 `XSD`: the XML is not valid UBL 2.1 (element order, missing element, bad type). One issue per schema error, with `xpath`. Only possible for XML not produced by `Invoice.toXml` / `egs.sign`: regenerate it with the SDK.

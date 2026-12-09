@@ -24,6 +24,7 @@ Related skills: `fatoora-kit-adapters` (database, KMS, outbox, HTTP), `fatoora-k
 | `fatoora-kit/promise` | Same behavior without Effect: `Zatca.create`, `ZatcaError`, `conformance`, types `Seller`, `Device`, `Branch` |
 | `fatoora-kit/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` (PDF/A-3b with the XML embedded) |
 | `fatoora-kit/testing` | `ZatcaTest.layer(...)`: a whole fake ZATCA, no network |
+| `fatoora-kit/invoice` | Lightweight (POS, React Native, browsers): `Invoice` (build, `toXml`, `toJson`/`fromJson`, `previewQr`), `Qr`, `Vat`. No signing, network, validation or file system |
 | `fatoora-kit/advanced` | Low level: `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Checks`, `PreSubmit`, `Validation` |
 
 ## Golden path (Effect)
@@ -141,12 +142,13 @@ const test = Effect.gen(function*() {
 3. **Standard vs simplified is fixed by the device.** The kind must be in the EGS `issues`, else `EgsNotReady`. Standard needs `buyer` and `supplyDate`; simplified is reported within 24 h (BR-KSA-98).
 4. **Do not set `seller` on invoices.** `egs.sign` fills it from the EGS (a different seller fails with `EGS-SELLER-MISMATCH`).
 5. **Sandbox quirk:** the sandbox issues the SDK's sample certificate as the production CSID whatever CSR you send, so sign sandbox EGSs with the SDK sample key (`Zatca.make({ signer: Signer.layerSandbox(pem) })`, Promise `signer: { sandboxKey: pem }`, with `Data/Certificates/ec-secp256k1-priv-key.pem`; it refuses other environments; recipe: [references/recipes.md](references/recipes.md#sandbox-sign-with-the-sdk-sample-key)). Otherwise every submit fails pre-submit `signatureValue`. Simulation and production have no such quirk.
-6. **An EGS only works in the environment it was created in** (`EgsNotReady`). `ZatcaEnv` is read when the layer is built: provide another `Zatca` layer, do not switch per call.
-7. **Retry rules.** Only `FatooraUnavailable` is retryable: resubmit the same `Signed` unchanged. `InvoiceRejected`, `ValidationFailed`, `Unauthorized` are not: fix the cause, and re-issue a rejected invoice. 208 (clearance) / 409 (reporting) are success (`ALREADY_SUBMITTED`).
-8. **Amounts are decimal strings** (`"14.00"`); numbers are accepted but avoid floats.
-9. `egs.record` and the store hold private keys and CSID secrets: never log them; encrypt at rest (`encryptionKey`) or use a KMS.
-10. Issue date and time default to now in Asia/Riyadh (UTC+3). Dates are Gregorian `YYYY-MM-DD`.
-11. Certificates expire: `yield* egs.status` has `warnings`; renew with `egs.renew({ otp })` (`rotateKey: true` for a new key).
+6. **Runtimes.** Full package: Node, Bun, Deno, Cloudflare Workers (no `nodejs_compat`; the XSD check is skipped with an `XSD-UNAVAILABLE` warning; pass PDF `fonts`). React Native: only `fatoora-kit/invoice`, and sign on the server: the device sends `Invoice.toJson(info)`, the server `egs.sign(yield* Invoice.fromJson(body))` and returns `signed.qr` for the receipt (`Invoice.previewQr` is tags 1-5, screen only). `effect` is a peer dependency. Recipe: [references/recipes.md](references/recipes.md#pos-build-on-the-device-sign-on-the-server).
+7. **An EGS only works in the environment it was created in** (`EgsNotReady`). `ZatcaEnv` is read when the layer is built: provide another `Zatca` layer, do not switch per call.
+8. **Retry rules.** Only `FatooraUnavailable` is retryable: resubmit the same `Signed` unchanged. `InvoiceRejected`, `ValidationFailed`, `Unauthorized` are not: fix the cause, and re-issue a rejected invoice. 208 (clearance) / 409 (reporting) are success (`ALREADY_SUBMITTED`).
+9. **Amounts are decimal strings** (`"14.00"`); numbers are accepted but avoid floats.
+10. `egs.record` and the store hold private keys and CSID secrets: never log them; encrypt at rest (`encryptionKey`) or use a KMS.
+11. Issue date and time default to now in Asia/Riyadh (UTC+3). Dates are Gregorian `YYYY-MM-DD`.
+12. Certificates expire: `yield* egs.status` has `warnings`; renew with `egs.renew({ otp })` (`rotateKey: true` for a new key).
 
 ## Errors
 
