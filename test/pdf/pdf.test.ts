@@ -11,7 +11,7 @@ import { scenarios } from "./scenarios.js"
 const simplifiedXml = readSample("Simplified/Invoice/Simplified_Invoice.xml")
 const standardXml = readSample("Standard/Invoice/Standard_Invoice.xml")
 
-const OFFICIAL = process.env.ZATCA_SDK_PDF_DIR ?? "/home/agent/.t3/projects/zatca-effect/docs/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8/Data/Samples/PDF-A3"
+const OFFICIAL = process.env.ZATCA_SDK_PDF_DIR ?? "/home/agent/.t3/projects/zatca-effect/internal/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8/Data/Samples/PDF-A3"
 
 describe("Pdf.extract round trip", () => {
   it.effect("simplified: embedded XML equals the signed XML byte for byte", () =>

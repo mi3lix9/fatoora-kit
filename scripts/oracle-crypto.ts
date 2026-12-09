@@ -6,7 +6,7 @@
  *   bun scripts/oracle-crypto.ts
  *
  * Environment:
- *   SDK_DIR    SDK folder (default: docs/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8,
+ *   SDK_DIR    SDK folder (default: internal/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8,
  *              looked up in this checkout, then in the main checkout)
  *   JAVA_HOME  Java 11 home (default: /home/linuxbrew/.linuxbrew/opt/openjdk@11)
  *
@@ -32,8 +32,8 @@ const SDK_NAME = "zatca-einvoicing-sdk-Java-238-R3.4.8"
 const findSdk = (): string => {
   const candidates = [
     process.env.SDK_DIR,
-    join(root, "docs/zatca/official/sdk", SDK_NAME),
-    join("/home/agent/.t3/projects/zatca-effect/docs/zatca/official/sdk", SDK_NAME)
+    join(root, "internal/zatca/official/sdk", SDK_NAME),
+    join("/home/agent/.t3/projects/zatca-effect/internal/zatca/official/sdk", SDK_NAME)
   ]
   for (const c of candidates) if (c !== undefined && existsSync(join(c, "Apps"))) return c
   throw new Error(`SDK not found; set SDK_DIR (looked in ${candidates.filter(Boolean).join(", ")})`)

@@ -11,7 +11,7 @@
  *
  * Environment:
  *   ZATCA_SDK_DIR  the unpacked zatca-einvoicing-sdk-Java-238-R3.4.8 folder
- *                  (default: docs/zatca/official/sdk/... in this repo or the main checkout)
+ *                  (default: internal/zatca/official/sdk/... in this repo or the main checkout)
  *   JAVA11_HOME    a Java 11 home (default: /home/linuxbrew/.linuxbrew/opt/openjdk@11)
  *
  * The SDK is copied to a temp folder and its config paths rewritten; the
@@ -29,8 +29,8 @@ const root = resolve(import.meta.dirname, "..")
 const SDK_NAME = "zatca-einvoicing-sdk-Java-238-R3.4.8"
 const sdkSource = [
   process.env.ZATCA_SDK_DIR,
-  join(root, "docs/zatca/official/sdk", SDK_NAME),
-  `/home/agent/.t3/projects/zatca-effect/docs/zatca/official/sdk/${SDK_NAME}`
+  join(root, "internal/zatca/official/sdk", SDK_NAME),
+  `/home/agent/.t3/projects/zatca-effect/internal/zatca/official/sdk/${SDK_NAME}`
 ].find((candidate) => candidate !== undefined && existsSync(candidate))
 if (sdkSource === undefined) throw new Error("SDK not found: set ZATCA_SDK_DIR")
 const javaHome = process.env.JAVA11_HOME ?? "/home/linuxbrew/.linuxbrew/opt/openjdk@11"

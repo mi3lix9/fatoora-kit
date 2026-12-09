@@ -4,7 +4,7 @@
  *
  *   node --experimental-strip-types scripts/extract-rules.ts [sdkDir]
  *
- * `sdkDir` defaults to `$SDK_DIR` or `docs/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8`.
+ * `sdkDir` defaults to `$SDK_DIR` or `internal/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8`.
  * The output is deterministic: same input XSL → same bytes.
  */
 import { DOMParser } from "@xmldom/xmldom"
@@ -15,7 +15,7 @@ import { resolve } from "node:path"
 const XSL_NS = "http://www.w3.org/1999/XSL/Transform"
 
 const sdkDir = resolve(
-  process.argv[2] ?? process.env["SDK_DIR"] ?? "docs/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8"
+  process.argv[2] ?? process.env["SDK_DIR"] ?? "internal/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8"
 )
 
 interface Job {

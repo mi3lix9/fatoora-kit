@@ -5,7 +5,7 @@
  *   node --experimental-strip-types scripts/oracle-validation.ts [--only <id>,<id>]
  *
  * `--only a,b` re-runs just those mutation ids and merges them into the stored results.
- * Environment: SDK_DIR (default docs/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8),
+ * Environment: SDK_DIR (default internal/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8),
  * JAVA_HOME (default /home/linuxbrew/.linuxbrew/opt/openjdk@11), JOBS (default 4).
  *
  * Writes test/fixtures/validation/oracle/{samples,mutations}.json and, for the crypto-stage
@@ -17,7 +17,7 @@ import { tmpdir } from "node:os"
 import { join, relative, resolve } from "node:path"
 import { applyEdits, type Mutation } from "./lib/mutate.ts"
 
-const sdkSrc = resolve(process.env["SDK_DIR"] ?? "docs/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8")
+const sdkSrc = resolve(process.env["SDK_DIR"] ?? "internal/zatca/official/sdk/zatca-einvoicing-sdk-Java-238-R3.4.8")
 const java = join(process.env["JAVA_HOME"] ?? "/home/linuxbrew/.linuxbrew/opt/openjdk@11", "bin/java")
 const jobs = Number(process.env["JOBS"] ?? 4)
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1]!.split(",") : undefined

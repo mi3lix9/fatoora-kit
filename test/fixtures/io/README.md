@@ -1,4 +1,4 @@
-Response bodies for the Fatoora layer tests, copied from the developer forum archive (`docs/zatca/forum`):
+Response bodies for the Fatoora layer tests, copied from the developer forum archive (`internal/zatca/forum`):
 
 | File | Source topic |
 |---|---|
