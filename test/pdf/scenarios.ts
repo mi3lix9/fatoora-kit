@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs"
 import { Effect } from "effect"
 import { Info, type Line, Signed } from "../../src/Invoice/Model.js"
 import * as Pdf from "../../src/Pdf/index.js"
-import { clearedOf, readSample, signedFromXml } from "./fromXml.js"
+import { readSample } from "../crypto/samples.js"
+import { clearedOf, signedFromXml } from "./fromXml.js"
 
 const logo = new Uint8Array(readFileSync(new URL("../fixtures/pdf/logo.png", import.meta.url)))
 

@@ -7,7 +7,7 @@ import type { Label, Labels } from "./Labels.js"
 import type { ArabicAddress, PdfInput, Source } from "./Types.js"
 
 /** Pull the QR payload (BR-KSA-27 reference with ID "QR") out of invoice XML. */
-export const qrFromXml = (xml: string): string | undefined =>
+const qrFromXml = (xml: string): string | undefined =>
   /<cbc:ID>\s*QR\s*<\/cbc:ID>[\s\S]*?<cbc:EmbeddedDocumentBinaryObject[^>]*>\s*([^<\s]+)\s*</.exec(xml)?.[1]
 
 const notSigned = (message: string) => new PdfError({ reason: "NotSigned", message })

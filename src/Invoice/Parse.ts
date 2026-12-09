@@ -7,6 +7,7 @@
 import { DOMParser, type Element } from "@xmldom/xmldom"
 import { Effect } from "effect"
 import { XmlError } from "../Errors.js"
+import { NS } from "../Hash.js"
 import * as D from "../internal/decimal.js"
 import {
   type Adjustment,
@@ -18,8 +19,8 @@ import {
   type VatBreakdown
 } from "./Model.js"
 
-const CAC = "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
-const CBC = "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+const CAC = NS.cac
+const CBC = NS.cbc
 const UBL = "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
 
 class Failure extends Error {}

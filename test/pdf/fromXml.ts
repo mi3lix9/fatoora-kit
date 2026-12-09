@@ -4,11 +4,8 @@
  */
 import { DOMParser } from "@xmldom/xmldom"
 import { Effect } from "effect"
-import { readFileSync } from "node:fs"
 import * as Invoice from "../../src/Invoice/index.js"
 import { Signed, Submitted } from "../../src/Invoice/Model.js"
-
-export const readSample = (path: string): string => readFileSync(new URL(`../fixtures/sdk/${path}`, import.meta.url), "utf8")
 
 export const signedFromXml = (xml: string): Signed => {
   const info = Effect.runSync(Invoice.parse(xml))

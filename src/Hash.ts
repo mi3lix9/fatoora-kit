@@ -9,6 +9,7 @@
  */
 import { sha256 } from "@noble/hashes/sha2.js"
 import { Effect } from "effect"
+import { toBase64 } from "./Crypto/Der.js"
 import type { XmlError } from "./Errors.js"
 import { canonicalize, parse } from "./Xml/index.js"
 import type { XmlDocument, XmlElement } from "./Xml/index.js"
@@ -19,8 +20,6 @@ export const NS = {
   cac: "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
   cbc: "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
 } as const
-
-const toBase64 = (bytes: Uint8Array): string => Buffer.from(bytes).toString("base64")
 
 const elementsByNs = (doc: XmlDocument, ns: string, local: string): Array<XmlElement> => {
   const list = doc.getElementsByTagNameNS(ns, local)

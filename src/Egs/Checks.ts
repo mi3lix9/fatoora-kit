@@ -40,7 +40,7 @@ const text = (el: XmlElement | undefined): string | undefined => {
 }
 
 /** The ICV counter and the PIH written in the invoice XML (`AdditionalDocumentReference` ids `ICV` and `PIH`). */
-export const chainFields = (doc: XmlDocument): { readonly icv?: string; readonly pih?: string } => {
+const chainFields = (doc: XmlDocument): { readonly icv?: string; readonly pih?: string } => {
   const root = doc.documentElement as XmlElement
   let icv: string | undefined
   let pih: string | undefined

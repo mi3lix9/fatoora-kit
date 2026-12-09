@@ -8,6 +8,7 @@
  * standard, all are valid options". 3a would also need a tagged structure tree.
  */
 import { sha256 } from "@noble/hashes/sha2.js"
+import { toHex } from "../Crypto/Der.js"
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNumber, PDFString } from "pdf-lib"
 
 export interface PdfMeta {
@@ -32,8 +33,6 @@ const xmlEscape = (s: string): string =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!)
 
 const iso = (d: Date): string => d.toISOString().replace(/\.\d{3}Z$/, "Z")
-
-const hex = (bytes: Uint8Array): string => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")
 
 const xmp = (meta: PdfMeta): string => {
   const when = iso(meta.date)
@@ -124,7 +123,7 @@ export const finalizePdfA = async (
   catalog.set(PDFName.of("ViewerPreferences"), prefs)
 
   // Trailer /ID is required by PDF/A; derive it from the content so output is deterministic.
-  const id = PDFHexString.of(hex(sha256(attachment.bytes).slice(0, 16)))
+  const id = PDFHexString.of(toHex(sha256(attachment.bytes).slice(0, 16)))
   context.trailerInfo.ID = PDFArray.withContext(context)
   ;(context.trailerInfo.ID as PDFArray).push(id)
   ;(context.trailerInfo.ID as PDFArray).push(id)

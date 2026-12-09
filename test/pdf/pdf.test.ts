@@ -4,7 +4,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { PDFDocument } from "pdf-lib"
 import { PdfError } from "../../src/Errors.js"
 import * as Pdf from "../../src/Pdf/index.js"
-import { clearedOf, readSample, signedFromXml } from "./fromXml.js"
+import { readSample } from "../crypto/samples.js"
+import { clearedOf, signedFromXml } from "./fromXml.js"
 import { scenarios } from "./scenarios.js"
 
 const simplifiedXml = readSample("Simplified/Invoice/Simplified_Invoice.xml")

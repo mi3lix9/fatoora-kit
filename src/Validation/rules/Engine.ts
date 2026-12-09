@@ -76,7 +76,7 @@ const registerFunctions = () => {
  * XPath selecting every node an XSLT match pattern matches. XSLT patterns are
  * matched against ancestors, so relative alternatives become `//alt`.
  */
-export const patternToXPath = (pattern: string): string => {
+const patternToXPath = (pattern: string): string => {
   const parts: string[] = []
   let depth = 0
   let quote = ""
@@ -147,7 +147,7 @@ export const compileRules = (set: RuleSet): CompiledRules => {
 }
 
 /** Builds an XPath such as `/Invoice/cac:InvoiceLine[2]/cbc:ID` for a node. */
-export const xpathOf = (node: Node, prefixes: Readonly<Record<string, string>>): string => {
+const xpathOf = (node: Node, prefixes: Readonly<Record<string, string>>): string => {
   const byUri = new Map(Object.entries(prefixes).map(([p, u]) => [u, p] as const))
   const segments: string[] = []
   for (let n: Node | null = node; n !== null && n.nodeType !== 9; n = n.nodeType === 2 ? (n as Attr).ownerElement : n.parentNode) {

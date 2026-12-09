@@ -9,6 +9,7 @@
  *
  * @internal
  */
+import { NS } from "../Hash.js"
 import * as D from "../internal/decimal.js"
 import type { Info, Line } from "./Model.js"
 
@@ -203,9 +204,9 @@ export const toXml = (info: Info): string => {
     name: "Invoice",
     attrs: [
       ["xmlns", "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"],
-      ["xmlns:cac", "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"],
-      ["xmlns:cbc", "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"],
-      ["xmlns:ext", "urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2"]
+      ["xmlns:cac", NS.cac],
+      ["xmlns:cbc", NS.cbc],
+      ["xmlns:ext", NS.ext]
     ],
     children: [
       leaf("cbc:ProfileID", "reporting:1.0"),

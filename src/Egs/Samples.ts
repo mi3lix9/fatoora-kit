@@ -13,7 +13,7 @@ import * as Invoice from "../Invoice/index.js"
 import type { DocumentType, Kind } from "../Invoice/Model.js"
 
 /** The three document types ZATCA checks per kind. */
-export const SAMPLE_TYPES: ReadonlyArray<DocumentType> = ["invoice", "credit-note", "debit-note"]
+const SAMPLE_TYPES: ReadonlyArray<DocumentType> = ["invoice", "credit-note", "debit-note"]
 
 /** A fixed, valid buyer for standard samples (ZATCA's own sample buyer). */
 const BUYER = {

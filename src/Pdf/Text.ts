@@ -43,7 +43,7 @@ const ARABIC_FACE = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿\s]/
 const ARABIC_SEGMENT = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿\s]+|[^؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿\s]+/g
 
 /** True when the text contains any Arabic-script character. */
-export const hasArabic = (text: string): boolean => ARABIC.test(text)
+const hasArabic = (text: string): boolean => ARABIC.test(text)
 
 /** True when the first strong character of the text is right-to-left. */
 export const isRtl = (text: string): boolean => {
@@ -110,7 +110,7 @@ export const layoutText = (
 }
 
 /** Total advance width of a string. */
-export const textWidth = (faces: Faces, text: string, size: number, bold = false, dir: Direction = "auto"): number =>
+const textWidth = (faces: Faces, text: string, size: number, bold = false, dir: Direction = "auto"): number =>
   layoutText(faces, text, size, bold, dir).reduce((sum, p) => sum + p.width, 0)
 
 /** Greedy word wrap. Words wider than the box are broken by character. */

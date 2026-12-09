@@ -24,7 +24,7 @@ const issue = (code: string, path: Path, message: string, fix: string): Issue =>
 const blank = (value: string | undefined): boolean => value === undefined || value.trim() === ""
 
 /** True for a real Gregorian calendar date written `YYYY-MM-DD`. */
-export const isCalendarDate = (value: string): boolean => {
+const isCalendarDate = (value: string): boolean => {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
   if (match === null) return false
   const year = Number(match[1])

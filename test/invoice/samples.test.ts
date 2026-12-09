@@ -1,13 +1,9 @@
-import { readFileSync } from "node:fs"
-import { join } from "node:path"
 import { describe, expect, it } from "@effect/vitest"
 import { Effect } from "effect"
 import * as Invoice from "../../src/Invoice/index.js"
+import { readSample as sample } from "../crypto/samples.js"
 import { canonicalLines, diff } from "./canonical.js"
 import { PIH_SEED, samples } from "./samples.js"
-
-const SDK = join(import.meta.dirname, "..", "fixtures", "sdk")
-const sample = (file: string): string => readFileSync(join(SDK, file), "utf8")
 
 const build = (entry: (typeof samples)[number]) =>
   Invoice.make({ kind: entry.kind, ...entry.input } as Invoice.MakeInput).pipe(

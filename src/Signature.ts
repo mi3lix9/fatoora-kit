@@ -19,7 +19,7 @@ import { DOMParser } from "@xmldom/xmldom"
 import { Clock, Effect } from "effect"
 import type { Certificate } from "./Crypto/Certificate.js"
 import * as CertificateModule from "./Crypto/Certificate.js"
-import { fromBase64, toBase64 } from "./Crypto/Der.js"
+import { fromBase64, toBase64, toHex } from "./Crypto/Der.js"
 import type { KeyRef } from "./Egs/Record.js"
 import type { CryptoError, Issue } from "./Errors.js"
 import { XmlError } from "./Errors.js"
@@ -179,7 +179,7 @@ export const signedPropertiesText = (apex: XmlElement): string => {
 
 /** `base64(hex(sha256(text)))`, the digest form ZATCA uses for SignedProperties and the certificate. */
 const hexDigestBase64 = (text: string): string =>
-  toBase64(new TextEncoder().encode(Buffer.from(sha256(new TextEncoder().encode(text))).toString("hex")))
+  toBase64(new TextEncoder().encode(toHex(sha256(new TextEncoder().encode(text)))))
 
 const firstByNs = (doc: XmlDocument | XmlElement, ns: string, local: string): XmlElement | undefined =>
   doc.getElementsByTagNameNS(ns, local).item(0) ?? undefined
