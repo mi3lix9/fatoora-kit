@@ -172,14 +172,24 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         if (input.clearance === true) request = HttpClientRequest.setHeader(request, "Clearance-Status", "1")
 
         // FATOORA only redirects (303) when clearance is switched off. `Zatca.defaultHttp` uses
-        // `redirect: "manual"` so the 303 arrives as is; a client that follows redirects re-issues the
-        // request as a GET elsewhere, which shows as a response URL that differs from the request URL.
-        // Both are reported as 303 so the clearance fallback runs, without touching the client's own options.
-        const url = `${env.baseUrl}${input.path}`
+        // `redirect: "manual"` so the 303 arrives as is. A client that follows redirects re-issues the
+        // clearance request as a GET elsewhere: on the clearance call only, a response from another URL
+        // (both serialized, so `HTTP://` or `:443` in `baseUrl` don't count) that is not a FATOORA answer
+        // is that followed 303. A 307/308 path move answered by FATOORA itself is kept as is.
+        const requested = Option.map(HttpClientRequest.toUrl(request), (url) => {
+          url.hash = ""
+          return url.href
+        })
+        const followedRedirect = (responseUrl: string, text: string): boolean => {
+          if (input.clearance !== true || responseUrl === "" || Option.isNone(requested)) return false
+          if (responseUrl === requested.value) return false
+          const body = parseAny({ status: 0, text })
+          return body?.validationResults == null && body?.clearanceStatus == null && body?.reportingStatus == null
+        }
         return http.execute(request).pipe(
           Effect.flatMap((response) =>
             Effect.map(response.text, (text): Raw => ({
-              status: response.url !== "" && response.url !== url ? 303 : response.status,
+              status: followedRedirect(response.url, text) ? 303 : response.status,
               text
             }))
           ),

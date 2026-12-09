@@ -15,11 +15,15 @@ import { defaultHttp } from "../../src/Zatca.js"
 import * as ZatcaEnv from "../../src/ZatcaEnv.js"
 
 const reported = readFileSync(new URL("../fixtures/io/invoice-200-reported.json", import.meta.url), "utf8")
+const cleared = readFileSync(new URL("../fixtures/io/invoice-200-cleared.json", import.meta.url), "utf8")
 const auth = { binarySecurityToken: "TOKEN", secret: Redacted.make("SECRET") }
 const invoice = { invoiceHash: "aGFzaA==", uuid: "3cf5ee18-ee25-44ea-a444-2c37ba7f28be", xml: "<Invoice/>" }
 
 /** A local FATOORA with clearance off: 303 on clearance (Location points at /moved), 200 on reporting. */
-const withServer = <A, E, R>(use: (input: { readonly baseUrl: string; readonly hits: Array<string> }) => Effect.Effect<A, E, R>) =>
+const withServer = <A, E, R>(
+  use: (input: { readonly baseUrl: string; readonly hits: Array<string> }) => Effect.Effect<A, E, R>,
+  mode: "clearance-off" | "clearance-on" | "moved-308" = "clearance-off"
+) =>
   Effect.acquireUseRelease(
     Effect.promise(
       () =>
@@ -28,8 +32,11 @@ const withServer = <A, E, R>(use: (input: { readonly baseUrl: string; readonly h
           const server = createServer((req, res) => {
             hits.push(`${req.method} ${req.url}`)
             req.resume()
-            if (req.url?.endsWith("/invoices/clearance/single")) {
-              res.writeHead(303, { Location: "/moved" }).end()
+            if (mode === "moved-308" && req.url?.startsWith("/old/")) {
+              res.writeHead(308, { Location: req.url.replace("/old/", "/api/") }).end()
+            } else if (req.url?.endsWith("/invoices/clearance/single")) {
+              if (mode === "clearance-off") res.writeHead(303, { Location: "/moved" }).end()
+              else res.writeHead(200, { "Content-Type": "application/json" }).end(cleared)
             } else if (req.url?.endsWith("/invoices/reporting/single")) {
               res.writeHead(200, { "Content-Type": "application/json" }).end(reported)
             } else {
@@ -85,4 +92,34 @@ describe("clearance switched off (303) over real HTTP", () => {
         assert.isTrue(seen.every((init) => new Headers(init.headers).get("x-proxy-auth") === "layer-level"))
       })
     ))
+
+  describe("no false 303", () => {
+    const fatoora = (http: Layer.Layer<import("effect/http").HttpClient.HttpClient>, baseUrl: string) =>
+      <A, E>(f: (client: Fatoora["Service"]) => Effect.Effect<A, E>) =>
+        Effect.flatMap(Fatoora, f).pipe(
+          Effect.provide(FatooraLive.layer.pipe(Layer.provide(http), Layer.provide(ZatcaEnv.make({ name: "sandbox", baseUrl }))))
+        )
+    const shout = (baseUrl: string) => baseUrl.replace("http://", "HTTP://")
+
+    it.effect("a non-canonical baseUrl (uppercase scheme) reports and clears with one request each", () =>
+      withServer(({ baseUrl, hits }) =>
+        Effect.gen(function*() {
+          for (const http of [defaultHttp, FetchHttpClient.layer]) {
+            hits.length = 0
+            const r = yield* fatoora(http, shout(baseUrl))((f) => f.report({ auth, invoice }))
+            assert.strictEqual(r.reportingStatus, "REPORTED")
+            const c = yield* fatoora(http, shout(baseUrl))((f) => f.clear({ auth, invoice }))
+            assert.strictEqual(c.clearanceStatus, "CLEARED")
+            assert.deepStrictEqual(hits, ["POST /api/invoices/reporting/single", "POST /api/invoices/clearance/single"])
+          }
+        }), "clearance-on"))
+
+    it.effect("a 308 path move answered by FATOORA is a clearance, not clearance-off", () =>
+      withServer(({ baseUrl, hits }) =>
+        Effect.gen(function*() {
+          const c = yield* fatoora(FetchHttpClient.layer, baseUrl.replace("/api", "/old"))((f) => f.clear({ auth, invoice }))
+          assert.strictEqual(c.clearanceStatus, "CLEARED")
+          assert.deepStrictEqual(hits, ["POST /old/invoices/clearance/single", "POST /api/invoices/clearance/single"])
+        }), "moved-308"))
+  })
 })
