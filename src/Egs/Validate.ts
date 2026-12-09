@@ -1,12 +1,12 @@
 /**
  * The single seam between `Egs` and pre-submit validation. `egs.check` and
  * `zatca.validate` both go through `validate`, so wiring slice C
- * (`Validation.validate`: XSD, EN 16931, KSA) is a change to this one function.
+ * (`Validation.validate`: XSD, EN 16931, KSA) happens in this one function.
  */
 import { Effect } from "effect"
 import type { Issue, ValidationReport } from "../Errors.js"
 import type { XmlError } from "../Errors.js"
-import { parse } from "../Xml/index.js"
+import * as Validation from "../Validation/index.js"
 import type { Stage } from "./Checks.js"
 import { qrStage, signatureStage } from "./Checks.js"
 
@@ -19,20 +19,19 @@ export const reportOf = (issues: ReadonlyArray<Issue>): ValidationReport => {
 
 /**
  * Validate a signed or unsigned invoice XML: every stage in `extraStages`
- * (QR, SIGNATURE, PIH when called from `egs.check`) plus the XML stages.
+ * (QR, SIGNATURE, PIH when called from `egs.check`) plus XSD, EN 16931 and KSA.
  * Fails only when the text is not parseable XML.
  */
 export const validate = (
   xml: string,
   options: { readonly extraStages?: ReadonlyArray<Stage> } = {}
 ): Effect.Effect<ValidationReport, XmlError> =>
-  Effect.gen(function*() {
-    // TODO(lead): call Validation.validate(xml, { extraStages }) and return its report.
-    // Until slice C is merged only the extra stages run.
-    const doc = yield* parse(xml)
-    const issues: Array<Issue> = []
-    for (const stage of options.extraStages ?? []) issues.push(...(yield* stage.run(doc, xml)))
-    return reportOf(issues)
+  Validation.validate(xml, {
+    // Checks' stages run on the xmldom document Validation parses.
+    extraStages: (options.extraStages ?? []).map((stage) => ({
+      name: stage.name,
+      run: (doc, text) => stage.run(doc as unknown as Parameters<Stage["run"]>[0], text)
+    }))
   })
 
 const signedOnly = (stage: Stage): Stage => ({

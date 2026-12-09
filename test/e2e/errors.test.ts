@@ -167,6 +167,25 @@ describe("check runs before ZATCA is called", () => {
       assert.lengthOf(submissions(yield* (yield* Control).calls), 0)
     })))
 
+  it.effect("a correctly signed invoice that breaks an EN 16931 rule is blocked before ZATCA (BR-CO-15)", () =>
+    withZatca(Effect.gen(function*() {
+      const egs = yield* onboarded()
+      const record = yield* egs.record
+      const certificate = yield* parseCertificate(record.production!.binarySecurityToken)
+      const info = yield* simplified("INV-1")
+      // Tax inclusive no longer equals tax exclusive + VAT; signature and QR stay valid.
+      const broken = new Invoice.Info({ ...info, seller: record.seller, icv: 1, pih: INITIAL_PIH, totals: { ...info.totals, taxInclusive: "999.99" } })
+      const result = yield* Signature.sign({ xml: Invoice.toXml(broken), certificate, key: record.key })
+      const signed = new Invoice.Signed({ invoice: broken, xml: result.xml, hash: result.hash, qr: result.qr, egsId: egs.id })
+      const report = yield* egs.check(signed)
+      assert.include(report.errors.map((e) => e.code), "BR-CO-15")
+      assert.deepStrictEqual(report.errors.filter((e) => e.category === "SIGNATURE"), [])
+      const failure = yield* egs.submit(signed).pipe(Effect.flip)
+      assert.strictEqual(failure._tag, "ValidationFailed")
+      if (failure._tag === "ValidationFailed") assert.include(failure.report.errors.map((e) => e.code), "BR-CO-15")
+      assert.lengthOf(submissions(yield* (yield* Control).calls), 0)
+    })))
+
   it.effect("an invoice signed by another EGS is refused", () =>
     withZatca(Effect.gen(function*() {
       const a = yield* onboarded("a")
