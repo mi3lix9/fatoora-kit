@@ -10,6 +10,8 @@ Pure JavaScript: no Java and no OpenSSL at runtime. It needs a runtime with `fet
 
 Install `@effect/platform-node` too if you want the file store or a file Outbox (`npm install @effect/platform-node`). It is an optional peer dependency.
 
+> 🤖 Using a coding agent? The README has a [copy-paste prompt](../README.md#-or-let-your-coding-agent-do-it) that installs fatoora-kit, loads its skills and integrates your app.
+
 ## 🧪 Your first invoice with Effect
 
 The sandbox issues test certificates, so nothing here is legally binding. Get its OTP from the Integration Sandbox page of ZATCA's [developer portal](https://sandbox.zatca.gov.sa/) (free developer account).

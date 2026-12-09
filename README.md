@@ -38,6 +38,29 @@ npm install fatoora-kit
 # or: bun add fatoora-kit · pnpm add fatoora-kit
 ```
 
+### 🤖 Or let your coding agent do it
+
+Paste this into Claude Code, Cursor, Codex or any coding agent, in your app's repo:
+
+```text
+Integrate this app with ZATCA e-invoicing (FATOORA, Phase 2) using the fatoora-kit npm package.
+
+1. Install it with this repo's package manager (npm install fatoora-kit), then run `npx skills sync`
+   and read the zatca-einvoicing and fatoora-kit skills before writing code.
+2. Match the codebase: use the Effect API (`fatoora-kit`) if the app uses Effect, otherwise the
+   Promise API (`fatoora-kit/promise`).
+3. Store EGS devices in the app's real database (fatoora-kit-adapters skill), not in memory.
+   Never log or commit private keys, CSIDs or secrets.
+4. Add one-time onboarding: create the EGS from the seller's details and onboard it with an OTP
+   passed in at run time. Sandbox OTPs come from https://sandbox.zatca.gov.sa/ (Integration
+   Sandbox); simulation and production OTPs from https://fatoora.zatca.gov.sa/ (main account only).
+5. Wire invoicing into the existing sales flow: build, sign, submit (report or clear), save the
+   signed XML, hash and QR, and show the QR on receipts.
+6. Write tests with fatoora-kit/testing (the fake ZATCA), no network.
+7. Ask me for anything you can't find in the code: VAT number, CRN, address, branch, which invoice
+   kinds we issue (simplified, standard or both), and the OTP. Never make up an OTP.
+```
+
 ## 🚀 Quick start
 
 ### With Promises
