@@ -18,7 +18,7 @@
  */
 import { Duration, Effect, Layer, Option, Schedule, Schema } from "effect"
 import { Base64 } from "effect/encoding"
-import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"
+import { HttpClient, HttpClientRequest } from "effect/http"
 import {
   FatooraUnavailable,
   type FatooraError,
@@ -171,19 +171,18 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         if (input.otp !== undefined) request = HttpClientRequest.setHeader(request, "OTP", input.otp)
         if (input.clearance === true) request = HttpClientRequest.setHeader(request, "Clearance-Status", "1")
 
-        // `fetch` follows a 303 with a GET and hides it, but the clearance fallback needs to see it. Force
-        // `redirect: "manual"` in the request fiber's context, which every fetch-based client reads, keeping any
-        // other `RequestInit` field set in the calling context. (A `RequestInit` given to the client's own layer
-        // is replaced: the request context wins over it. Put such options in the calling context instead.)
-        const manual = Effect.flatMap(Effect.serviceOption(FetchHttpClient.RequestInit), (init) =>
-          Effect.provideService(http.execute(request), FetchHttpClient.RequestInit, {
-            ...Option.getOrUndefined(init),
-            redirect: "manual"
-          })
-        )
-
-        return manual.pipe(
-          Effect.flatMap((response) => Effect.map(response.text, (text): Raw => ({ status: response.status, text }))),
+        // FATOORA only redirects (303) when clearance is switched off. `Zatca.defaultHttp` uses
+        // `redirect: "manual"` so the 303 arrives as is; a client that follows redirects re-issues the
+        // request as a GET elsewhere, which shows as a response URL that differs from the request URL.
+        // Both are reported as 303 so the clearance fallback runs, without touching the client's own options.
+        const url = `${env.baseUrl}${input.path}`
+        return http.execute(request).pipe(
+          Effect.flatMap((response) =>
+            Effect.map(response.text, (text): Raw => ({
+              status: response.url !== "" && response.url !== url ? 303 : response.status,
+              text
+            }))
+          ),
           Effect.timeoutOrElse({
             duration: timeout,
             orElse: () => Effect.fail(unavailable(`${input.method} ${input.path} timed out after ${Duration.format(Duration.fromInputUnsafe(timeout))}`))
@@ -396,7 +395,8 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
 
 /**
  * The FATOORA API over `HttpClient` with a 30 s timeout and no retry.
- * Needs `ZatcaEnv` and an `HttpClient`: `Zatca.defaultHttp`, or any fetch-based client (the layer forces
- * `redirect: "manual"` itself, so the 303 clearance fallback works with all of them).
+ * Needs `ZatcaEnv` and an `HttpClient`: `Zatca.defaultHttp`, or your own client with its own options
+ * (proxy, headers). The 303 clearance fallback works either way: with `redirect: "manual"` the 303 is
+ * seen directly, and a followed redirect is detected by the response URL.
  */
 export const layer: Layer.Layer<Fatoora, never, ZatcaEnv | HttpClient.HttpClient> = layerWith()
