@@ -30,7 +30,7 @@ An EGS belongs to the environment it was created in, so moving up means **new EG
 
 ## 1️⃣ Sandbox: build it
 
-- Build against `ZatcaEnv.Sandbox` with dummy data.
+- Build against `ZatcaEnv.Sandbox` with dummy data, and sign with the SDK's sample key ([Environments](14-environments.md#-sandbox-quirks)).
 - Run every flow you will use: simplified and/or standard invoices, credit and debit notes, discounts, prepayments, exemptions, foreign currency.
 - Unit-test with the fake ZATCA ([Testing](10-testing.md)), no network.
 - Read the configuration from the environment, so the same build runs everywhere:

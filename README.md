@@ -180,6 +180,7 @@ Your own store has to pass the same `conformance` suite as the built-in ones. Se
 | 🧪 [Testing](docs/10-testing.md) | The fake FATOORA |
 | 🚨 [Errors](docs/11-errors.md) | Every error, and what to do about it |
 | 🛠️ [Advanced](docs/12-advanced.md) | Hashing, signing, QR and CSR by hand |
+| 🌍 [Environments](docs/14-environments.md) | Sandbox vs simulation vs production, and sandbox quirks |
 | 🚦 [Going live](docs/13-going-live.md) | Sandbox → simulation → production, checklist, renewal, monitoring |
 
 ## 🤖 Agent skills

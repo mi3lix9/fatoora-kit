@@ -97,7 +97,9 @@ Switch back with "FATOORA Portal" (top right). Devices onboarded in simulation a
 
 Notes from the forum:
 
-- A real OTP from the simulation portal is required; developer-portal OTPs do not work (forum 2337, 6974). Invalid-OTP there usually means a wrong environment, an expired or used OTP, or a CSR template mismatch.
+- A real OTP from the simulation portal is required; developer-portal OTPs do not work (forum 2337, 6974). Invalid-OTP there usually means a wrong environment (OTP made in the normal portal, not "FATOORA Portal Simulation"), an expired or used OTP, or a CSR template mismatch.
+- ZATCA-side Invalid-OTP in simulation has been reported repeatedly with everything correct (forum 3102 in 2024, January and June 2026 threads; 8488 random Invalid-OTP/Invalid-CSR/timeouts). Live 2026-12-09: fresh OTPs from two simulation lists got the same `400 Invalid-OTP` as a made-up `000000`, from fatoora-kit, curl and another client. Escalate to sp_support@zatca.gov.sa and E-invoicing@zatca.gov.sa with that comparison.
+- Portal OTP list CSV downloads quote every value (`"123456"`): parse them as CSV, or the quotes are sent and the OTP is "invalid".
 - Simulation OTP checks changed over time: in January 2026 a user observed that onboarding and renewal OTPs were accepted interchangeably (forum 9585, no staff answer). Do not rely on that: use the onboarding OTP for onboarding and the renewal OTP for renewal.
 
 ## Developer portal and sandbox
@@ -113,7 +115,10 @@ Notes from the forum:
 Sandbox facts:
 
 - It uses test CSIDs and **dummy data**. Anything submitted is not acknowledged or approved by ZATCA. Test CSIDs cannot be used in the core solution.
-- **OTP**: generate it on the Integration Sandbox page of the developer portal (https://sandbox.zatca.gov.sa/, after creating a free developer account). There is no fixed sandbox OTP: older forum posts (e.g. 2337) and samples that use `123345` are outdated. Do not use a sandbox OTP against simulation or production.
+- **OTP**: the official source is the Integration Sandbox page of the developer portal (https://sandbox.zatca.gov.sa/, free developer account). Live test 2026-12-09: the sandbox gateway accepted any value (`123345`, `000000`, `987654` all got `200 ISSUED`, fixed `requestID` 1234567890123). Use the portal OTP anyway: ZATCA can turn the check on. Never use a sandbox OTP against simulation or production.
+- **Production CSID is canned** (live 2026-12-09): `POST /developer-portal/production/csids` returns the SDK's sample certificate (subject "Maximum Speed Tech Supply LTD", serial `1100003803C5F74023B3FC5C5F000100003803`, issuer `PRZEINVOICESCA4-CA`) whatever CSR was sent. The compliance CSID is genuine for your key. So in the sandbox, invoices only verify when signed with the SDK sample key `Data/Certificates/ec-secp256k1-priv-key.pem`; with your own key fatoora-kit's pre-submit check fails `signatureValue` ("does not verify with the embedded certificate's public key"). fatoora-kit recipe: a `Signer` whose `generate` returns that key, see the fatoora-kit skill, `references/recipes.md` ("Sandbox: sign with the SDK sample key").
+- **Rate limit**: the burst of compliance invoice checks during onboarding can get `429` (`FatooraUnavailable`); call `onboard` again, it resumes.
+- With the SDK key, a full run (onboard, report simplified, clear standard) returned `REPORTED` and `CLEARED`, HTTP 200, no warnings (live 2026-12-09).
 - The VAT number used for a test CSID must equal the one in every later test invoice, note, QR and renewal CSR done with it. A new VAT number needs a new CSID. Official sample numbers: seller `399999999900003`, buyer `399999999800003`. Any 15-digit `3…3` dummy works.
 - Behaviour switches: clearance-enabled and clearance-disabled variants of reporting/clearance exist in the sandbox; the clearance API answers **303** when clearance is disabled (Developer Portal Manual 2.3.11).
 - A seller-address non-compliance is accepted as a warning in the sandbox (Manual table 2) while core stricter validations (referential checks, security features) apply later: pass sandbox does not guarantee pass in production.

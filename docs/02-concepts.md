@@ -106,6 +106,8 @@ const fromConfig = ZatcaEnv.layerConfig // reads ZATCA_ENV and optional ZATCA_BA
 | `ZATCA_ENV` | `sandbox`, `simulation`, `production` |
 | `ZATCA_BASE_URL` | Optional override, for a proxy |
 
+Full comparison, and the sandbox quirks to know before you test there: [Environments](14-environments.md).
+
 Rules worth knowing:
 
 - An EGS records the environment it was created in. Using it under another `ZatcaEnv` fails with `EgsNotReady` (the `fix` names the right layer).

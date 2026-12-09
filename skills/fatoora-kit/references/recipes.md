@@ -93,3 +93,31 @@ For a standard invoice the QR to show is `submitted.clearedQr` (from the ZATCA-s
 const xml = yield* Pdf.extract(pdfBytes) // the embedded invoice XML
 const verdict = yield* Pdf.verify(pdfBytes) // verdict.ok, verdict.checks
 ```
+
+## Sandbox: sign with the SDK sample key
+
+The sandbox answers the production CSID call with the ZATCA SDK's sample certificate whatever CSR you send (live 2026-12-09), so invoices only verify when signed with the SDK's sample key (`Data/Certificates/ec-secp256k1-priv-key.pem` in the SDK download). Sandbox only.
+
+```ts
+import { Effect, Layer } from "effect"
+import { readFileSync } from "node:fs"
+import { Signer, Zatca } from "fatoora-kit"
+import { Keys } from "fatoora-kit/advanced"
+
+const sdkKeyPem = readFileSync("./ec-secp256k1-priv-key.pem", "utf8")
+
+const sandboxSigner = Layer.effect(
+  Signer,
+  Effect.gen(function*() {
+    const local = yield* Signer
+    const scalar = yield* Keys.parsePem(sdkKeyPem)
+    return Signer.of({
+      ...local,
+      generate: () => Effect.succeed({ key: Keys.localRef(scalar), publicKey: Keys.publicKey(scalar) })
+    })
+  })
+).pipe(Layer.provide(Signer.layerLocal))
+
+// Sandbox only: never use this key, or this signer, in simulation or production.
+export const sandboxLayer = Zatca.make({ signer: sandboxSigner })
+```

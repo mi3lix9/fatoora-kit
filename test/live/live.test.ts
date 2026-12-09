@@ -11,13 +11,33 @@
  * gw-fatoora.zatca.gov.sa (not reachable from every network, e.g. through Cloudflare WARP).
  */
 import { assert, describe, it } from "@effect/vitest"
-import { Effect, Schema } from "effect"
-import { Egs, Invoice, Zatca, ZatcaEnv } from "../../src/index.js"
+import { Effect, Layer, Schedule, Schema } from "effect"
+import { Egs, Invoice, Signer, Zatca, ZatcaEnv } from "../../src/index.js"
+import * as Keys from "../../src/Crypto/Keys.js"
+import { layerLocal } from "../../src/Crypto/LocalSigner.js"
+import { SDK_KEY } from "../crypto/samples.js"
 import { branch, buyer, device, seller as sandboxSeller } from "../e2e/helpers.js"
 
 const envName = process.env.ZATCA_ENV ?? "sandbox"
 if (envName !== "sandbox" && envName !== "simulation") throw new Error(`ZATCA_ENV must be sandbox or simulation, got ${envName}`)
 const env = envName === "simulation" ? ZatcaEnv.Simulation : ZatcaEnv.Sandbox
+/**
+ * The sandbox answers the production CSID call with the SDK's sample certificate whatever CSR it gets, so only
+ * the SDK's sample key can sign invoices that verify there. This signer hands that key to the sandbox EGS.
+ */
+const sandboxSigner = Layer.effect(
+  Signer,
+  Effect.gen(function*() {
+    const local = yield* Signer
+    const scalar = yield* Keys.parsePem(SDK_KEY())
+    return Signer.of({
+      ...local,
+      generate: () => Effect.succeed({ key: Keys.localRef(scalar), publicKey: Keys.publicKey(scalar) })
+    })
+  })
+).pipe(Layer.provide(layerLocal))
+const zatca = envName === "simulation" ? Zatca.layer : Zatca.make({ signer: sandboxSigner })
+
 const seller = envName === "simulation"
   ? Schema.decodeUnknownSync(Schema.fromJsonString(Invoice.Seller))(process.env.ZATCA_SELLER ?? "")
   : sandboxSeller
@@ -26,7 +46,11 @@ describe.skipIf(process.env.ZATCA_LIVE === undefined || process.env.ZATCA_OTP ==
   it.live("onboard, report a simplified invoice, clear a standard one", () =>
     Effect.gen(function*() {
       const egs = yield* Egs.make({ id: `live-${Date.now()}`, seller, device, branch, issues: ["standard", "simplified"] })
-      const status = yield* egs.onboard({ otp: process.env.ZATCA_OTP! })
+      // The gateway rate-limits (429) the burst of compliance checks; onboard resumes where it stopped.
+      const status = yield* egs.onboard({ otp: process.env.ZATCA_OTP! }).pipe(
+        Effect.tapError((e) => Effect.logWarning(`onboard: ${e._tag} ${e.message}`)),
+        Effect.retry({ schedule: Schedule.exponential("2 seconds"), times: 6, while: (e) => e._tag === "FatooraUnavailable" })
+      )
       assert.strictEqual(status.stage, "production")
       const simplified = yield* egs.sign(yield* Invoice.simplified({
         number: "LIVE-S-1",
@@ -46,5 +70,5 @@ describe.skipIf(process.env.ZATCA_LIVE === undefined || process.env.ZATCA_OTP ==
       const cleared = yield* egs.submit(standard)
       console.log("cleared", JSON.stringify({ ...cleared, clearedXml: undefined }))
       assert.include(["CLEARED", "ACCEPTED_WITH_WARNINGS", "ALREADY_SUBMITTED", "REPORTED"], cleared.status)
-    }).pipe(Effect.provide(Zatca.layer), Effect.provide(env)), { timeout: 180_000 })
+    }).pipe(Effect.provide(zatca), Effect.provide(env)), { timeout: 180_000 })
 })

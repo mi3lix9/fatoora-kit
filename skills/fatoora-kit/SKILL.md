@@ -140,12 +140,13 @@ const test = Effect.gen(function*() {
 2. **Never edit `Signed.xml`, `Signed.hash` or `Signed.qr`.** Any change breaks the hash, signature and QR. `egs.check` flags it (`SIGNATURE-HASH-FIELD`, `QR-MISMATCH`, `hashedXml`).
 3. **Standard vs simplified is fixed by the device.** The kind must be in the EGS `issues`, else `EgsNotReady`. Standard needs `buyer` and `supplyDate`; simplified is reported within 24 h (BR-KSA-98).
 4. **Do not set `seller` on invoices.** `egs.sign` fills it from the EGS (a different seller fails with `EGS-SELLER-MISMATCH`).
-5. **An EGS only works in the environment it was created in** (`EgsNotReady`). `ZatcaEnv` is read when the layer is built: provide another `Zatca` layer, do not switch per call.
-6. **Retry rules.** Only `FatooraUnavailable` is retryable: resubmit the same `Signed` unchanged. `InvoiceRejected`, `ValidationFailed`, `Unauthorized` are not: fix the cause, and re-issue a rejected invoice. 208 (clearance) / 409 (reporting) are success (`ALREADY_SUBMITTED`).
-7. **Amounts are decimal strings** (`"14.00"`); numbers are accepted but avoid floats.
-8. `egs.record` and the store hold private keys and CSID secrets: never log them; encrypt at rest (`encryptionKey`) or use a KMS.
-9. Issue date and time default to now in Asia/Riyadh (UTC+3). Dates are Gregorian `YYYY-MM-DD`.
-10. Certificates expire: `yield* egs.status` has `warnings`; renew with `egs.renew({ otp })` (`rotateKey: true` for a new key).
+5. **Sandbox quirk:** the sandbox issues the SDK's sample certificate as the production CSID whatever CSR you send, so sign sandbox EGSs with the SDK sample key (a `Signer` whose `generate` returns `Data/Certificates/ec-secp256k1-priv-key.pem`; recipe: [references/recipes.md](references/recipes.md#sandbox-sign-with-the-sdk-sample-key)). Otherwise every submit fails pre-submit `signatureValue`. Simulation and production have no such quirk.
+6. **An EGS only works in the environment it was created in** (`EgsNotReady`). `ZatcaEnv` is read when the layer is built: provide another `Zatca` layer, do not switch per call.
+7. **Retry rules.** Only `FatooraUnavailable` is retryable: resubmit the same `Signed` unchanged. `InvoiceRejected`, `ValidationFailed`, `Unauthorized` are not: fix the cause, and re-issue a rejected invoice. 208 (clearance) / 409 (reporting) are success (`ALREADY_SUBMITTED`).
+8. **Amounts are decimal strings** (`"14.00"`); numbers are accepted but avoid floats.
+9. `egs.record` and the store hold private keys and CSID secrets: never log them; encrypt at rest (`encryptionKey`) or use a KMS.
+10. Issue date and time default to now in Asia/Riyadh (UTC+3). Dates are Gregorian `YYYY-MM-DD`.
+11. Certificates expire: `yield* egs.status` has `warnings`; renew with `egs.renew({ otp })` (`rotateKey: true` for a new key).
 
 ## Errors
 
