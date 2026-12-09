@@ -15,7 +15,7 @@
  * | other 4xx | `InvoiceRejected` with one synthetic `HTTP-<status>` issue |
  * | 408, 429, 5xx, timeout, network failure | `FatooraUnavailable` (retryable) |
  * | body does not match the schema | `UnexpectedResponse` |
- * | `clear`: a 2xx (not 208) with neither `clearanceStatus` nor `validationResults`, or an answer reached through a redirect the client followed (FATOORA's 303 was hidden: use `Zatca.defaultHttp` / `redirect: "manual"`) | `UnexpectedResponse` (not retryable) |
+ * | `clear`: a 2xx (not 208) with neither `clearanceStatus` nor `validationResults`; or an answer reached through a redirect the client followed (FATOORA's 303 was hidden) when the method changed, or when the answer has no FATOORA verdict and no outage status | `UnexpectedResponse` (not retryable). A fetch that follows redirects itself can still surface a hidden 303's landing page as `FatooraUnavailable` / `InvoiceRejected`; it never reports the invoice. Use `Zatca.defaultHttp` (`redirect: "manual"`) |
  */
 import { Duration, Effect, Layer, Option, Schedule, Schema } from "effect"
 import { Base64 } from "effect/encoding"
