@@ -163,7 +163,9 @@ export const PrepaymentInput = Schema.Struct({
   invoice: InvoiceRef,
   /** Prepaid amount excluding VAT, per VAT category line. */
   amount: AmountInput,
-  vat: Schema.optionalKey(Vat)
+  vat: Schema.optionalKey(Vat),
+  /** Item name of the deduction line, default "Prepayment adjustment". */
+  name: Schema.optionalKey(Schema.String)
 })
 export type PrepaymentInput = typeof PrepaymentInput.Type
 
@@ -255,8 +257,16 @@ export const Line = Schema.Struct({
   sellerItemId: Schema.optionalKey(Schema.String),
   buyerItemId: Schema.optionalKey(Schema.String),
   standardItemId: Schema.optionalKey(Schema.String),
-  /** Set on prepayment-deduction lines (spec ch. 5). */
-  prepayment: Schema.optionalKey(InvoiceRef)
+  /**
+   * Set on prepayment-deduction lines (spec ch. 5): the prepayment invoice
+   * reference (KSA-26/28/29) plus its VAT breakdown on this line, taxable
+   * amount (KSA-31) and tax amount (KSA-32), in the document currency.
+   */
+  prepayment: Schema.optionalKey(Schema.Struct({
+    ...InvoiceRef.fields,
+    taxableAmount: Amount,
+    taxAmount: Amount
+  }))
 })
 export type Line = typeof Line.Type
 

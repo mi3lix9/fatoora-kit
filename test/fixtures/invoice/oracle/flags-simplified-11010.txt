@@ -1,0 +1,13 @@
+case: flags-simplified-11010
+kind: simplified
+sign: OK
+[INFO] ValidationProcessorImpl - [XSD] validation result : PASSED
+[INFO] ValidationProcessorImpl - [EN] validation result : PASSED
+[INFO] ValidationProcessorImpl - [KSA] validation result : PASSED
+[ERROR] ValidationProcessorImpl - ksa validation warnings :
+[WARN] ValidationProcessorImpl - CODE : BR-KSA-98, MESSAGE : [BR-KSA-98] - The simplified invoice should be submitted within 24 hours of issuing the invoice.
+[INFO] ValidationProcessorImpl - [QR] validation result : PASSED
+[INFO] ValidationProcessorImpl - [SIGNATURE] validation result : PASSED
+[INFO] ValidationProcessorImpl - [PIH] validation result : PASSED
+[INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED
+RESULT: PASSED
