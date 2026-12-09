@@ -39,6 +39,8 @@ export { ZatcaError } from "./Error.js"
 export { conformance } from "./Callbacks.js"
 export type { CallbackSigner, CallbackStore, RecordJson, StoreFilter } from "./Callbacks.js"
 export type { Lifecycle, Queued, Status }
+export type { Seller } from "../Invoice/Model.js"
+export type { Branch, Device } from "../Egs/Record.js"
 
 /** One EGS device. The same methods as the Effect `Egs.Handle`, returning Promises. */
 export interface EgsHandle {

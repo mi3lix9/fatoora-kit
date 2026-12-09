@@ -86,15 +86,20 @@ program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox)) // o
 <summary>What are <code>seller</code>, <code>device</code> and <code>branch</code>?</summary>
 
 ```ts
+import { Egs, Invoice } from "fatoora-kit"
+// Promise API: import type { Branch, Device, Seller } from "fatoora-kit/promise"
+
 const seller = {
   name: "Maximum Speed Tech Supply LTD",
   vatNumber: "399999999900003",
   crn: "1010010000",
   address: { street: "Prince Sultan", building: "2322", district: "Al-Murabba", city: "Riyadh", postalCode: "23333" },
-}
-const device = { solution: "Acme POS", model: "X1", serial: "0001" }
-const branch = { name: "Riyadh Main", industry: "Retail" }
+} satisfies Invoice.Seller
+const device = { solution: "Acme POS", model: "X1", serial: "0001" } satisfies Egs.Device
+const branch = { name: "Riyadh Main", industry: "Retail" } satisfies Egs.Branch
 ```
+
+Each is also an Effect Schema (`Invoice.Seller`, `Egs.Device`, `Egs.Branch`), so you can decode untrusted input with `Schema.decodeUnknownSync(Invoice.Seller)(json)`.
 
 </details>
 

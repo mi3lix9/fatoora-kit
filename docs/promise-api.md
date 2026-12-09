@@ -1,9 +1,9 @@
 # Promise API
 
 ```ts
-import { Zatca, ZatcaError } from "fatoora-kit/promise"
+import { Zatca, ZatcaError, type Seller } from "fatoora-kit/promise"
 
-declare const seller: import("fatoora-kit").Invoice.Seller
+declare const seller: Seller
 
 await using zatca = await Zatca.create({ env: "sandbox", store: { path: "./.zatca" }, outbox: { path: "./.zatca-outbox" } })
 
@@ -72,7 +72,7 @@ Every failure rejects with a `ZatcaError`.
 
 ```ts
 import type { Invoice } from "fatoora-kit"
-import { Zatca, ZatcaError } from "fatoora-kit/promise"
+import { Zatca, ZatcaError, type Seller } from "fatoora-kit/promise"
 
 declare const signed: Invoice.Signed
 

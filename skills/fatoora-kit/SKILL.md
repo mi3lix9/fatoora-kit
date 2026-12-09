@@ -21,7 +21,7 @@ Related skills: `fatoora-kit-adapters` (database, KMS, outbox, HTTP), `fatoora-k
 | Import | What |
 |---|---|
 | `fatoora-kit` | Effect API: `Egs`, `Invoice`, `Vat`, `Zatca`, `ZatcaEnv`, services (`EgsStore`, `Signer`, `Fatoora`, `Outbox`), error classes |
-| `fatoora-kit/promise` | Same behavior without Effect: `Zatca.create`, `ZatcaError`, `conformance` |
+| `fatoora-kit/promise` | Same behavior without Effect: `Zatca.create`, `ZatcaError`, `conformance`, types `Seller`, `Device`, `Branch` |
 | `fatoora-kit/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` (PDF/A-3b with the XML embedded) |
 | `fatoora-kit/testing` | `ZatcaTest.layer(...)`: a whole fake ZATCA, no network |
 | `fatoora-kit/advanced` | Low level: `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Checks`, `PreSubmit`, `Validation` |
@@ -38,7 +38,7 @@ const seller = {
   vatNumber: "399999999900003", // 15 digits, starts and ends with 3 (sandbox: this one)
   crn: "1010010000",
   address: { street: "Prince Sultan", building: "2322", district: "Al-Murabba", city: "Riyadh", postalCode: "23333" }
-}
+} satisfies Invoice.Seller
 
 const program = Effect.gen(function*() {
   // 1. Once per device. Persist the store (see fatoora-kit-adapters): the default is memory.

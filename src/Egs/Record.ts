@@ -53,6 +53,15 @@ export const Device = Schema.Struct({
 })
 export type Device = typeof Device.Type
 
+/** The branch in the CSR. */
+export const Branch = Schema.Struct({
+  /** CSR organizationalUnitName: branch name (or 10-digit TIN for VAT groups). */
+  name: Schema.String,
+  /** CSR businessCategory. */
+  industry: Schema.String
+})
+export type Branch = typeof Branch.Type
+
 /** Which invoice kinds the EGS may issue: CSR `title` "1100" / "1000" / "0100". */
 export const Issues = Schema.NonEmptyArray(Schema.Literals(["standard", "simplified"]))
 
@@ -61,12 +70,7 @@ export class Record extends Schema.Class<Record>("fatoora-kit/Egs/Record")({
   env: Environment,
   seller: Seller,
   device: Device,
-  branch: Schema.Struct({
-    /** CSR organizationalUnitName: branch name (or 10-digit TIN for VAT groups). */
-    name: Schema.String,
-    /** CSR businessCategory. */
-    industry: Schema.String
-  }),
+  branch: Branch,
   issues: Issues,
   key: KeyRef,
   /** Compliance CSID, after `onboard` step 1. */

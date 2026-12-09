@@ -23,6 +23,8 @@ Egs.list({ vatNumber?, env? })  // Effect<ReadonlyArray<Handle>, EgsStoreError, 
 Egs.remove(id)          // deletes key, credentials and chain
 ```
 
+Input shapes are Effect Schemas: `Invoice.Seller`, `Egs.Device`, `Egs.Branch` (types also exported from `fatoora-kit/promise` as `Seller`, `Device`, `Branch`).
+
 `seller`: `{ name, vatNumber, crn? | otherId?: { scheme, value }, address: { street, building (4 digits), district, city, postalCode (5 digits), additionalNumber?, province?, country? = "SA" }, groupVatNumber? }`. `branch.name` is the CSR organizational unit.
 
 Handle (`egs`):

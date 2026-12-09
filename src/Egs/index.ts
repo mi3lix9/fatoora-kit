@@ -17,7 +17,7 @@ import { Clock, DateTime, Effect, Option, Schema } from "effect"
 import { schemaIssues } from "../internal/schemaIssues.js"
 import { handle } from "./Handle.js"
 import type { Handle } from "./Handle.js"
-import { Device, INITIAL_PIH, Issues, Record } from "./Record.js"
+import { Branch, Device, INITIAL_PIH, Issues, Record } from "./Record.js"
 import type { CryptoError, EgsNotFound, EgsStoreError } from "../Errors.js"
 import { InvalidInput } from "../Errors.js"
 import { EgsStore } from "../EgsStore.js"
@@ -27,7 +27,7 @@ import { Signer } from "../Signer.js"
 import { ZatcaEnv } from "../ZatcaEnv.js"
 
 export type { Handle, Lifecycle, OnboardError, Queued, Services, SignError, Status, StoreError, SubmitError } from "./Handle.js"
-export { ChainHead, Credentials, Device, Environment, INITIAL_PIH, Issues, KeyRef, Record } from "./Record.js"
+export { Branch, ChainHead, Credentials, Device, Environment, INITIAL_PIH, Issues, KeyRef, Record } from "./Record.js"
 export type { ListFilter }
 
 /** Input of `Egs.make`. */
@@ -39,7 +39,7 @@ export interface MakeInput {
   /** The device identity: CSR serial `1-<solution>|2-<model>|3-<serial>`. */
   readonly device: Device
   /** CSR branch: `name` is the organizational unit, `industry` the business category. */
-  readonly branch: { readonly name: string; readonly industry: string }
+  readonly branch: Branch
   /** Invoice kinds this EGS may issue; becomes the CSR `title` (`1100` for both). */
   readonly issues: Record["issues"]
 }
@@ -48,7 +48,7 @@ const MakeInputSchema = Schema.Struct({
   id: Schema.String.check(Schema.isMinLength(1)),
   seller: Seller,
   device: Device,
-  branch: Schema.Struct({ name: Schema.String, industry: Schema.String }),
+  branch: Branch,
   issues: Issues
 })
 

@@ -63,9 +63,9 @@ Effect.runPromise(
 ## 🤝 Your first invoice with Promises
 
 ```ts
-import { Zatca } from "fatoora-kit/promise"
+import { Zatca, type Seller } from "fatoora-kit/promise"
 
-const seller = {
+const seller: Seller = {
   name: "Maximum Speed Tech Supply LTD",
   vatNumber: "399999999900003",
   crn: "1010010000",

@@ -2,13 +2,14 @@
  * Type-level tests: they are checked by `bun run typecheck`. Each `@ts-expect-error`
  * fails the build if the line below it ever compiles.
  */
-import { it } from "@effect/vitest"
-import { Effect, Layer } from "effect"
+import { describe, expect, it } from "@effect/vitest"
+import { Effect, Layer, Schema } from "effect"
 import { Egs, EgsStore, Fatoora, Invoice, Signer, Zatca, ZatcaEnv } from "../../src/index.js"
 import type { Info, Signed, Submitted } from "../../src/index.js"
 import { layer as testLayer } from "../../src/Testing/index.js"
 import type { Handle } from "../../src/Egs/index.js"
 import { egsInput } from "./helpers.js"
+import type * as P from "../../src/promise.js"
 
 const program = Effect.gen(function*() {
   const egs = yield* Egs.make(egsInput("egs-1"))
@@ -59,4 +60,22 @@ it("Signed, Submitted and Info are exported from the root and are the Invoice.* 
   same<Signed, Invoice.Signed>()
   same<Submitted, Invoice.Submitted>()
   same<Info, Invoice.Info>()
+})
+
+describe("input types", () => {
+  it("exports Seller, Device and Branch for typed samples", () => {
+    const seller = {
+      name: "Acme",
+      vatNumber: "399999999900003",
+      crn: "1010010000",
+      address: { street: "Prince Sultan", building: "2322", district: "Al-Murabba", city: "Riyadh", postalCode: "23333" }
+    } satisfies Invoice.Seller
+    const device: P.Device = { solution: "Acme POS", model: "X1", serial: "0001" }
+    const branch: P.Branch = { name: "Riyadh Main", industry: "Retail" }
+    const s: P.Seller = seller
+    expect(Schema.decodeUnknownSync(Egs.Branch)(branch)).toEqual(branch)
+    expect(Schema.decodeUnknownSync(Egs.Device)(device)).toEqual(device)
+    expect(Schema.decodeUnknownSync(Invoice.Seller)(s)).toEqual(s)
+    expect(() => Schema.decodeUnknownSync(Egs.Branch)({ name: "x" })).toThrow()
+  })
 })
