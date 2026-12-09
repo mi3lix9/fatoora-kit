@@ -15,6 +15,7 @@
  * | other 4xx | `InvoiceRejected` with one synthetic `HTTP-<status>` issue |
  * | 408, 429, 5xx, timeout, network failure | `FatooraUnavailable` (retryable) |
  * | body does not match the schema | `UnexpectedResponse` |
+ * | `clear`: a 2xx (not 208) with neither `clearanceStatus` nor `validationResults`, or an answer reached through a redirect the client followed (FATOORA's 303 was hidden: use `Zatca.defaultHttp` / `redirect: "manual"`) | `UnexpectedResponse` (not retryable) |
  */
 import { Duration, Effect, Layer, Option, Schedule, Schema } from "effect"
 import { Base64 } from "effect/encoding"
@@ -179,7 +180,12 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         // middleware), with no FATOORA answer in the body and no outage status, is flagged and `clear` fails
         // loudly instead of guessing. A 307/308 path move answered by FATOORA itself still works.
         const followedRedirect = (response: HttpClientResponse.HttpClientResponse, text: string): boolean => {
-          if (input.clearance !== true || response.url === "") return false
+          if (input.clearance !== true) return false
+          // A 3xx means nothing was followed: the 303 reached us and `clearanceOff` handles it.
+          if (response.status >= 300 && response.status < 400) return false
+          // A followed 303 re-issues the POST as a GET (`HttpClient.followRedirects` keeps that request).
+          if (response.request.method !== input.method) return true
+          if (response.url === "") return false
           if (response.status === 408 || response.status === 429 || response.status >= 500) return false
           const sent = Option.map(HttpClientRequest.toUrl(response.request), (url) => {
             url.hash = ""
