@@ -225,6 +225,17 @@ describe("zatca.validate without an EGS", () => {
   })
 })
 
+describe("the layer option of Zatca.create", () => {
+  it("accepts ZatcaTest.layer() without an Outbox: submit works, the outbox methods fail", async () => {
+    await using zatca = await Zatca.create({ env: "sandbox", layer: testLayer({ fatoora: ["reported"] }) })
+    const egs = await zatca.egs.make(egsInput("egs-1"))
+    await egs.onboard({ otp: "123345" })
+    const signed = await egs.sign(await zatca.invoice.simplified({ number: "INV-1", lines }))
+    expect((await egs.submit(signed)).status).toBe("REPORTED")
+    await expect(zatca.outbox.pending()).rejects.toBeInstanceOf(ZatcaError)
+  })
+})
+
 describe("the outbox option of Zatca.create", () => {
   const dirs = () => ({ store: mkdtempSync(join(tmpdir(), "zatca-store-")), outbox: mkdtempSync(join(tmpdir(), "zatca-outbox-")) })
 

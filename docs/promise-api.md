@@ -46,7 +46,7 @@ try {
 | `outbox` | `true` \| `{ path }` | Queue simplified invoices on an outage. `true` is memory only and only allowed with the memory store. `{ path }` is durable |
 | `fetch` | `typeof fetch` | Use your own `fetch` (proxy, tracing, tests) |
 | `fatoora` | `Layer<Fatoora>` | Advanced: replace the client, e.g. `ZatcaTest.fatoora()` |
-| `layer` | `Layer` | Advanced: a ready layer of `EgsStore`, `Signer`, `Fatoora`, `ZatcaEnv`. Replaces the wiring above |
+| `layer` | `Layer` | Advanced: a ready layer of `EgsStore`, `Signer`, `Fatoora`, `ZatcaEnv`, optionally `Outbox` (without one, `zatca.outbox.*` rejects). Replaces the wiring above |
 
 `Zatca.create` builds the layers immediately, so a wiring problem (an unreadable directory) fails there.
 

@@ -136,7 +136,8 @@ export const queued = Effect.gen(function* () {
 import { Zatca } from "fatoora-kit/promise"
 import { ZatcaTest } from "fatoora-kit/testing"
 
-// A whole fake, including the store and signer. `layer` is typed to include an Outbox, so pass outbox: true.
+// A whole fake, including the store and signer. `Outbox` is optional: pass `outbox: true` to queue on "unavailable".
+// Without it `zatca.outbox.pending()` and `drain()` reject, as with `Zatca.create` without `outbox`.
 await using zatca = await Zatca.create({ env: "sandbox", layer: ZatcaTest.layer({ outbox: true, fatoora: ["unavailable"] }) })
 
 // Or only the fake FATOORA, with your own store and signer:

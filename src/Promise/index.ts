@@ -101,7 +101,7 @@ export interface CreateOptions {
    * (for tests: `ZatcaTest.layer()` from `fatoora-kit/testing`). Replaces `env`-based wiring,
    * `baseUrl`, `store`, `signer` and `fetch`; `env` is then only informational.
    */
-  readonly layer?: Layer.Layer<Services | Outbox, any, never>
+  readonly layer?: Layer.Layer<Services, any, never>
 }
 
 /** What `zatca.outbox.drain` did. */
