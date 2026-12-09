@@ -1,0 +1,1 @@
+{ "validationResults": { "infoMessages": [], "warningMessages": [], "errorMessages": [ { "type": "ERROR", "code": "Authentication-Errors", "category": "Invalid-Authentication-Certificate", "message": "", "status": "ERROR" } ], "status": "ERROR" }, "reportingStatus": "NOT_REPORTED" }
