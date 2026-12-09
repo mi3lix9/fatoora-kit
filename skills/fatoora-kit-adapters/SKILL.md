@@ -142,7 +142,7 @@ const http = Layer.effect(
 
 const ZatcaLive = Zatca.make({
   http,
-  fatoora: Layer.provide(Fatoora.layerWith({ timeout: "20 seconds", retry: { times: 2 } }), http)
+  fatoora: Fatoora.layerWith({ timeout: "20 seconds", retry: { times: 2 } }) // gets `http` from Zatca.make
 })
 ```
 

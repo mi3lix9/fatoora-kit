@@ -260,7 +260,7 @@ import { Effect, Layer } from "effect"
 import { Fatoora, Zatca } from "fatoora-kit"
 
 // Options: timeout, and retry for the invoice endpoints.
-const tuned = Layer.provide(Fatoora.layerWith({ timeout: "15 seconds", retry: { times: 2 } }), Zatca.defaultHttp)
+const tuned = Fatoora.layerWith({ timeout: "15 seconds", retry: { times: 2 } })
 
 // A whole replacement: a recorder, a proxy, a fake.
 declare const implementation: Fatoora.Interface
@@ -270,7 +270,7 @@ export const layers = [Zatca.make({ fatoora: tuned }), Zatca.make({ fatoora: cus
 export const unused = Effect.void
 ```
 
-`Fatoora.Interface` has one method per endpoint: `complianceCsid`, `complianceInvoice`, `productionCsid`, `renewProductionCsid`, `report`, `clear`. Pass `Layer.provide(layerWith(...), Zatca.defaultHttp)` rather than `layerWith(...)` alone: a `fatoora` layer you give to `Zatca.make` is used as is, and the default `http` is not applied to it.
+`Fatoora.Interface` has one method per endpoint: `complianceCsid`, `complianceInvoice`, `productionCsid`, `renewProductionCsid`, `report`, `clear`. `Zatca.make` provides its `http` (default `Zatca.defaultHttp`) to the `fatoora` layer you give it, so `Fatoora.layerWith(...)` works as is; a layer that needs no `HttpClient` is unaffected.
 
 Promise API: `Zatca.create({ fetch })` swaps the `fetch`, `Zatca.create({ fatoora })` takes a layer such as `ZatcaTest.fatoora()`.
 

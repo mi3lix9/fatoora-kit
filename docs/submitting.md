@@ -74,14 +74,10 @@ A `202` is a success. The invoice is accepted and `status` is `ACCEPTED_WITH_WAR
 Retrying an invoice call is safe: ZATCA answers a repeated hash with 208 or 409, which fatoora-kit returns as success. By default there is no automatic retry. Turn it on for the invoice endpoints:
 
 ```ts
-import { Layer } from "effect"
 import { Fatoora, Zatca } from "fatoora-kit"
 
 export const layer = Zatca.make({
-  fatoora: Layer.provide(
-    Fatoora.layerWith({ timeout: "20 seconds", retry: { times: 3 } }), // exponential from 500 ms
-    Zatca.defaultHttp
-  )
+  fatoora: Fatoora.layerWith({ timeout: "20 seconds", retry: { times: 3 } }) // exponential from 500 ms
 })
 ```
 

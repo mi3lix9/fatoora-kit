@@ -79,7 +79,7 @@ export const make = <
   | Exclude<Needs<Fat>, HttpClient.HttpClient>
 > => {
   const http = options?.http ?? defaultHttp
-  const fatoora = options?.fatoora ?? Layer.provide(FatooraLayers.layer, http)
+  const fatoora = Layer.provide(options?.fatoora ?? FatooraLayers.layer, http)
   const env = Layer.effect(ZatcaEnv, Effect.gen(function*() {
     return yield* ZatcaEnv
   }))
