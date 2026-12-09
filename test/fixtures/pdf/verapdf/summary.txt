@@ -1,0 +1,8 @@
+veraPDF: veraPDF 1.31.253  (image ghcr.io/verapdf/cli, flavour PDF/A-3b)
+PASS  credit-note.pdf  PDF/A-3b  rules passed 146, failed 0; checks passed 85457, failed 0
+PASS  multi-page-60-lines.pdf  PDF/A-3b  rules passed 146, failed 0; checks passed 108005, failed 0
+PASS  prepayment-foreign-currency-mixed-vat.pdf  PDF/A-3b  rules passed 146, failed 0; checks passed 88842, failed 0
+PASS  receipt-58mm.pdf  PDF/A-3b  rules passed 146, failed 0; checks passed 97535, failed 0
+PASS  receipt-80mm.pdf  PDF/A-3b  rules passed 146, failed 0; checks passed 95834, failed 0
+PASS  simplified-invoice.pdf  PDF/A-3b  rules passed 146, failed 0; checks passed 98904, failed 0
+PASS  standard-cleared-invoice.pdf  PDF/A-3b  rules passed 146, failed 0; checks passed 85857, failed 0
