@@ -11,13 +11,14 @@
  * | 303 | clearance switched off by ZATCA. `clear` re-sends the invoice to the reporting endpoint and returns that response (no `clearedXml`); see {@link layerWith} |
  * | 400 | `InvoiceRejected` with every `errorMessages` / `warningMessages` entry as an `Issue` (category `SERVER`); a 400 whose message says clearance is deactivated is handled like 303 |
  * | 401, 403 | `Unauthorized` with a fix hint |
+ * | 404, and any other 4xx whose body is the API gateway's `httpCode` / `httpMessage` / `moreInformation` envelope | `FatooraUnavailable` (retryable): ZATCA's gateway answers this intermittently and ZATCA staff say to resubmit the same XML unchanged (forum 922, 1102, 8549, 10011). A client with a wrong `baseUrl` sees the same answer, so check the URL if it never goes away |
  * | other 4xx | `InvoiceRejected` with one synthetic `HTTP-<status>` issue |
  * | 408, 429, 5xx, timeout, network failure | `FatooraUnavailable` (retryable) |
  * | body does not match the schema | `UnexpectedResponse` |
  */
 import { Duration, Effect, Layer, Option, Schedule, Schema } from "effect"
 import { Base64 } from "effect/encoding"
-import { HttpClient, HttpClientRequest } from "effect/http"
+import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"
 import {
   FatooraUnavailable,
   type FatooraError,
@@ -170,7 +171,18 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         if (input.otp !== undefined) request = HttpClientRequest.setHeader(request, "OTP", input.otp)
         if (input.clearance === true) request = HttpClientRequest.setHeader(request, "Clearance-Status", "1")
 
-        return http.execute(request).pipe(
+        // `fetch` follows a 303 with a GET and hides it, but the clearance fallback needs to see it. Force
+        // `redirect: "manual"` in the request fiber's context, which every fetch-based client reads, keeping any
+        // other `RequestInit` field set in the calling context. (A `RequestInit` given to the client's own layer
+        // is replaced: the request context wins over it. Put such options in the calling context instead.)
+        const manual = Effect.flatMap(Effect.serviceOption(FetchHttpClient.RequestInit), (init) =>
+          Effect.provideService(http.execute(request), FetchHttpClient.RequestInit, {
+            ...Option.getOrUndefined(init),
+            redirect: "manual"
+          })
+        )
+
+        return manual.pipe(
           Effect.flatMap((response) => Effect.map(response.text, (text): Raw => ({ status: response.status, text }))),
           Effect.timeoutOrElse({
             duration: timeout,
@@ -217,6 +229,14 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
               retryable: false
             })
           )
+        }
+
+        // The gateway's own envelope is not a verdict on the invoice: resubmit unchanged.
+        const gatewayEnvelope = body?.httpCode != null && body.httpMessage != null && body.validationResults == null &&
+          wireErrors.length === 0
+        if (status === 404 || gatewayEnvelope) {
+          const detail = body?.moreInformation ?? body?.httpMessage ?? ""
+          return Effect.fail(unavailable(`${op.name} answered ${status} from the gateway${detail === "" ? "" : `: ${detail}`}`, status))
         }
 
         if (status >= 400 && status < 500) {
@@ -376,6 +396,7 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
 
 /**
  * The FATOORA API over `HttpClient` with a 30 s timeout and no retry.
- * Needs `ZatcaEnv` and an `HttpClient` (for example `FetchHttpClient.layer`).
+ * Needs `ZatcaEnv` and an `HttpClient`: `Zatca.defaultHttp`, or any fetch-based client (the layer forces
+ * `redirect: "manual"` itself, so the 303 clearance fallback works with all of them).
  */
 export const layer: Layer.Layer<Fatoora, never, ZatcaEnv | HttpClient.HttpClient> = layerWith()

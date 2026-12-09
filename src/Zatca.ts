@@ -32,7 +32,8 @@ export type Services = EgsStoreTag | SignerTag | FatooraTag | ZatcaEnv
  * The default `HttpClient`: fetch with redirects left to the caller (`redirect: "manual"`).
  * FATOORA answers a standard invoice with a 303 when clearance is switched off, and `fetch`
  * would follow it with a GET and hide the answer; the `Fatoora` layer needs the 303 itself to
- * fall back to the reporting endpoint.
+ * fall back to the reporting endpoint. (The `Fatoora` layer also forces `redirect: "manual"` per request,
+ * so any fetch-based `http` works; this is the recommended default.)
  */
 export const defaultHttp: Layer.Layer<HttpClient.HttpClient> = Layer.provide(
   FetchHttpClient.layer,

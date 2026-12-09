@@ -6,8 +6,12 @@
  *   record or the new one, never half of one.
  * - `save`, `advance` and `remove` of one id hold an in-process mutex and a lock
  *   file (`<id>.lock`, created exclusively), so two processes sharing the
- *   directory cannot advance the same chain at once. A lock file older than
- *   `lockStaleAfter` is treated as left by a crashed process and removed.
+ *   directory cannot advance the same chain at once. The holder refreshes the
+ *   lock's mtime while it works (every `lockStaleAfter / 4`), so only a lock that
+ *   stopped being refreshed for `lockStaleAfter` (a crashed process) is taken
+ *   over. The lock file carries a per-holder token: release never deletes a lock
+ *   that is not the holder's own, and a takeover puts back a lock that turns out
+ *   to be live.
  * - With `encryptionKey`, private keys and CSID secrets are AES-256-GCM
  *   encrypted inside the file (see `Codec.ts`).
  *
@@ -34,6 +38,8 @@ export interface FileOptions {
   readonly lockStaleAfter?: Duration.Input
 }
 
+const decodeLock = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Struct({ token: Schema.String })))
+
 class LockBusy extends Schema.TaggedError<LockBusy>()("LockBusy", {}) {}
 
 const storeError = (message: string) => (cause: PlatformError.PlatformError) => new EgsStoreError({ message, cause })
@@ -50,6 +56,7 @@ export const layerFile = (options: FileOptions): Layer.Layer<EgsStore, EgsStoreE
       const dir = options.dir.replace(/[/\\]+$/, "")
       const lockTimeout = options.lockTimeout ?? "10 seconds"
       const staleAfter = Duration.toMillis(Duration.fromInputUnsafe(options.lockStaleAfter ?? "60 seconds"))
+      const heartbeatEvery = Duration.millis(Math.max(5, Math.floor(staleAfter / 4)))
       const cipher: Cipher | undefined = options.encryptionKey === undefined
         ? undefined
         : yield* makeCipher(options.encryptionKey)
@@ -85,7 +92,17 @@ export const layerFile = (options: FileOptions): Layer.Layer<EgsStore, EgsStoreE
           )
         })
 
-      /** Remove a lock file whose owner is gone. */
+      /** The token a lock file carries, if it parses. */
+      const tokenIn = (text: string): string | undefined =>
+        Option.getOrUndefined(Option.map(decodeLock(text), (lock) => lock.token))
+
+      /** Park `path` under a unique name: only one caller wins the right to look at or remove this lock. */
+      const park = (path: string, tag: string) => {
+        const parked = `${path}.${tag}.${crypto.randomUUID()}`
+        return Effect.as(fs.rename(path, parked), parked)
+      }
+
+      /** Remove a lock file whose owner is gone, unless a live holder refreshed it meanwhile. */
       const stealIfStale = (path: string) =>
         Effect.gen(function*() {
           const info = yield* fs.stat(path)
@@ -93,21 +110,59 @@ export const layerFile = (options: FileOptions): Layer.Layer<EgsStore, EgsStoreE
           if (modified === undefined) return
           const now = yield* Clock.currentTimeMillis
           if (now - modified.getTime() <= staleAfter) return
-          const parked = `${path}.stale.${crypto.randomUUID()}`
           // rename is atomic: only one process wins the right to remove it
-          yield* fs.rename(path, parked)
+          const parked = yield* park(path, "stale")
+          // rename keeps the mtime. If the lock we now hold is fresh, a live holder refreshed it (or a new lock replaced
+          // the stale one) between our stat and the rename: put it back. `link` fails if yet another lock exists.
+          const parkedInfo = yield* fs.stat(parked)
+          const parkedAt = Option.getOrUndefined(parkedInfo.mtime)
+          const after = yield* Clock.currentTimeMillis
+          if (parkedAt !== undefined && after - parkedAt.getTime() <= staleAfter) {
+            yield* Effect.ignore(fs.link(parked, path))
+          }
           yield* fs.remove(parked, { force: true })
         }).pipe(Effect.ignore)
 
-      const tryLock = (path: string): Effect.Effect<void, LockBusy | EgsStoreError> =>
-        Effect.flatMap(DateTime.now, (now) =>
-          fs.writeFileString(path, JSON.stringify({ at: DateTime.formatIso(now) }), { flag: "wx", mode: 0o600 })
+      /** Create the lock file with a fresh token; the token proves ownership to the heartbeat and to release. */
+      const tryLock = (path: string): Effect.Effect<string, LockBusy | EgsStoreError> => {
+        const token = crypto.randomUUID()
+        return Effect.flatMap(DateTime.now, (now) =>
+          fs.writeFileString(path, JSON.stringify({ token, at: DateTime.formatIso(now) }), { flag: "wx", mode: 0o600 })
         ).pipe(
+          Effect.as(token),
           Effect.catchIf(isReason("AlreadyExists"), () => Effect.andThen(stealIfStale(path), Effect.fail(new LockBusy()))),
           Effect.mapError((error): LockBusy | EgsStoreError =>
             error instanceof LockBusy ? error : storeError(`could not lock "${path}"`)(error)
           )
         )
+      }
+
+      /** Keep the lock's mtime fresh while the holder works, so a long `advance` is never mistaken for a crash. */
+      const heartbeat = (path: string, token: string) =>
+        Effect.gen(function*() {
+          while (true) {
+            yield* Effect.sleep(heartbeatEvery)
+            const alive = yield* fs.readFileString(path).pipe(
+              Effect.flatMap((text) =>
+                tokenIn(text) === token
+                  ? Effect.flatMap(Clock.currentTimeMillis, (now) => fs.utimes(path, new Date(now), new Date(now))).pipe(Effect.as(true))
+                  : Effect.succeed(false)
+              ),
+              Effect.orElseSucceed(() => true) // a transient error: try again next tick
+            )
+            if (!alive) return // the lock is no longer ours; nothing left to keep alive
+          }
+        })
+
+      /** Remove the lock only if it is still ours: never delete another holder's lock. */
+      const release = (path: string, token: string) =>
+        Effect.gen(function*() {
+          const parked = yield* park(path, "release")
+          const text = yield* fs.readFileString(parked).pipe(Effect.orElseSucceed(() => ""))
+          // someone else's lock (ours was stolen): put it back; `link` fails if a newer lock exists
+          if (tokenIn(text) !== token) yield* Effect.ignore(fs.link(parked, path))
+          yield* fs.remove(parked, { force: true })
+        }).pipe(Effect.ignore)
 
       const locked = <A, E, R>(id: string, effect: Effect.Effect<A, E, R>) =>
         inProcess(
@@ -127,8 +182,11 @@ export const layerFile = (options: FileOptions): Layer.Layer<EgsStore, EgsStoreE
               }),
               Effect.mapError((error) => error as EgsStoreError)
             ),
-            () => effect,
-            () => Effect.ignore(fs.remove(lockPath(id), { force: true }))
+            (token) =>
+              Effect.scoped(
+                Effect.andThen(Effect.forkScoped(heartbeat(lockPath(id), token)), effect)
+              ),
+            (token) => release(lockPath(id), token)
           )
         )
 

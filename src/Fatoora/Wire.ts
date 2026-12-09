@@ -48,8 +48,18 @@ export const WireCsidBody = Schema.Struct({
   secret: Schema.RedactedFromValue(Schema.String)
 })
 
-/** Error bodies that are not a validation envelope. */
+/** Code of the API gateway's own envelope; a string ("404") or a number (502) in real answers. */
+const GatewayCode = Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number])))
+
+/**
+ * Error bodies that are not a validation envelope. `httpCode` / `httpMessage` / `moreInformation` are the API
+ * gateway's own envelope (`{"httpCode":"404","httpMessage":"Not Found","moreInformation":"…"}`, forum topics
+ * 922, 1102, 8549, 10011), not an answer of the FATOORA application.
+ */
 export const WireErrorBody = Schema.Struct({
+  httpCode: GatewayCode,
+  httpMessage: Text,
+  moreInformation: Text,
   code: Text,
   message: Text,
   category: Text,

@@ -196,6 +196,51 @@ describe("file store, shared directory", () => {
       assert.deepStrictEqual(readdirSync(dir).sort(), ["crashed.json"])
     }))
 
+  it.live("a slow holder keeps its lock: a second store waits past lockStaleAfter and never reuses the ICV", () =>
+    Effect.gen(function*() {
+      const dir = tempDir()
+      const open = () => Store.layerFile({ dir, lockStaleAfter: "200 millis" }).pipe(Layer.provide(NodeFileSystem.layer))
+      yield* Effect.flatMap(EgsStore, (s) => s.save(record("slow"))).pipe(Effect.provide(open()))
+      const slow = Effect.flatMap(EgsStore, (store) =>
+        store.advance("slow", (head) =>
+          Effect.sleep("600 millis").pipe(
+            Effect.as({ value: head.icv + 1, head: { icv: head.icv + 1, hash: "by-a" } })
+          ))).pipe(Effect.provide(open()))
+      const other = Effect.sleep("50 millis").pipe(Effect.andThen(advanceOnce("slow")), Effect.provide(open()))
+      const [a, b] = yield* Effect.all([slow, other], { concurrency: 2 })
+      assert.deepStrictEqual([a, b], [1, 2])
+      const final = yield* Effect.flatMap(EgsStore, (s) => s.get("slow")).pipe(Effect.provide(open()))
+      assert.strictEqual(Option.getOrThrow(final).chain.icv, 2)
+      assert.deepStrictEqual(readdirSync(dir).sort(), ["slow.json"])
+    }))
+
+  it.live("a holder that stopped refreshing its lock (dead) is still taken over after lockStaleAfter", () =>
+    Effect.gen(function*() {
+      const dir = tempDir()
+      const layer = Store.layerFile({ dir, lockStaleAfter: "200 millis" }).pipe(Layer.provide(NodeFileSystem.layer))
+      yield* Effect.flatMap(EgsStore, (s) => s.save(record("dead"))).pipe(Effect.provide(layer))
+      writeFileSync(join(dir, "dead.lock"), JSON.stringify({ token: "dead-holder", at: "2026-01-01T00:00:00.000Z" }))
+      assert.strictEqual(yield* advanceOnce("dead").pipe(Effect.provide(layer)), 1)
+      assert.deepStrictEqual(readdirSync(dir).sort(), ["dead.json"])
+    }))
+
+  it.live("release never deletes a lock that belongs to another holder", () =>
+    Effect.gen(function*() {
+      const dir = tempDir()
+      const layer = Store.layerFile({ dir }).pipe(Layer.provide(NodeFileSystem.layer))
+      yield* Effect.flatMap(EgsStore, (s) => s.save(record("taken"))).pipe(Effect.provide(layer))
+      const lock = join(dir, "taken.lock")
+      const theirs = JSON.stringify({ token: "someone-else", at: "2026-01-01T00:00:00.000Z" })
+      // Our lock is replaced by another holder's while we work (as if it had been taken over).
+      const result = yield* Effect.flatMap(EgsStore, (store) =>
+        store.advance("taken", (head) =>
+          Effect.sync(() => writeFileSync(lock, theirs)).pipe(
+            Effect.as({ value: head.icv + 1, head: { icv: head.icv + 1, hash: "h" } })
+          ))).pipe(Effect.provide(layer))
+      assert.strictEqual(result, 1)
+      assert.strictEqual(readFileSync(lock, "utf8"), theirs)
+    }))
+
   it.live("a record file that is not a record fails with EgsStoreError instead of crashing", () =>
     Effect.gen(function*() {
       const dir = tempDir()
@@ -223,6 +268,22 @@ describe("sql store", () => {
         Effect.flatMap(EgsStore, (s) => s.list()).pipe(Effect.provide(Store.layerSql({ table: "x; DROP TABLE y" }).pipe(Layer.provide(sqliteClient))))
       )
       assert.include(error.message, "invalid table name")
+    }))
+
+  it.effect.each([
+    ["clickhouse", "clickhouse", "pg"],
+    ["Cloudflare D1", "sqlite", "d1"]
+  ] as const)("refuses %s when the layer is built: no atomic advance there", ([, dialect, driver]) =>
+    Effect.gen(function*() {
+      const fake = {
+        driver,
+        onDialectOrElse: (cases: { readonly orElse: () => unknown } & { readonly [key: string]: (() => unknown) | undefined }) =>
+          (cases[dialect] ?? cases.orElse)()
+      } as unknown as SqlClient.SqlClient
+      const layer = Store.layerSql().pipe(Layer.provide(Layer.succeed(SqlClient.SqlClient, fake)))
+      const error = yield* Effect.flip(Layer.build(layer).pipe(Effect.scoped))
+      assert.strictEqual(error._tag, "EgsStoreError")
+      assert.include(error.message, "custom EgsStore")
     }))
 
   it.effect("a custom table works", () =>

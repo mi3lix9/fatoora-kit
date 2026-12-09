@@ -15,7 +15,8 @@
  *   succeeds (for `Fatoora`, 200/202/208/409 all count). A crash between a
  *   successful submit and the removal re-submits the item next time, which ZATCA
  *   answers with 409: harmless.
- * - `FatooraUnavailable` is retried with `retry` and, if it persists, ends the
+ * - `FatooraUnavailable` (outage, timeout, 408/429/5xx, and the gateway's intermittent
+ *   404 "Not Found" envelope, which ZATCA says to resubmit unchanged) is retried with `retry` and, if it persists, ends the
  *   drain early (the outage is not per invoice). The item stays, with `attempts`
  *   and `lastError` updated.
  * - `InvoiceRejected` marks the item `rejected`: it is kept for a human (the

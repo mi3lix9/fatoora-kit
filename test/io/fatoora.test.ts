@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { Effect, Layer, Redacted } from "effect"
+import { Effect, Layer, Redacted, Schedule } from "effect"
 import { TestClock } from "effect/testing"
 import { Fiber } from "effect"
 import { readFileSync } from "node:fs"
@@ -339,5 +339,66 @@ describe("timeout and retry", () => {
       const csid = run(() => ({ status: 503 }), (f) => expectError(f.complianceCsid({ csr: "c", otp: "1" })), { retry: { times: 3 } })
       yield* csid.effect
       assert.strictEqual(csid.fake.requests.length, 1)
+    }))
+})
+
+describe("the API gateway's own error envelope is an outage, not a verdict", () => {
+  const gateway = { httpCode: "404", httpMessage: "Not Found", moreInformation: "The requested URL was not found on this server" }
+
+  it.effect.each([
+    ["report", (f: Fatoora["Service"]) => Effect.asVoid(f.report({ auth, invoice }))],
+    ["clear", (f: Fatoora["Service"]) => Effect.asVoid(f.clear({ auth, invoice }))],
+    ["complianceInvoice", (f: Fatoora["Service"]) => Effect.asVoid(f.complianceInvoice({ auth, invoice }))],
+    ["complianceCsid", (f: Fatoora["Service"]) => Effect.asVoid(f.complianceCsid({ csr: "CSR", otp: "123456" }))]
+  ] as const)("404 with the gateway body on %s is FatooraUnavailable (retryable)", ([, call]) =>
+    Effect.gen(function*() {
+      const { effect } = run(() => ({ status: 404, body: gateway }), (f) => expectError(call(f)))
+      const e = yield* effect
+      assert.strictEqual(e._tag, "FatooraUnavailable")
+      if (e._tag === "FatooraUnavailable") {
+        assert.strictEqual(e.status, 404)
+        assert.isTrue(e.retryable)
+        assert.include(e.message, "The requested URL was not found on this server")
+      }
+    }))
+
+  it.effect("a bare 404 is FatooraUnavailable too", () =>
+    Effect.gen(function*() {
+      const { effect } = run(() => ({ status: 404 }), (f) => expectError(f.report({ auth, invoice })))
+      assert.strictEqual((yield* effect)._tag, "FatooraUnavailable")
+    }))
+
+  it.effect.each([[400], [405], [422]] as const)("%s with the gateway envelope is FatooraUnavailable", ([status]) =>
+    Effect.gen(function*() {
+      const body = { httpCode: String(status), httpMessage: "Bad", moreInformation: "gateway said so" }
+      const { effect } = run(() => ({ status, body }), (f) => expectError(f.report({ auth, invoice })))
+      assert.strictEqual((yield* effect)._tag, "FatooraUnavailable")
+    }))
+
+  it.effect("a 400 with ZATCA's validationResults is still InvoiceRejected", () =>
+    Effect.gen(function*() {
+      const body = { validationResults: { status: "ERROR", errorMessages: [{ type: "ERROR", code: "BR-KSA-17", category: "KSA", message: "bad", status: "ERROR" }] } }
+      const { effect } = run(() => ({ status: 400, body }), (f) => expectError(f.report({ auth, invoice })))
+      assert.strictEqual((yield* effect)._tag, "InvoiceRejected")
+    }))
+
+  it.effect("a 401 keeps meaning Unauthorized even with the gateway envelope", () =>
+    Effect.gen(function*() {
+      const body = { httpCode: "401", httpMessage: "Unauthorized", moreInformation: "Invalid credentials" }
+      const { effect } = run(() => ({ status: 401, body }), (f) => expectError(f.report({ auth, invoice })))
+      assert.strictEqual((yield* effect)._tag, "Unauthorized")
+    }))
+
+  it.live("opt-in retry resubmits the same invoice after a gateway 404 and succeeds", () =>
+    Effect.gen(function*() {
+      const { fake, effect } = run(
+        (_, attempt) => attempt < 2 ? { status: 404, body: gateway } : { status: 200, body: fixture("invoice-200-reported") },
+        (f) => f.report({ auth, invoice }),
+        { retry: { times: 2, schedule: Schedule.spaced("1 millis") } }
+      )
+      const response = yield* effect
+      assert.strictEqual(response.httpStatus, 200)
+      assert.strictEqual(fake.requests.length, 2)
+      assert.deepStrictEqual(fake.requests[0]!.body, fake.requests[1]!.body)
     }))
 })

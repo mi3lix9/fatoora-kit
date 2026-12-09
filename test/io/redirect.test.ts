@@ -59,13 +59,35 @@ describe("clearance switched off (303) over real HTTP", () => {
       })
     ))
 
-  it.effect("control: a plain fetch client follows the 303 itself (a GET to the Location), so the fallback never runs", () =>
+  it.effect(
+    "control: a plain FetchHttpClient.layer also falls back to reporting, because the Fatoora layer forces redirect: manual itself",
+    () =>
+      // Without that, fetch would follow the 303 with a GET to /moved and the fallback would never run
+      // (this test used to assert exactly that failure).
+      withServer(({ baseUrl, hits }) =>
+        Effect.gen(function*() {
+          const response = yield* clearWith(FetchHttpClient.layer, baseUrl)
+          assert.deepStrictEqual(hits, ["POST /api/invoices/clearance/single", "POST /api/invoices/reporting/single"])
+          assert.notInclude(hits, "GET /moved")
+          assert.strictEqual(response.reportingStatus, "REPORTED")
+        })
+      )
+  )
+
+  it.effect("RequestInit fields set in the caller's context survive; only redirect is forced", () =>
     withServer(({ baseUrl, hits }) =>
       Effect.gen(function*() {
-        const failure = yield* clearWith(FetchHttpClient.layer, baseUrl).pipe(Effect.flip)
-        assert.include(hits, "GET /moved")
-        assert.notInclude(hits, "POST /api/invoices/reporting/single")
-        assert.strictEqual(failure._tag, "InvoiceRejected")
+        const seen: Array<unknown> = []
+        const spy = Layer.succeed(FetchHttpClient.Fetch, ((url: string, init: RequestInit) => {
+          seen.push(init)
+          return globalThis.fetch(url, init)
+        }) as typeof globalThis.fetch)
+        const http = Layer.provide(FetchHttpClient.layer, spy)
+        yield* clearWith(http, baseUrl).pipe(
+          Effect.provideService(FetchHttpClient.RequestInit, { redirect: "follow", cache: "no-store" })
+        )
+        assert.deepStrictEqual(hits, ["POST /api/invoices/clearance/single", "POST /api/invoices/reporting/single"])
+        assert.isTrue(seen.every((init) => (init as RequestInit).redirect === "manual" && (init as RequestInit).cache === "no-store"))
       })
     ))
 })

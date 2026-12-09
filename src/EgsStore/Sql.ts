@@ -1,11 +1,13 @@
 /**
- * SQL-backed EGS store on `effect/sql`'s `SqlClient`: Postgres, MySQL, SQLite,
- * D1 (anything with an Effect SQL driver).
+ * SQL-backed EGS store on `effect/sql`'s `SqlClient`: Postgres, MySQL, SQLite
+ * and SQL Server (MSSQL, untested here). Other dialects (ClickHouse) and Cloudflare D1
+ * (no interactive transactions) are refused when the layer is built with an
+ * `EgsStoreError`: use a custom `EgsStore` there.
  *
  * One row per EGS: `id`, `vat_number`, `env`, `version` and `record` (the
  * `Record` as JSON text, secrets AES-256-GCM encrypted when an `encryptionKey`
  * is given). Create the table with {@link migrations} (Effect Migrator) or
- * {@link createTable}.
+ * {@link createTable} (Postgres, MySQL, SQLite; on SQL Server create the table yourself).
  *
  * Concurrency:
  * - `advance` and `save` run in `sql.withTransaction`. The row is read with
@@ -89,10 +91,29 @@ export const layerSql = (options: SqlOptions = {}): Layer.Layer<EgsStore, EgsSto
       const cipher: Cipher | undefined = options.encryptionKey === undefined
         ? undefined
         : yield* makeCipher(options.encryptionKey)
+      const supported = sql.onDialectOrElse({
+        pg: () => true,
+        mysql: () => true,
+        sqlite: () => true,
+        mssql: () => true,
+        orElse: () => false
+      })
+      if (!supported || sql.driver === "d1") {
+        return yield* new EgsStoreError({
+          message: `layerSql cannot guarantee an atomic advance on ${sql.driver === "d1" ? "Cloudflare D1 (no interactive transactions)" : "this SQL dialect"}: ` +
+            `use Postgres, MySQL, SQLite or SQL Server, or write a custom EgsStore (see EgsStore.conformance)`
+        })
+      }
       const t = sql(table)
+      // Row lock for `advance` and `save`: a trailing clause on Postgres and MySQL, a table hint on SQL Server.
+      // SQLite needs none (its transactions start with BEGIN IMMEDIATE).
       const forUpdate = sql.onDialectOrElse({
         pg: () => sql` FOR UPDATE`,
         mysql: () => sql` FOR UPDATE`,
+        orElse: () => sql``
+      })
+      const tableHint = sql.onDialectOrElse({
+        mssql: () => sql` WITH (UPDLOCK, ROWLOCK)`,
         orElse: () => sql``
       })
 
@@ -105,7 +126,7 @@ export const layerSql = (options: SqlOptions = {}): Layer.Layer<EgsStore, EgsSto
         ) as Effect.Effect<A, Exclude<E, SqlError> | EgsStoreError, R>
 
       const select = (id: string, lock: boolean) =>
-        sql<Row>`SELECT record, version FROM ${t} WHERE id = ${id}${lock ? forUpdate : sql``}`
+        sql<Row>`SELECT record, version FROM ${t}${lock ? tableHint : sql``} WHERE id = ${id}${lock ? forUpdate : sql``}`
 
       const insert = (record: Record) =>
         Effect.flatMap(
