@@ -1,0 +1,9 @@
+case: repeated-exemption-codes
+kind: standard
+sign: OK
+[INFO] ValidationProcessorImpl - [XSD] validation result : PASSED
+[INFO] ValidationProcessorImpl - [EN] validation result : PASSED
+[INFO] ValidationProcessorImpl - [KSA] validation result : PASSED
+[INFO] ValidationProcessorImpl - [PIH] validation result : PASSED
+[INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED
+RESULT: PASSED
