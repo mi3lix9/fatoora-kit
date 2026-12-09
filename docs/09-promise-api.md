@@ -42,7 +42,7 @@ try {
 | `env` | `"sandbox" \| "simulation" \| "production"` | Required. An EGS refuses to run in another environment |
 | `baseUrl` | string | Override the API URL (a proxy) |
 | `store` | `"memory"` \| `{ path, encryptionKey? }` \| `CallbackStore` | Default `"memory"`. `{ path }` is a directory of JSON files and needs `@effect/platform-node`. `encryptionKey` is 32 bytes, 64 hex or base64 |
-| `signer` | `CallbackSigner` | Default: in-process keys. Pass callbacks for a KMS/HSM |
+| `signer` | `CallbackSigner` or `{ sandboxKey }` | Default: in-process keys. Pass callbacks for a KMS/HSM. Sandbox only: `{ sandboxKey: pem }` with the SDK sample key ([Environments](14-environments.md#-sandbox-quirks)) |
 | `outbox` | `true` \| `{ path }` | Queue simplified invoices on an outage. `true` is memory only and only allowed with the memory store. `{ path }` is durable |
 | `fetch` | `typeof fetch` | Use your own `fetch` (proxy, tracing, tests) |
 | `fatoora` | `Layer<Fatoora>` | Advanced: replace the client, e.g. `ZatcaTest.fatoora()` |

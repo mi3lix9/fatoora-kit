@@ -181,6 +181,7 @@ It only touches records whose ids it generates, and removes them. It fails with 
 |---|---|
 | `Signer.layerLocal` | A PEM in the EGS record (`KeyRef` `Local`). Signs in-process |
 | `Signer.make(implementation)` | In your vault (`KeyRef` `Ref`). The private key never leaves it |
+| `Signer.layerSandbox(sdkKeyPem)` | Sandbox only: every EGS gets the ZATCA SDK's sample key, the only one that matches the certificate the sandbox issues ([Environments](14-environments.md#-sandbox-quirks)) |
 
 A `Signer` has three methods:
 

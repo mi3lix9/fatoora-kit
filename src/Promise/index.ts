@@ -21,7 +21,7 @@ import { ZatcaError, toZatcaError } from "./Error.js"
 import * as Egs from "../Egs/index.js"
 import type { Lifecycle, Queued, Status } from "../Egs/Handle.js"
 import { defaultStages, validate } from "../Egs/Validate.js"
-import { Outbox } from "../Egs/Services.js"
+import { Outbox, Signer } from "../Egs/Services.js"
 import type { Issue, ValidationReport } from "../Errors.js"
 import * as Invoice from "../Invoice/index.js"
 import type { Info, Signed, Submitted } from "../Invoice/Model.js"
@@ -83,8 +83,12 @@ export interface CreateOptions {
    * `@effect/platform-node`) or your own tables as five async callbacks.
    */
   readonly store?: "memory" | { readonly path: string; readonly encryptionKey?: string } | CallbackStore
-  /** Where signing happens. Default: in-process with keys in the EGS record. Pass async callbacks for a KMS/HSM. */
-  readonly signer?: CallbackSigner
+  /**
+   * Where signing happens. Default: in-process with keys in the EGS record. Pass async callbacks for a KMS/HSM.
+   * Sandbox only: `{ sandboxKey: pem }` gives every new EGS the ZATCA SDK's sample key
+   * (`Data/Certificates/ec-secp256k1-priv-key.pem`), the only key that matches the certificate the sandbox issues.
+   */
+  readonly signer?: CallbackSigner | { readonly sandboxKey: string }
   /**
    * Keep simplified invoices that could not be reported (FATOORA unavailable) and report them later; see
    * `zatca.outbox`. They are already signed and handed to the customer, so they must survive a restart:
@@ -211,7 +215,9 @@ const create = async (options: CreateOptions): Promise<Zatca> => {
     ZatcaLayers.make({
       store: storeLayerValue,
       http,
-      ...(options.signer === undefined ? {} : { signer: signerLayer(options.signer) }),
+      ...(options.signer === undefined
+        ? {}
+        : { signer: "sandboxKey" in options.signer ? Signer.layerSandbox(options.signer.sandboxKey) : signerLayer(options.signer) }),
       ...(options.fatoora === undefined ? {} : { fatoora: options.fatoora }),
       ...(options.outbox === true
         ? { outbox: Outbox.layerMemory }

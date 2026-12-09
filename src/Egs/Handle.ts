@@ -479,6 +479,23 @@ export const handle = (id: string): Handle => {
       ))
   })
 
+  /** The sandbox's production CSID is the SDK sample certificate, so only the SDK sample key verifies there. */
+  const withSandboxHint = (report: ValidationReport): ValidationReport =>
+    report.errors.some((i) => i.code === "signatureValue")
+      ? reportOf([
+        ...report.errors.map((i) =>
+          i.code === "signatureValue"
+            ? {
+              ...i,
+              fix:
+                "The sandbox issues the ZATCA SDK's sample certificate as the production CSID, whatever CSR it gets: sign sandbox EGSs with the SDK's sample key (Data/Certificates/ec-secp256k1-priv-key.pem), e.g. Zatca.make({ signer: Signer.layerSandbox(sdkKeyPem) }), then create and onboard a new EGS"
+            }
+            : i
+        ),
+        ...report.warnings
+      ])
+      : report
+
   const check: Handle["check"] = Effect.fn("Egs.check")(function*(signed, options) {
     const current = yield* record
     const stages: ReadonlyArray<Stage> = [
@@ -491,7 +508,8 @@ export const handle = (id: string): Handle => {
         ...(options?.previousHash === undefined ? {} : { previousHash: options.previousHash })
       })
     ]
-    const report = yield* validate(signed.xml, { extraStages: stages })
+    const validated = yield* validate(signed.xml, { extraStages: stages })
+    const report = current.env === "sandbox" ? withSandboxHint(validated) : validated
     if (signed.egsId === id) return report
     return reportOf([
       ...report.errors,

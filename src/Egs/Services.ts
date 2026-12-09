@@ -5,7 +5,7 @@
  * (to avoid import cycles); this file joins them once.
  */
 import { Layer } from "effect"
-import { layerLocal } from "../Crypto/LocalSigner.js"
+import { layerLocal, layerSandbox } from "../Crypto/LocalSigner.js"
 import { EgsStore as EgsStoreTag } from "../EgsStore.js"
 import type { Interface as EgsStoreInterface, ListFilter as EgsStoreListFilter } from "../EgsStore.js"
 import * as Stores from "../EgsStore/index.js"
@@ -69,6 +69,11 @@ export declare namespace EgsStore {
 export const Signer = Object.assign(SignerTag, {
   /** In-process signer; the PEM lives in the EGS record. */
   layerLocal,
+  /**
+   * Sandbox only: every new EGS gets the ZATCA SDK's sample key, the only key that matches the
+   * certificate the sandbox issues. Pass `Data/Certificates/ec-secp256k1-priv-key.pem` from the SDK.
+   */
+  layerSandbox,
   /** A layer for your own `Signer` implementation (KMS, HSM, remote signer). */
   make: (implementation: SignerInterface): Layer.Layer<SignerTag> => Layer.succeed(SignerTag, SignerTag.of(implementation))
 })

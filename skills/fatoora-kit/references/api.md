@@ -12,6 +12,7 @@ Source of truth: `node_modules/fatoora-kit/src/` (types and TSDoc). All Effect f
 | `ZatcaEnv.Sandbox / Simulation / Production` | Layers. `ZatcaEnv.make({ name, baseUrl? })`, `ZatcaEnv.layerConfig` (`ZATCA_ENV`, optional `ZATCA_BASE_URL`) |
 | `Fatoora.layer` / `Fatoora.layerWith({ timeout?, retry?: { times, schedule? } })` | The HTTP client for the 6 endpoints. Retry applies to invoice endpoints only, never to CSID calls (OTP is single use) |
 | `Fatoora.make(impl)`, `Signer.make(impl)` | Layers from your own implementation |
+| `Signer.layerSandbox(sdkKeyPem)` | Sandbox only (fails `CryptoError` elsewhere): every EGS gets the SDK sample key, matching the canned sandbox production certificate. Promise: `signer: { sandboxKey: pem }` |
 
 ## `Egs`
 

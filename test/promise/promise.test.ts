@@ -336,3 +336,13 @@ describe("callback stores and the ICV/PIH chain", () => {
     expect(base.rows.get("egs-1")!.chain).toEqual(raced)
   })
 })
+
+describe("sandbox signer", () => {
+  it("signer: { sandboxKey } makes EGS keys from the SDK key, and create refuses it outside the sandbox", async () => {
+    const { SDK_KEY } = await import("../crypto/samples.js")
+    await using sandbox = await Zatca.create({ env: "sandbox", signer: { sandboxKey: SDK_KEY() } })
+    const egs = await sandbox.egs.make(egsInput("egs-sbx"))
+    expect(egs.id).toBe("egs-sbx")
+    await expect(Zatca.create({ env: "simulation", signer: { sandboxKey: SDK_KEY() } })).rejects.toThrow(/sandbox only/)
+  })
+})

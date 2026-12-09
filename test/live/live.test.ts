@@ -11,32 +11,16 @@
  * gw-fatoora.zatca.gov.sa (not reachable from every network, e.g. through Cloudflare WARP).
  */
 import { assert, describe, it } from "@effect/vitest"
-import { Effect, Layer, Schedule, Schema } from "effect"
+import { Effect, Schedule, Schema } from "effect"
 import { Egs, Invoice, Signer, Zatca, ZatcaEnv } from "../../src/index.js"
-import * as Keys from "../../src/Crypto/Keys.js"
-import { layerLocal } from "../../src/Crypto/LocalSigner.js"
 import { SDK_KEY } from "../crypto/samples.js"
 import { branch, buyer, device, seller as sandboxSeller } from "../e2e/helpers.js"
 
 const envName = process.env.ZATCA_ENV ?? "sandbox"
 if (envName !== "sandbox" && envName !== "simulation") throw new Error(`ZATCA_ENV must be sandbox or simulation, got ${envName}`)
 const env = envName === "simulation" ? ZatcaEnv.Simulation : ZatcaEnv.Sandbox
-/**
- * The sandbox answers the production CSID call with the SDK's sample certificate whatever CSR it gets, so only
- * the SDK's sample key can sign invoices that verify there. This signer hands that key to the sandbox EGS.
- */
-const sandboxSigner = Layer.effect(
-  Signer,
-  Effect.gen(function*() {
-    const local = yield* Signer
-    const scalar = yield* Keys.parsePem(SDK_KEY())
-    return Signer.of({
-      ...local,
-      generate: () => Effect.succeed({ key: Keys.localRef(scalar), publicKey: Keys.publicKey(scalar) })
-    })
-  })
-).pipe(Layer.provide(layerLocal))
-const zatca = envName === "simulation" ? Zatca.layer : Zatca.make({ signer: sandboxSigner })
+// The sandbox issues the SDK sample certificate as the production CSID: sign with the SDK sample key there.
+const zatca = envName === "simulation" ? Zatca.layer : Zatca.make({ signer: Signer.layerSandbox(SDK_KEY()) })
 
 const seller = envName === "simulation"
   ? Schema.decodeUnknownSync(Schema.fromJsonString(Invoice.Seller))(process.env.ZATCA_SELLER ?? "")

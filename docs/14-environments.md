@@ -33,36 +33,22 @@ The sandbox is a stand-in for ZATCA, not a copy of it. A full run with fatoora-k
 | OTP | Any value was accepted: `123345`, `000000` and `987654` all got a compliance CSID | Use the one from the Integration Sandbox page anyway: ZATCA can turn the check on at any time |
 | Compliance CSID | A real test certificate for **your** key | Nothing |
 | Compliance checks | The burst of compliance invoices can get `429` (`FatooraUnavailable`) | Call `onboard` again: it resumes where it stopped |
-| Production CSID | Always the **SDK's sample certificate** ("Maximum Speed Tech Supply LTD"), whatever CSR you sent | Sign with the SDK's sample key, below. Otherwise every invoice fails the local check: "The ECDSA signature does not verify with the embedded certificate's public key" |
+| Production CSID | Always the **SDK's sample certificate** ("Maximum Speed Tech Supply LTD"), whatever CSR you sent | Sign with the SDK's sample key: `Signer.layerSandbox`, below. Otherwise every invoice fails the local check: "The ECDSA signature does not verify with the embedded certificate's public key" |
 | Reporting, clearance | Real answers: `REPORTED` and `CLEARED`, HTTP 200 | Nothing |
 
 ### Sign with the SDK's sample key in the sandbox
 
-The key is `Data/Certificates/ec-secp256k1-priv-key.pem` in the [ZATCA SDK download](https://sandbox.zatca.gov.sa/downloadSDK). Give it to the sandbox EGS through a `Signer` whose `generate` returns that key:
+The key is `Data/Certificates/ec-secp256k1-priv-key.pem` in the [ZATCA SDK download](https://sandbox.zatca.gov.sa/downloadSDK). Give it to sandbox EGSs with `Signer.layerSandbox`. If you forget, `egs.check` and `egs.submit` say so in the `signatureValue` issue's `fix`.
 
 ```ts
-import { Effect, Layer } from "effect"
 import { readFileSync } from "node:fs"
 import { Signer, Zatca } from "fatoora-kit"
-import { Keys } from "fatoora-kit/advanced"
 
-const sdkKeyPem = readFileSync("./ec-secp256k1-priv-key.pem", "utf8")
-
-const sandboxSigner = Layer.effect(
-  Signer,
-  Effect.gen(function*() {
-    const local = yield* Signer
-    const scalar = yield* Keys.parsePem(sdkKeyPem)
-    return Signer.of({
-      ...local,
-      generate: () => Effect.succeed({ key: Keys.localRef(scalar), publicKey: Keys.publicKey(scalar) })
-    })
-  })
-).pipe(Layer.provide(Signer.layerLocal))
-
-// Sandbox only: never use this key, or this signer, in simulation or production.
-export const sandboxLayer = Zatca.make({ signer: sandboxSigner })
+// Sandbox only: it fails with CryptoError unless ZatcaEnv is the sandbox.
+export const sandboxLayer = Zatca.make({ signer: Signer.layerSandbox(readFileSync("./ec-secp256k1-priv-key.pem", "utf8")) })
 ```
+
+With Promises: `Zatca.create({ env: "sandbox", signer: { sandboxKey: readFileSync("./ec-secp256k1-priv-key.pem", "utf8") } })`.
 
 Provide `sandboxLayer` with `ZatcaEnv.Sandbox`. For unit tests you don't need any of this: the fake ZATCA in [Testing](10-testing.md) has no such quirks and needs no network.
 
