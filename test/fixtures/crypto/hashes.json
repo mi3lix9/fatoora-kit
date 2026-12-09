@@ -1,0 +1,21 @@
+{
+  "Simplified/Credit/Simplified_Credit_Note.xml": "2kBYLvmDlvKUxK/0ma+P8jFkKoiPh5VKBWjXERwUfxk=",
+  "Simplified/Debit/Simplified_Debit_Note.xml": "dfjtLDke0UXB4HBHzHKazFkI7X4v9xuC0IqhSEo1q4s=",
+  "Simplified/Invoice/Nominal supply invoice.xml": "HAQHJtkf26inGt3FSEH+a9nsfwym2+E+USHMQsQ7LRQ=",
+  "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml": "mEAt3zjZkWFMybqAd13/fzD9trjTH7IN/7fwCaY6x1w=",
+  "Simplified/Invoice/Simplified_Invoice.xml": "z5F9qsS6oWyDhehD8u8S0DaxV+2CUiUz9Y+UsR61JgQ=",
+  "Standard/Credit/Standard_Credit_Note.xml": "5Xlh01O838SAab0AS6EGBMdBKI0ySC0ORnrCmnU1Zyc=",
+  "Standard/Debit/Standard_Debit_Note.xml": "111hQXj+6NtfV62H0ITiDNgOJvcatTi3l41yDEE04F8=",
+  "Standard/Invoice/Advance Payment adjustments with foreign currency invoice.xml": "X8bJTYWHeDvj5LT5+3IYa+ZM1RsMCbb+jdiuJaLPtfI=",
+  "Standard/Invoice/Advance Payment adjustments with rate change scenarios.xml": "rTzrcdCxsy2AKggmE/GF/74nam3nWfyoKVAjw4i15DM=",
+  "Standard/Invoice/Advance Payment adjustments.xml": "HQjeJXzWRxy31s/6+c2/TnuhfJan+qs/crD+3KY7Ags=",
+  "Standard/Invoice/Exempt Tax Invoice.xml": "gWq83vY3XHm+IjotFLytOfFkICnSw7DQVh/HqPXO32c=",
+  "Standard/Invoice/Export invoice.xml": "XfSK7Mlkrfa7AxO0FGs239XaChGQEAEtA0yqbjWoXzo=",
+  "Standard/Invoice/Out of Scope Standard Tax Invoice.xml": "fip622GtqjPUX0MbZFLRnB2A1vm6dkreGppW7z/fz2M=",
+  "Standard/Invoice/Self-billing invoice.xml": "B1KniPzxb1Jzv9P8Gb1h2PWSmyGdcfQorHw6RdOjVrY=",
+  "Standard/Invoice/Standard Invoice with Document Level Charge.xml": "20+7kdZgFAtIBs6vlOThRd/i8EXnKFO6pNfl+4o/dzk=",
+  "Standard/Invoice/Standard Invoice with Payable Rounding Adjustment.xml": "zKThBQhq2W1tg4aF5W9eVrdDGdbDLsttg+PdYwWcDBk=",
+  "Standard/Invoice/Standard_Invoice.xml": "V4U5qlZ3yXQ/Si1AC/R8SLc3F+iNy27wdVe8IWRqFAQ=",
+  "Standard/Invoice/Summary Invoice.xml": "J5VXfDOuhTmOt62zD7Cd2NXrGaBSFYDF8vTVksI6Ne8=",
+  "Standard/Invoice/Third party billing.xml": "6MdujX85cX43ZUaFJMxJOodQXxMG+zzdWmNTqsK4lR0="
+}
