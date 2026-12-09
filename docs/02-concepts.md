@@ -26,7 +26,7 @@ An EGS (e-invoicing generation solution) is one signing unit: a POS terminal, a 
 | `device` | `solution`, `model`, `serial`: written into the CSR as `1-<solution>\|2-<model>\|3-<serial>` |
 | `branch` | `name` (CSR organizational unit) and `industry` (business category) |
 | `issues` | `["simplified"]`, `["standard"]` or both. Fixes what the certificate may sign |
-| key | A secp256k1 key, held by the [store](storage.md) or by a KMS ([Signer](storage.md#signer-local-keys-vs-kmshsm)) |
+| key | A secp256k1 key, held by the [store](08-storage.md) or by a KMS ([Signer](08-storage.md#signer-local-keys-vs-kmshsm)) |
 | chain | The last signed invoice: `{ icv, hash }` |
 
 A handle only holds the id. Every method reads fresh state from the `EgsStore`, so handles never go stale and work across processes.
@@ -46,7 +46,7 @@ A CSID is an X.509 certificate from ZATCA plus an API secret.
 | Compliance (CCSID) | Sending ZATCA's sample invoices | CSR + OTP |
 | Production (PCSID) | Real signing, reporting, clearance | Passing the compliance checks |
 
-The OTP is single use. `egs.onboard` keeps the compliance CSID after the first call, so a retry never burns another OTP. See [Onboarding](onboarding.md).
+The OTP is single use. `egs.onboard` keeps the compliance CSID after the first call, so a retry never burns another OTP. See [Onboarding](03-onboarding.md).
 
 ## ⛓️ The PIH hash chain and ICV counter
 
@@ -70,7 +70,7 @@ const chain = Effect.gen(function* () {
 })
 ```
 
-`egs.sign` takes the next ICV and PIH inside `EgsStore.advance`, which the store must serialize per device. Concurrent signs never share an ICV. If the store breaks that rule, [`conformance`](storage.md#prove-your-store-with-the-conformance-test) catches it.
+`egs.sign` takes the next ICV and PIH inside `EgsStore.advance`, which the store must serialize per device. Concurrent signs never share an ICV. If the store breaks that rule, [`conformance`](08-storage.md#prove-your-store-with-the-conformance-test) catches it.
 
 Do not sign an invoice and throw it away: it already advanced the chain.
 
@@ -84,7 +84,7 @@ Do not sign an invoice and throw it away: it already advanced the chain.
 | Legal document | The cleared XML (`submitted.clearedXml`) | Your signed XML |
 | Buyer | Required, with `supplyDate` | Optional |
 | Flags | `thirdParty`, `nominal`, `export`, `summary`, `selfBilled` | `thirdParty`, `nominal`, `summary` |
-| When ZATCA is down | `FatooraUnavailable`: do not hand it over | Queue in the [Outbox](submitting.md#outbox) |
+| When ZATCA is down | `FatooraUnavailable`: do not hand it over | Queue in the [Outbox](05-submitting.md#outbox) |
 
 ## 🌍 Environments
 
@@ -112,4 +112,4 @@ Rules worth knowing:
 - `ZatcaEnv` is read when the `Zatca` layer is built. To talk to another environment, build another layer.
 - The certificate template in the CSR follows the environment, so a sandbox EGS can never become a production one.
 
-Next: [Onboarding](onboarding.md), [Invoices](invoices.md), [Submitting](submitting.md)
+Next: [Onboarding](03-onboarding.md), [Invoices](04-invoices.md), [Submitting](05-submitting.md)

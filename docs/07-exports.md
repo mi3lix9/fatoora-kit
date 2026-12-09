@@ -144,4 +144,4 @@ export const verify = Effect.gen(function* () {
 
 `Pdf.extract` also reads ZATCA's own sample PDFs. Output is deterministic for the same input.
 
-Next: [Storage](storage.md), [Validation](validation.md), [Errors](errors.md)
+Next: [Storage](08-storage.md), [Validation](06-validation.md), [Errors](11-errors.md)

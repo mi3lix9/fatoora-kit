@@ -55,7 +55,7 @@ Generate it right before `onboard`. It expires and works once.
 
 The `issues` flags are fixed by the certificate. To issue another kind later, make and onboard another EGS.
 
-To inspect a CSR yourself, see `Csr.make` in [Advanced](advanced.md).
+To inspect a CSR yourself, see `Csr.make` in [Advanced](12-advanced.md).
 
 ## 🔁 Resume after a failure
 
@@ -80,7 +80,7 @@ export const startOver = Effect.gen(function* () {
 
 A sample ZATCA says it already holds (HTTP 406, "Submitted before") counts as done.
 
-If a sample is rejected, you get `InvoiceRejected` with the rule codes in `errors`. See [Errors](errors.md).
+If a sample is rejected, you get `InvoiceRejected` with the rule codes in `errors`. See [Errors](11-errors.md).
 
 ## 🔎 Check status
 
@@ -132,4 +132,4 @@ After the certificate expires, `egs.sign` fails with `EgsNotReady` and the `fix`
 | `EgsNotReady` | EGS belongs to another environment | Use the matching `ZatcaEnv` layer |
 | `InvalidInput` from `Egs.make` | Bad VAT number, empty id, duplicate id | Read `issues`; use `Egs.load` for an existing id |
 
-Next: [Invoices](invoices.md), [Submitting](submitting.md), [Errors](errors.md)
+Next: [Invoices](04-invoices.md), [Submitting](05-submitting.md), [Errors](11-errors.md)

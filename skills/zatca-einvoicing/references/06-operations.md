@@ -1,6 +1,6 @@
 # Operations: storage, keys, outbox, renewal, monitoring, testing
 
-Sources: `docs/storage.md`, `docs/submitting.md`, `docs/onboarding.md`, `docs/testing.md`, `docs/promise-api.md`, `skills/fatoora-kit-adapters/{SKILL.md,references/custom-store.md,references/signer-kms.md}`, `src/Egs/Handle.ts`; ZATCA side from `.agents/skills/zatca-fatoora/references/xml-standard/api-onboarding.md` (chain-state persistence, SSL handling), `.agents/skills/zatca-fatoora/references/operations/announcements/digest-breaking-changes-and-api.md`, `internal/zatca/official/pdf/{E-Invoicing-Implementation-Resolution-en-2023-05-19.txt,Fatoora-Portal-User-Manual-en.txt,Security-Features-Implementation-Standards-v1.2-2023-05-19.txt}`; forum `clearance/9462`, `portal/9585` (`internal/zatca/forum/`).
+Sources: `docs/08-storage.md`, `docs/05-submitting.md`, `docs/03-onboarding.md`, `docs/10-testing.md`, `docs/09-promise-api.md`, `skills/fatoora-kit-adapters/{SKILL.md,references/custom-store.md,references/signer-kms.md}`, `src/Egs/Handle.ts`; ZATCA side from `.agents/skills/zatca-fatoora/references/xml-standard/api-onboarding.md` (chain-state persistence, SSL handling), `.agents/skills/zatca-fatoora/references/operations/announcements/digest-breaking-changes-and-api.md`, `internal/zatca/official/pdf/{E-Invoicing-Implementation-Resolution-en-2023-05-19.txt,Fatoora-Portal-User-Manual-en.txt,Security-Features-Implementation-Standards-v1.2-2023-05-19.txt}`; forum `clearance/9462`, `portal/9585` (`internal/zatca/forum/`).
 
 ## Contents
 

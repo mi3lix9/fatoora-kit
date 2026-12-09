@@ -1,6 +1,6 @@
 # Onboard, sign, submit, export with fatoora-kit
 
-Sources: `docs/onboarding.md`, `docs/submitting.md`, `docs/exports.md`, `docs/promise-api.md`, `docs/concepts.md`, `skills/fatoora-kit/{SKILL.md,references/api.md,references/recipes.md}`, `src/Egs/Handle.ts`, `src/Fatoora/Layer.ts`, `src/ZatcaEnv.ts`; ZATCA flow from `internal/zatca/official/pdf/E-Invoicing-Detailed-Technical-Guideline-en.txt` (4.3) and `.agents/skills/zatca-fatoora/references/xml-standard/api-onboarding.md`.
+Sources: `docs/03-onboarding.md`, `docs/05-submitting.md`, `docs/07-exports.md`, `docs/09-promise-api.md`, `docs/02-concepts.md`, `skills/fatoora-kit/{SKILL.md,references/api.md,references/recipes.md}`, `src/Egs/Handle.ts`, `src/Fatoora/Layer.ts`, `src/ZatcaEnv.ts`; ZATCA flow from `internal/zatca/official/pdf/E-Invoicing-Detailed-Technical-Guideline-en.txt` (4.3) and `.agents/skills/zatca-fatoora/references/xml-standard/api-onboarding.md`.
 
 All samples import from `fatoora-kit`, `fatoora-kit/promise`, `/pdf`, `/testing`, `/advanced`. API signatures: skill `fatoora-kit` (`references/api.md`).
 

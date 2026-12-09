@@ -224,11 +224,11 @@ const kmsSigner = Signer.make({
 export const layer = Zatca.make({ signer: kmsSigner })
 ```
 
-Your KMS must support secp256k1 (ECDSA_SHA_256) and return DER. The key never reaches the store: the record holds only `{ _tag: "Ref", ref }`. In the Promise API pass `signer: { generate, publicKey, sign }` (see [Promise API](promise-api.md#kmshsm-signer)).
+Your KMS must support secp256k1 (ECDSA_SHA_256) and return DER. The key never reaches the store: the record holds only `{ _tag: "Ref", ref }`. In the Promise API pass `signer: { generate, publicKey, sign }` (see [Promise API](09-promise-api.md#kmshsm-signer)).
 
 ## 🌐 Swap the HttpClient and the Fatoora layer
 
-The default `HttpClient` is `fetch` with `redirect: "manual"`. FATOORA answers a clearance call with a 303 when clearance is off, and the library needs to see it for the [fallback](submitting.md#clearance-off-fallback).
+The default `HttpClient` is `fetch` with `redirect: "manual"`. FATOORA answers a clearance call with a 303 when clearance is off, and the library needs to see it for the [fallback](05-submitting.md#clearance-off-fallback).
 
 Wrap `fetch` (logging, proxy, tracing):
 
@@ -274,4 +274,4 @@ export const unused = Effect.void
 
 Promise API: `Zatca.create({ fetch })` swaps the `fetch`, `Zatca.create({ fatoora })` takes a layer such as `ZatcaTest.fatoora()`.
 
-Next: [Promise API](promise-api.md), [Testing](testing.md), [Advanced](advanced.md)
+Next: [Promise API](09-promise-api.md), [Testing](10-testing.md), [Advanced](12-advanced.md)

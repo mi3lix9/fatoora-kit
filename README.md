@@ -12,7 +12,7 @@ Onboard devices, build and sign invoices, validate them like ZATCA does, submit 
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)](https://www.typescriptlang.org)
 [![Effect](https://img.shields.io/badge/built%20on-Effect%20v4-black)](https://effect.website)
 
-[📚 Docs](docs/README.md) · [🚀 Getting started](docs/getting-started.md) · [🤖 Agent skills](#-agent-skills) · [🤝 Contributing](CONTRIBUTING.md)
+[📚 Docs](docs/README.md) · [🚀 Getting started](docs/01-getting-started.md) · [🤖 Agent skills](#-agent-skills) · [🤝 Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -137,24 +137,24 @@ flowchart LR
 | 🌐 `Fatoora` | fetch-based client | custom retry policy, proxy, recorder, or the test fake |
 | 📮 `Outbox` | none | file or SQL: invoices queued during an outage survive restarts |
 
-Your own store has to pass the same `conformance` suite as the built-in ones. See [Storage and adapters](docs/storage.md).
+Your own store has to pass the same `conformance` suite as the built-in ones. See [Storage and adapters](docs/08-storage.md).
 
 ## 📚 Documentation
 
 | | |
 |---|---|
-| 🚀 [Getting started](docs/getting-started.md) | Install, onboard a sandbox device, send your first invoice |
-| 🧠 [Concepts](docs/concepts.md) | EGS, CSIDs, the hash chain, reporting vs clearance, environments |
-| 🪪 [Onboarding](docs/onboarding.md) | OTP, compliance checks, production CSID, renewal |
-| 🧾 [Invoices](docs/invoices.md) | Lines, VAT categories, allowances, prepayments, credit and debit notes |
-| 📤 [Submitting](docs/submitting.md) | Report, clear, warnings, retries, the outbox |
-| ✅ [Validation](docs/validation.md) | Pre-submit checks, issue codes, fix hints |
-| 🖨️ [Exports](docs/exports.md) | XML, QR, PDF/A-3 invoices and receipts |
-| 🔌 [Storage and adapters](docs/storage.md) | Stores, signers, HTTP, dependency injection |
-| ⏳ [Promise API](docs/promise-api.md) | Using fatoora-kit without Effect |
-| 🧪 [Testing](docs/testing.md) | The fake FATOORA |
-| 🚨 [Errors](docs/errors.md) | Every error, and what to do about it |
-| 🛠️ [Advanced](docs/advanced.md) | Hashing, signing, QR and CSR by hand |
+| 🚀 [Getting started](docs/01-getting-started.md) | Install, onboard a sandbox device, send your first invoice |
+| 🧠 [Concepts](docs/02-concepts.md) | EGS, CSIDs, the hash chain, reporting vs clearance, environments |
+| 🪪 [Onboarding](docs/03-onboarding.md) | OTP, compliance checks, production CSID, renewal |
+| 🧾 [Invoices](docs/04-invoices.md) | Lines, VAT categories, allowances, prepayments, credit and debit notes |
+| 📤 [Submitting](docs/05-submitting.md) | Report, clear, warnings, retries, the outbox |
+| ✅ [Validation](docs/06-validation.md) | Pre-submit checks, issue codes, fix hints |
+| 🖨️ [Exports](docs/07-exports.md) | XML, QR, PDF/A-3 invoices and receipts |
+| 🔌 [Storage and adapters](docs/08-storage.md) | Stores, signers, HTTP, dependency injection |
+| ⏳ [Promise API](docs/09-promise-api.md) | Using fatoora-kit without Effect |
+| 🧪 [Testing](docs/10-testing.md) | The fake FATOORA |
+| 🚨 [Errors](docs/11-errors.md) | Every error, and what to do about it |
+| 🛠️ [Advanced](docs/12-advanced.md) | Hashing, signing, QR and CSR by hand |
 
 ## 🤖 Agent skills
 

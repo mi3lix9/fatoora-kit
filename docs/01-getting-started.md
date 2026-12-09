@@ -58,7 +58,7 @@ Effect.runPromise(
 
 `ZatcaEnv` is required. Forget it and the program does not compile, so nothing reaches production by accident.
 
-`Zatca.layer` keeps everything in memory. Restart the process and the device is gone. For real use pick a [store](storage.md).
+`Zatca.layer` keeps everything in memory. Restart the process and the device is gone. For real use pick a [store](08-storage.md).
 
 ## 🤝 Your first invoice with Promises
 
@@ -93,7 +93,7 @@ const result = await egs.submit(signed)
 console.log(result.status, signed.qr)
 ```
 
-`await using` disposes the runtime when the scope ends. Without it, call `await zatca.dispose()`. More in the [Promise API](promise-api.md).
+`await using` disposes the runtime when the scope ends. Without it, call `await zatca.dispose()`. More in the [Promise API](09-promise-api.md).
 
 ## ✅ What just happened
 
@@ -120,4 +120,4 @@ export const issue = Effect.gen(function* () {
 })
 ```
 
-Next: [Concepts](concepts.md), [Onboarding](onboarding.md), [Invoices](invoices.md)
+Next: [Concepts](02-concepts.md), [Onboarding](03-onboarding.md), [Invoices](04-invoices.md)

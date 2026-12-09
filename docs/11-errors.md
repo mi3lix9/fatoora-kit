@@ -15,7 +15,7 @@ export const handled = Effect.gen(function* () {
 )
 ```
 
-Every error is a tagged class with a `_tag`. Catch by tag with `Effect.catchTag`, or by `error._tag` on a `ZatcaError` in the [Promise API](promise-api.md#errors-zatcaerror). Errors carry what a person or an agent needs to fix the cause: a rule `code`, a `message`, often a `fix`, the `path` into the input, and whether a retry can help.
+Every error is a tagged class with a `_tag`. Catch by tag with `Effect.catchTag`, or by `error._tag` on a `ZatcaError` in the [Promise API](09-promise-api.md#errors-zatcaerror). Errors carry what a person or an agent needs to fix the cause: a rule `code`, a `message`, often a `fix`, the `path` into the input, and whether a retry can help.
 
 | Tag | Retry? | Where |
 |---|---|---|
@@ -50,7 +50,7 @@ Every error is a tagged class with a `_tag`. Catch by tag with `Effect.catchTag`
 |---|---|
 | Fields | `message`, `report: ValidationReport` |
 | When | `egs.submit` found local errors. **Nothing was sent** |
-| Do | Fix the cause in `report.errors`, build and sign a new invoice. See [Validation](validation.md) |
+| Do | Fix the cause in `report.errors`, build and sign a new invoice. See [Validation](06-validation.md) |
 
 ## `XmlError`
 
@@ -90,7 +90,7 @@ Every error is a tagged class with a `_tag`. Catch by tag with `Effect.catchTag`
 |---|---|
 | Fields | `message`, `status?`, `retryable: true`, `cause?` |
 | When | Outage, timeout, network failure, HTTP 408, 429, 5xx, and the gateway's intermittent 404 envelope |
-| Do | Retry later with the **same** XML. Simplified invoices: provide an [Outbox](submitting.md#outbox). Standard invoices: do not hand the buyer the invoice before it is cleared. If a 404 never goes away, check `baseUrl` |
+| Do | Retry later with the **same** XML. Simplified invoices: provide an [Outbox](05-submitting.md#outbox). Standard invoices: do not hand the buyer the invoice before it is cleared. If a 404 never goes away, check `baseUrl` |
 
 ## `UnexpectedResponse`
 
@@ -151,7 +151,7 @@ Every error is a tagged class with a `_tag`. Catch by tag with `Effect.catchTag`
 |---|---|
 | Fields | `step`, `message` |
 | When | Your store broke the contract. `step` names what broke |
-| Do | Fix the store. See [Storage](storage.md#prove-your-store-with-the-conformance-test). The Promise API throws `ZatcaError` with this `_tag` |
+| Do | Fix the store. See [Storage](08-storage.md#prove-your-store-with-the-conformance-test). The Promise API throws `ZatcaError` with this `_tag` |
 
 ## 🧩 Supporting types
 
@@ -166,4 +166,4 @@ Every error is a tagged class with a `_tag`. Catch by tag with `Effect.catchTag`
 
 `ZatcaError._tag` can also be `Defect` (a bug or an unexpected throw) and `ConformanceError`. `retryable` is `true` only for `FatooraUnavailable`.
 
-Next: [Advanced](advanced.md), [Submitting](submitting.md), [Validation](validation.md)
+Next: [Advanced](12-advanced.md), [Submitting](05-submitting.md), [Validation](06-validation.md)

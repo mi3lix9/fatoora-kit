@@ -171,4 +171,4 @@ export const run = Validation.validate(xml, { extraStages: [noPlaceholders] })
 
 Every `BR-KSA-*` error carries a `fix`. When ZATCA rejects what the local checks missed, the `SERVER` issues come back in `InvoiceRejected.errors`.
 
-Next: [Exports](exports.md), [Errors](errors.md), [Advanced](advanced.md)
+Next: [Exports](07-exports.md), [Errors](11-errors.md), [Advanced](12-advanced.md)

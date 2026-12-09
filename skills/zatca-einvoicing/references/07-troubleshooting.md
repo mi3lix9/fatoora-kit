@@ -1,6 +1,6 @@
 # Troubleshooting index
 
-Sources: forum archive `internal/zatca/forum/` (index `errors-index.md`; threads cited by number, e.g. "forum 668" = `clearance/668-certificate-permissions.md`; ZATCA staff replies are those marked admin/moderator), `skills/fatoora-kit-troubleshooting/{SKILL.md,references/codes.md,references/http-and-onboarding.md}`, `docs/errors.md`, `src/Fatoora/Layer.ts`, `.agents/skills/zatca-fatoora/references/{xml-standard/business-rules.md,operations/changelog.md}`; official docs `internal/zatca/official/pdf/`. Public forum: https://zatca1.discourse.group/ (thread URLs are `https://zatca1.discourse.group/t/<slug>/<id>`).
+Sources: forum archive `internal/zatca/forum/` (index `errors-index.md`; threads cited by number, e.g. "forum 668" = `clearance/668-certificate-permissions.md`; ZATCA staff replies are those marked admin/moderator), `skills/fatoora-kit-troubleshooting/{SKILL.md,references/codes.md,references/http-and-onboarding.md}`, `docs/11-errors.md`, `src/Fatoora/Layer.ts`, `.agents/skills/zatca-fatoora/references/{xml-standard/business-rules.md,operations/changelog.md}`; official docs `internal/zatca/official/pdf/`. Public forum: https://zatca1.discourse.group/ (thread URLs are `https://zatca1.discourse.group/t/<slug>/<id>`).
 
 No keys, certificates, tokens or real taxpayer data are reproduced here; never paste yours into forums or tickets either.
 

@@ -30,7 +30,7 @@ export const inspect = Effect.gen(function* () {
 | [`PreSubmit`](#presubmit) | Validate any invoice XML |
 | [`Validation`](#validation) | XSD, EN 16931 and KSA validation |
 
-PDF has its own entry: `fatoora-kit/pdf` ([Exports](exports.md#pdfa-3b)).
+PDF has its own entry: `fatoora-kit/pdf` ([Exports](07-exports.md#pdfa-3b)).
 
 ## Xml
 
@@ -89,7 +89,7 @@ export const sign = Effect.gen(function* () {
 
 ## Qr
 
-See [Exports](exports.md#qr): `Qr.encode`, `Qr.decode`, `Qr.fromSignedXml`, `Qr.verify`, `Qr.embeddedQr`, `Qr.svg`, `Qr.png`, and the `Qr.Tags` type.
+See [Exports](07-exports.md#qr): `Qr.encode`, `Qr.decode`, `Qr.fromSignedXml`, `Qr.verify`, `Qr.embeddedQr`, `Qr.svg`, `Qr.png`, and the `Qr.Tags` type.
 
 ## Csr
 
@@ -157,11 +157,11 @@ The stages `egs.check` adds to the XML rules. Each is a `Stage` with a `name` an
 
 ## PreSubmit
 
-`PreSubmit.validate(xml, { extraStages?, previousHash? })`, `PreSubmit.reportOf(issues)` and `PreSubmit.defaultStages`. See [Validation](validation.md#validate-any-xml-without-an-egs).
+`PreSubmit.validate(xml, { extraStages?, previousHash? })`, `PreSubmit.reportOf(issues)` and `PreSubmit.defaultStages`. See [Validation](06-validation.md#validate-any-xml-without-an-egs).
 
 ## Validation
 
-`Validation.validate(xml, { stages?, extraStages? })` and `Validation.validateSync`. Stages `XSD`, `EN`, `KSA` are built in. See [Validation](validation.md#custom-stages).
+`Validation.validate(xml, { stages?, extraStages? })` and `Validation.validateSync`. Stages `XSD`, `EN`, `KSA` are built in. See [Validation](06-validation.md#custom-stages).
 
 ## 🧱 Build a signed invoice by hand
 
@@ -188,4 +188,4 @@ export const byHand = Effect.gen(function* () {
 
 Doing this yourself skips the store's lock. Two processes can then issue the same ICV. Prefer `egs.sign`.
 
-Next: [Errors](errors.md), [Storage](storage.md), back to the [index](README.md)
+Next: [Errors](11-errors.md), [Storage](08-storage.md), back to the [index](README.md)

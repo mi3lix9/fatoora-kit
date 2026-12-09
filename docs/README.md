@@ -10,7 +10,7 @@ import { Egs, Invoice, Zatca, ZatcaEnv } from "fatoora-kit"
 
 declare const seller: Invoice.Seller
 declare const device: Egs.Device
-declare const branch: { readonly name: string; readonly industry: string }
+declare const branch: Egs.Branch
 
 const program = Effect.gen(function* () {
   const egs = yield* Egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
@@ -28,28 +28,28 @@ program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox))
 
 | Page | What you get |
 |---|---|
-| [Getting started](getting-started.md) | Install, then onboard, sign and submit on the sandbox, with Effect and with Promises |
-| [Concepts](concepts.md) | EGS, CSIDs, the PIH/ICV chain, standard vs simplified, environments |
+| [Getting started](01-getting-started.md) | Install, then onboard, sign and submit on the sandbox, with Effect and with Promises |
+| [Concepts](02-concepts.md) | EGS, CSIDs, the PIH/ICV chain, standard vs simplified, environments |
 
 ## 📘 Guides
 
 | Page | What you get |
 |---|---|
-| [Onboarding](onboarding.md) | OTP, CSR, compliance checks, production CSID, renewal |
-| [Invoices](invoices.md) | The invoice input model: lines, VAT, allowances, prepayments, credit and debit notes, currencies |
-| [Submitting](submitting.md) | Report vs clear, the `Submitted` result, retries, the Outbox, duplicates, clearance-off fallback |
-| [Validation](validation.md) | Local checks before any HTTP call, `ValidationReport`, issue codes and fix hints |
-| [Exports](exports.md) | XML, QR (TLV, SVG, PNG) and PDF/A-3b invoices and receipts |
-| [Storage](storage.md) | Memory, file and SQL stores, your own store, KMS/HSM signers, swapping the HTTP client |
-| [Promise API](promise-api.md) | Using fatoora-kit without Effect; `ZatcaError` |
-| [Testing](testing.md) | `ZatcaTest`: a fake FATOORA with scripted outcomes, no network |
+| [Onboarding](03-onboarding.md) | OTP, CSR, compliance checks, production CSID, renewal |
+| [Invoices](04-invoices.md) | The invoice input model: lines, VAT, allowances, prepayments, credit and debit notes, currencies |
+| [Submitting](05-submitting.md) | Report vs clear, the `Submitted` result, retries, the Outbox, duplicates, clearance-off fallback |
+| [Validation](06-validation.md) | Local checks before any HTTP call, `ValidationReport`, issue codes and fix hints |
+| [Exports](07-exports.md) | XML, QR (TLV, SVG, PNG) and PDF/A-3b invoices and receipts |
+| [Storage](08-storage.md) | Memory, file and SQL stores, your own store, KMS/HSM signers, swapping the HTTP client |
+| [Promise API](09-promise-api.md) | Using fatoora-kit without Effect; `ZatcaError` |
+| [Testing](10-testing.md) | `ZatcaTest`: a fake FATOORA with scripted outcomes, no network |
 
 ## 📚 Reference
 
 | Page | What you get |
 |---|---|
-| [Errors](errors.md) | Every error tag: when it happens, whether to retry, what to do |
-| [Advanced](advanced.md) | Low-level modules from `fatoora-kit/advanced` |
+| [Errors](11-errors.md) | Every error tag: when it happens, whether to retry, what to do |
+| [Advanced](12-advanced.md) | Low-level modules from `fatoora-kit/advanced` |
 
 ## 📦 Entry points
 
@@ -61,4 +61,4 @@ program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox))
 | `fatoora-kit/testing` | `ZatcaTest` (the fake FATOORA) and `conformance` |
 | `fatoora-kit/advanced` | `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Checks`, `PreSubmit`, `Validation` |
 
-Next: [Getting started](getting-started.md)
+Next: [Getting started](01-getting-started.md)

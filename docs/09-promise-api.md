@@ -62,7 +62,7 @@ try {
 | `zatca.outbox.pending()`, `.drain()` | Queue state, `DrainResult` |
 | `zatca.dispose()` | Release the runtime. Idempotent. `await using` calls it |
 
-The `EgsHandle` has `id`, `status()`, `onboard`, `renew`, `sign`, `check`, `report`, `clear`, `submit`. Unlike the Effect handle, `status` is a function. Inputs and results are the same plain objects as in the Effect API. See [Invoices](invoices.md), [Onboarding](onboarding.md) and [Submitting](submitting.md).
+The `EgsHandle` has `id`, `status()`, `onboard`, `renew`, `sign`, `check`, `report`, `clear`, `submit`. Unlike the Effect handle, `status` is a function. Inputs and results are the same plain objects as in the Effect API. See [Invoices](04-invoices.md), [Onboarding](03-onboarding.md) and [Submitting](05-submitting.md).
 
 `Vat` helpers live in the main entry: `import { Vat } from "fatoora-kit"`. They are plain values, no Effect needed.
 
@@ -107,7 +107,7 @@ export const send = async (zatca: Awaited<ReturnType<typeof Zatca.create>>) => {
 | `status` | HTTP status when the error came from FATOORA |
 | `cause` | The original tagged error |
 
-All tags are in [Errors](errors.md).
+All tags are in [Errors](11-errors.md).
 
 ## 📥 Outbox
 
@@ -122,7 +122,7 @@ const waiting = await zatca.outbox.pending() // [{ id, egsId, attempts, status, 
 console.log(result, waiting)
 ```
 
-`drain` reports each item through its own EGS. Semantics are in [Submitting](submitting.md#outbox). `outbox: true` combined with a persistent `store` throws at `Zatca.create`: the chain would remember invoices the outbox forgot.
+`drain` reports each item through its own EGS. Semantics are in [Submitting](05-submitting.md#outbox). `outbox: true` combined with a persistent `store` throws at `Zatca.create`: the chain would remember invoices the outbox forgot.
 
 ## 🗄️ Your own store
 
@@ -135,7 +135,7 @@ declare const myStore: CallbackStore
 await using zatca = await Zatca.create({ env: "production", store: myStore })
 ```
 
-`CallbackStore` is five async functions: `get`, `save`, `list`, `remove`, `advance`. The contract and a full example are in [Storage](storage.md#writing-a-custom-store). Prove it with `await conformance(myStore)`.
+`CallbackStore` is five async functions: `get`, `save`, `list`, `remove`, `advance`. The contract and a full example are in [Storage](08-storage.md#writing-a-custom-store). Prove it with `await conformance(myStore)`.
 
 ## 🔐 KMS/HSM signer
 
@@ -161,4 +161,4 @@ await using zatca = await Zatca.create({
 })
 ```
 
-Next: [Testing](testing.md), [Storage](storage.md), [Errors](errors.md)
+Next: [Testing](10-testing.md), [Storage](08-storage.md), [Errors](11-errors.md)

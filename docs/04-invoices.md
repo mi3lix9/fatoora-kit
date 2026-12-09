@@ -272,4 +272,4 @@ export const show = Effect.sync(() => {
 
 `Invoice.toXml(info)` writes unsigned UBL 2.1. `Invoice.parse(xml)` reads any UBL invoice back into an `Info`.
 
-Next: [Submitting](submitting.md), [Validation](validation.md), [Exports](exports.md)
+Next: [Submitting](05-submitting.md), [Validation](06-validation.md), [Exports](07-exports.md)

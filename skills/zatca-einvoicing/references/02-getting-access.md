@@ -123,7 +123,7 @@ Sandbox facts:
 | Fact | Value | Source |
 |---|---|---|
 | Validity | 1 hour from generation | Portal manuals, forum 245 |
-| Use | Single use (kit: a retried `onboard` reuses the saved compliance CSID and does not burn another OTP) | Kit behaviour, docs/onboarding.md |
+| Use | Single use (kit: a retried `onboard` reuses the saved compliance CSID and does not burn another OTP) | Kit behaviour, docs/03-onboarding.md |
 | Quantity | Up to 100 per request; one per EGS unit | Detailed Technical Guideline 3.3.2.1 |
 | Types | Onboarding OTP and renewal OTP (separate portal tiles) | Portal manuals |
 | Where it goes | `OTP` header of `POST /compliance` and `PATCH /production/csids` | API |
