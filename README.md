@@ -157,6 +157,7 @@ fatoora-kit ships [agent skills](skills/) so coding agents (Claude Code, Cursor,
 
 | Skill | Teaches |
 |---|---|
+| `zatca-einvoicing` | ZATCA end to end with fatoora-kit: Phase 2 rules, getting the OTP and portal access, every API status, invoice rules, operations, real-world errors |
 | `fatoora-kit` | The golden path: onboard, sign, validate, submit, export |
 | `fatoora-kit-adapters` | Plugging in your database, KMS, HTTP client and outbox |
 | `fatoora-kit-troubleshooting` | Reading validation issues and ZATCA rejections, and fixing them |
