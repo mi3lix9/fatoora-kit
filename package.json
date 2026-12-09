@@ -11,6 +11,8 @@
     "arabic-persian-reshaper": "1.0.1",
     "bidi-js": "1.1.0",
     "effect": "4.2.1",
+    "fontoxpath": "^3.34.0",
+    "libxml2-wasm": "^0.7.2",
     "pdf-lib": "1.17.1",
     "qrcode-generator": "2.0.4"
   },

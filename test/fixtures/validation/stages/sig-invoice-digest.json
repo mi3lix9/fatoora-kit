@@ -1,0 +1,53 @@
+{
+ "name": "sig-invoice-digest",
+ "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+ "edits": [
+  {
+   "text": "//ds:Reference[@Id='invoiceSignedData']/ds:DigestValue",
+   "value": "QUJDREVGRyBHSElKSktMTU5PUFFSU1RVVldYWVo="
+  }
+ ],
+ "global": "FAILED",
+ "stages": {
+  "XSD": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "EN": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": [
+    {
+     "code": "BR-KSA-98",
+     "message": "[BR-KSA-98] - The simplified invoice should be submitted within 24 hours of issuing the invoice."
+    }
+   ]
+  },
+  "QR": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "SIGNATURE": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "invoiceSignedDataDigestValue",
+     "message": "wrong invoice hashing"
+    }
+   ],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  }
+ }
+}

@@ -1,0 +1,7337 @@
+{
+ "BR-02@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-02"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-03@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-03"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-04@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-04"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-05@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-05"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-CL-02"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-06@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-06"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-08@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-37"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-09@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-09"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-09"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-13@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-15"
+    ],
+    "warnings": [
+     "BR-13",
+     "BR-CO-13"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-14@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-14",
+     "BR-CO-15"
+    ],
+    "warnings": [
+     "BR-CO-16"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-15@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-15"
+    ],
+    "warnings": [
+     "BR-CO-16"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-16@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-16"
+    ],
+    "warnings": [
+     "BR-CO-10",
+     "BR-CO-13",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-21@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-21"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-22@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-22"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-24@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-24"
+    ],
+    "warnings": [
+     "BR-CO-10",
+     "BR-CO-13",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-51",
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-25@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-25"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-26@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-26"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-31@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-31"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-32@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-32"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-36@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-12"
+    ],
+    "warnings": [
+     "BR-36",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-37@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-37",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-41@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-43@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-43"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-20",
+     "BR-KSA-22"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-45@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-45"
+    ],
+    "warnings": [
+     "BR-CO-17",
+     "BR-S-08",
+     "BR-S-09"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-46@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-46",
+     "BR-CO-14",
+     "BR-CO-15"
+    ],
+    "warnings": [
+     "BR-CO-17",
+     "BR-S-09"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-47@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-47"
+    ],
+    "warnings": [
+     "BR-S-01"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-48@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-48"
+    ],
+    "warnings": [
+     "BR-CO-17",
+     "BR-S-09"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-49@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-49"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-52@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-52"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "SaxonApiException"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-53@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-53"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-54@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-54"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-55@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-55"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-56"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CL-01@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-01"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-05"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CL-03@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-03"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-CL-02"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CL-04@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-04",
+     "BR-CO-15"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-CL-01",
+     "BR-KSA-CL-02"
+    ],
+    "warnings": [
+     "BR-KSA-97"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CL-05@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-05"
+    ],
+    "warnings": [
+     "BR-53"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-EN16931-02"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CL-14@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CL-14"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CL-16@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CL-16"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-16"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CL-18@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-18"
+    ],
+    "warnings": [
+     "BR-S-01"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-18"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-04@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-04"
+    ],
+    "warnings": [
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-10@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-10"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-11@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-11"
+    ],
+    "warnings": [
+     "BR-CO-13"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-12@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-12"
+    ],
+    "warnings": [
+     "BR-CO-13"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-13@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-15"
+    ],
+    "warnings": [
+     "BR-CO-13"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-14@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-14"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-15@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-15"
+    ],
+    "warnings": [
+     "BR-CO-16"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-16@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-16"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-17@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-14",
+     "BR-CO-15"
+    ],
+    "warnings": [
+     "BR-CO-17",
+     "BR-S-09"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CO-18@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-15",
+     "BR-CO-18"
+    ],
+    "warnings": [
+     "BR-S-01"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-08"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-01@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-01",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-02@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-02"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-03",
+     "BR-KSA-EN16931-05"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-05@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-05",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-06@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-06"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-03",
+     "BR-KSA-EN16931-05"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-09@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-10",
+     "BR-DEC-09"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-10@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-11"
+    ],
+    "warnings": [
+     "BR-DEC-10"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-11@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-12"
+    ],
+    "warnings": [
+     "BR-DEC-11"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-12@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-13",
+     "BR-DEC-12"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-13@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-14"
+    ],
+    "warnings": [
+     "BR-DEC-13",
+     "BR-DEC-15"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-14@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-15"
+    ],
+    "warnings": [
+     "BR-DEC-14"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-15@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-13",
+     "BR-DEC-15"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-16@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-16"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-73"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-17@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-17"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-18@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-16",
+     "BR-DEC-18"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-19@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-19",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-20@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-20"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-23@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-23",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-24@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-25@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-03",
+     "BR-KSA-EN16931-05",
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-27@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-27"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-20",
+     "BR-KSA-22"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-DEC-28@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-DEC-28"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-20",
+     "BR-KSA-22",
+     "BR-KSA-EN16931-03",
+     "BR-KSA-EN16931-05",
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-E-01@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-E-01"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-E-05@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-E-05"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-E-06@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-11",
+     "BR-E-06"
+    ],
+    "warnings": [
+     "BR-E-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-E-07@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-12",
+     "BR-E-07"
+    ],
+    "warnings": [
+     "BR-E-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-E-08@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-E-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-E-09@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-14",
+     "BR-CO-15",
+     "BR-E-09"
+    ],
+    "warnings": [
+     "BR-CO-17"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-Z-01@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-Z-01"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-Z-05@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-Z-05"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-Z-06@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-11",
+     "BR-Z-06"
+    ],
+    "warnings": [
+     "BR-Z-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-Z-07@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-12",
+     "BR-Z-07"
+    ],
+    "warnings": [
+     "BR-Z-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-Z-08@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-Z-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-Z-09@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-14",
+     "BR-CO-15",
+     "BR-Z-09"
+    ],
+    "warnings": [
+     "BR-CO-17"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-O-01@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-O-01"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-O-08@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-O-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-O-09@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-14",
+     "BR-CO-15",
+     "BR-O-09"
+    ],
+    "warnings": [
+     "BR-CO-17"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-S-01@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-15",
+     "BR-CO-18"
+    ],
+    "warnings": [
+     "BR-S-01"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-08",
+     "BR-KSA-EN16931-09"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-S-05@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-S-05"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-84"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-S-06@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-S-06"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-84"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-S-07@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-S-07"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-84"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-S-08@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-17",
+     "BR-S-08",
+     "BR-S-09"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-S-09@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-14",
+     "BR-CO-15"
+    ],
+    "warnings": [
+     "BR-CO-17",
+     "BR-S-09"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-S-10@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-S-10"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C1@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C1"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C10@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C10"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C17@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-F-06-C17"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C18@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C18"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C19@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C19"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C2@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C2"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C20@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C20"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C27@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C27"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C30@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C30"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C31@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C31"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C8@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C8"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-C-01@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-C-01"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CL-KSA-14@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-KSA-14"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-CUSTOM-VALIDATION-01@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CUSTOM-VALIDATION-01"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-03@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-03"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-04@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-04"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-05@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-01"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-05"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-06@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-06"
+    ],
+    "warnings": [
+     "BR-KSA-F-06-C40"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-07@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-07"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-08@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-08"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-09@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-09",
+     "BR-KSA-37"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-10@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-10",
+     "BR-KSA-F-06-C23"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-11@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-11"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-12@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-11"
+    ],
+    "warnings": [
+     "BR-O-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-12"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-13@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-12"
+    ],
+    "warnings": [
+     "BR-O-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-13"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-14@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-14"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-15@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-15"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-16@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CL-16"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-16"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-17@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-17"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-18@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-18"
+    ],
+    "warnings": [
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-18"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-19@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-19"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-20@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-20",
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-21@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-21"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-22@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-22",
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-23@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-23"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-24@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-24"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-25@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-S-10"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-49"
+    ],
+    "warnings": [
+     "BR-KSA-25",
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-26@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-CL-03"
+    ],
+    "warnings": [
+     "BR-KSA-26",
+     "BR-KSA-61"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-27@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-27",
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "QRCODE_INVALID"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-28@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-28"
+    ],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-29@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-29",
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-29@1": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-29",
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-30@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-30"
+    ],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-31@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-31"
+    ],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-33@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-33"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-34@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-34"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-35@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-15",
+     "BR-KSA-35"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-36@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-36"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-37@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-37"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-39@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-39"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-40@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-40"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-42@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-42"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-44@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-44"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-49@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-49"
+    ],
+    "warnings": [
+     "BR-KSA-CL-04"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-51@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-51"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-52@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-52"
+    ],
+    "warnings": [
+     "BR-KSA-51"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-53@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-53"
+    ],
+    "warnings": [
+     "BR-KSA-51"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-56@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-56"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-60@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-30"
+    ],
+    "warnings": [
+     "BR-KSA-29",
+     "BR-KSA-60",
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-61@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-61"
+    ]
+   },
+   "PIH": {
+    "result": "FAILED",
+    "errors": [
+     "KSA-13"
+    ],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-63@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-10",
+     "BR-KSA-63",
+     "BR-KSA-F-06-C23"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-66@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-66"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-67@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-67"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-68@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-68"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-69@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-69",
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-70@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-70"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-71@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-71",
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-72@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-72"
+    ],
+    "warnings": [
+     "BR-KSA-71",
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-73@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-73",
+     "BR-KSA-80"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-74@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-74"
+    ],
+    "warnings": [
+     "BR-KSA-80"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-75@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-75",
+     "BR-KSA-80"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-76@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-76",
+     "BR-KSA-79",
+     "BR-KSA-93"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-77@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-77",
+     "BR-KSA-79",
+     "BR-KSA-94"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-78@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-78",
+     "BR-KSA-95"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-79@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-79",
+     "BR-KSA-80"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-80@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-16"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-80"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-81@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-81"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-82@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-82"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-83@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-83"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-84@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-17",
+     "BR-S-09"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-84"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-85@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-85"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-87@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-87"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-88@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-88"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-89@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-89"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-90@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-90"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-92@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-92"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-93@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-79",
+     "BR-KSA-93"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-94@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-79",
+     "BR-KSA-94"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-95@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-79",
+     "BR-KSA-95"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-96@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-79",
+     "BR-KSA-96"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-97@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-97"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-98@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98"
+    ]
+   },
+   "QR": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-99@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-99"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-CL-01@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CL-04",
+     "BR-CO-15"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-CL-01",
+     "BR-KSA-CL-02"
+    ],
+    "warnings": [
+     "BR-KSA-97"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-CL-02@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-CL-02"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-CL-03@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-CL-03"
+    ],
+    "warnings": [
+     "BR-KSA-26",
+     "BR-KSA-61"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-CL-04@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-CL-04"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-CL-06@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-CL-06"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-CL-07@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-79",
+     "BR-KSA-96",
+     "BR-KSA-CL-07"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-DEC-01@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-DEC-01"
+    ],
+    "warnings": [
+     "BR-KSA-EN16931-04"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-DEC-02@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-DEC-02"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-DEC-03@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-DEC-03"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-DEC-04@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-DEC-04"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-DEC-06@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-DEC-06"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-01@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-EN16931-01"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-02@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-53"
+    ]
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-EN16931-02"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-03@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-11"
+    ],
+    "warnings": [
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-03"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-04@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-04"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-05@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-03",
+     "BR-KSA-EN16931-05"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-06@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-EN16931-06"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-07@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-EN16931-07"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-08@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "BR-CO-15"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-08"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-09@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-09"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-11@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-CO-10",
+     "BR-CO-13",
+     "BR-S-08"
+    ]
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-51",
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-12@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-EN16931-12"
+    ],
+    "warnings": [
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-EN16931-12@1": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "SaxonApiException"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-01@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-F-01"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-02@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "FAILED",
+    "errors": [
+     "SaxonApiException"
+    ],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "SaxonApiException"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-04@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-F-04"
+    ],
+    "warnings": [
+     "BR-KSA-EN16931-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-05@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-05"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C11@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C12@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C12"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C13@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C13"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C14@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C14"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C15@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C15"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C16@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C16"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C21@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C21"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C22@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-F-06-C22"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C23@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C23"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C24@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98",
+     "BR-KSA-F-06-C24"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C25@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-10",
+     "BR-KSA-63",
+     "BR-KSA-F-06-C25"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C26@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98",
+     "BR-KSA-F-06-C26"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C28@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-63",
+     "BR-KSA-F-06-C28"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C29@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C29"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C3@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C3"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C32@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-98",
+     "BR-KSA-F-06-C32"
+    ]
+   },
+   "QR": {
+    "result": "FAILED",
+    "errors": [
+     "hashedXml"
+    ],
+    "warnings": []
+   },
+   "SIGNATURE": {
+    "result": "FAILED",
+    "errors": [
+     "invoiceSignedDataDigestValue",
+     "signatureValue"
+    ],
+    "warnings": []
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C33@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C33"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C34@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-11",
+     "BR-KSA-F-06-C34"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C35@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C35"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C36@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-EN16931-11",
+     "BR-KSA-F-06-C36"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C37@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C37"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C38@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C38"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C39@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-79",
+     "BR-KSA-F-06-C39"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C4@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C4"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C40@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "FAILED",
+    "errors": [
+     "BR-KSA-06"
+    ],
+    "warnings": [
+     "BR-KSA-F-06-C40"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C5@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C5"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C6@0": {
+  "global": "FAILED",
+  "stages": {
+   "XSD": {
+    "result": "FAILED",
+    "errors": [
+     "SAXParseException"
+    ],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C6"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C7@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C7"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-06-C9@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-06-C9"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-07@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-07"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-08@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-08"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-09@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-09"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-10@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-10"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-11@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-11"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-12@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-12"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ },
+ "BR-KSA-F-13@0": {
+  "global": "PASSED",
+  "stages": {
+   "XSD": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "EN": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   },
+   "KSA": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": [
+     "BR-KSA-F-13"
+    ]
+   },
+   "PIH": {
+    "result": "PASSED",
+    "errors": [],
+    "warnings": []
+   }
+  }
+ }
+}

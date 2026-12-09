@@ -1,0 +1,227 @@
+[
+ {
+  "name": "untouched-simplified",
+  "id": "untouched-simplified",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [],
+  "note": "control: the signed sample as shipped"
+ },
+ {
+  "name": "pih-wrong",
+  "id": "pih-wrong",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+    "value": "QUJDREVGRyBHSElKSktMTU5PUFFSU1RVVldYWVo="
+   }
+  ],
+  "note": "PIH differs from the PIH in the SDK config (Data/PIH/pih.txt)"
+ },
+ {
+  "name": "pih-missing",
+  "id": "pih-missing",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='PIH']"
+   }
+  ]
+ },
+ {
+  "name": "qr-invalid-base64",
+  "id": "qr-invalid-base64",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='QR']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+    "value": "not-a-qr"
+   }
+  ]
+ },
+ {
+  "name": "qr-missing",
+  "id": "qr-missing",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='QR']"
+   }
+  ]
+ },
+ {
+  "name": "qr-seller-name",
+  "id": "qr-seller-name",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+    "value": "Some Other Seller"
+   }
+  ]
+ },
+ {
+  "name": "qr-vat-number",
+  "id": "qr-vat-number",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+    "value": "399999999900009"
+   }
+  ]
+ },
+ {
+  "name": "qr-timestamp",
+  "id": "qr-timestamp",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:IssueTime",
+    "value": "10:00:00"
+   }
+  ]
+ },
+ {
+  "name": "qr-invoice-total",
+  "id": "qr-invoice-total",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+    "value": "999.99"
+   }
+  ]
+ },
+ {
+  "name": "qr-vat-total",
+  "id": "qr-vat-total",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cbc:TaxAmount",
+    "value": "9.99"
+   }
+  ]
+ },
+ {
+  "name": "qr-invoice-hash",
+  "id": "qr-invoice-hash",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cbc:Name",
+    "value": "Changed item name"
+   }
+  ],
+  "note": "any change to hashed content: QR tag 6 and the signed digest no longer match"
+ },
+ {
+  "name": "sig-signature-value",
+  "id": "sig-signature-value",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//ds:SignatureValue",
+    "value": "MEUCIQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   }
+  ]
+ },
+ {
+  "name": "sig-invoice-digest",
+  "id": "sig-invoice-digest",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//ds:Reference[@Id='invoiceSignedData']/ds:DigestValue",
+    "value": "QUJDREVGRyBHSElKSktMTU5PUFFSU1RVVldYWVo="
+   }
+  ]
+ },
+ {
+  "name": "sig-signed-properties-digest",
+  "id": "sig-signed-properties-digest",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//ds:Reference[@URI='#xadesSignedProperties']/ds:DigestValue",
+    "value": "QUJDREVGRyBHSElKSktMTU5PUFFSU1RVVldYWVo="
+   }
+  ]
+ },
+ {
+  "name": "sig-cert-digest",
+  "id": "sig-cert-digest",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//xades:CertDigest/ds:DigestValue",
+    "value": "QUJDREVGRyBHSElKSktMTU5PUFFSU1RVVldYWVo="
+   }
+  ]
+ },
+ {
+  "name": "sig-issuer-name",
+  "id": "sig-issuer-name",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//ds:X509IssuerName",
+    "value": "CN=OTHER-CA, DC=example"
+   }
+  ]
+ },
+ {
+  "name": "sig-serial-number",
+  "id": "sig-serial-number",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//ds:X509SerialNumber",
+    "value": "123"
+   }
+  ]
+ },
+ {
+  "name": "sig-certificate-corrupted",
+  "id": "sig-certificate-corrupted",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//ds:X509Certificate",
+    "value": "MIID3jCCA4SgAwIBAgITEQAAOAPF90Ajs/xcXwABAAA4AzAKBggqhkjOPQQDAjBiMRUwEwYKCZImiZPyLGQBGRYFbG9jYWwxEzARBgoJkiaJk/IsZAEZFgNnb3YxFzAVBgoJkiaJk/IsZAEZFgdleHRnYXp0MRswGQYDVQQDExJQUlpFSU5WT0lDRVNDQTQtQ0EwHhcNBjQwMTExMDkxOTMwWhcNMjkwMTA5MDkxOTMwWjB1MQswCQYDVQQGEwJTQTEmMCQGA1UEChMdTWF4aW11bSBTcGVlZCBUZWNoIFN1cHBseSBMVEQxFjAUBgNVBAsTDVJpeWFkaCBCcmFuY2gxJjAkBgNVBAMTHVRTVC04ODY0MzExNDUtMzk5OTk5OTk5OTAwMDAzMFYwEAYHKoZIzj0CAQYFK4EEAAoDQgAEoWCKa0Sa9FIErTOv0uAkC1VIKXxU9nPpx2vlf4yhMejy8c02XJblDq7tPydo8mq0ahOMmNo8gwni7Xt1KT9UeKOCAgcwggIDMIGtBgNVHREEgaUwgaKkgZ8wgZwxOzA5BgNVBAQMMjEtVFNUfDItVFNUfDMtZWQyMmYxZDgtZTZhMi0xMTE4LTliNTgtZDlhOGYxMWU0NDVmMR8wHQYKCZImiZPyLGQBAQwPMzk5OTk5OTk5OTAwMDAzMQ0wCwYDVQQMDAQxMTAwMREwDwYDVQQaDAhSUlJEMjkyOTEaMBgGA1UEDwwRU3VwcGx5IGFjdGl2aXRpZXMwHQYDVR0OBBYEFEX+YvmmtnYoDf9BGbKo7ocTKYK1MB8GA1UdIwQYMBaAFJvKqqLtmqwskIFzVvpP2PxT+9NnMHsGCCsGAQUFBwEBBG8wbTBrBggrBgEFBQcwAoZfaHR0cDovL2FpYTQuemF0Y2EuZ292LnNhL0NlcnRFbnJvbGwvUFJaRUludm9pY2VTQ0E0LmV4dGdhenQuZ292LmxvY2FsX1BSWkVJTlZPSUNFU0NBNC1DQSgxKS5jcnQwDgYDVR0PAQH/BAQDAgeAMDwGCSsGAQQBgjcVBwQvMC0GJSsGAQQBgjcVCIGGqB2E0PsShu2dJIfO+xnTwFVmh/qlZYXZhD4CAWQCARIwHQYDVR0lBBYwFAYIKwYBBQUHAwMGCCsGAQUFBwMCMCcGCSsGAQQBgjcVCgQaMBgwCgYIKwYBBQUHAwMwCgYIKwYBBQUHAwIwCgYIKoZIzj0EAwIDSAAwRQIhALE/ichmnWXCUKUbca3yci8oqwaLvFdHVjQrveI9uqAbAiA9hC4M8jgMBADPSzmd2uiPJA6gKR3LE03U75eqbC/rXA=="
+   }
+  ],
+  "note": "one character of the embedded certificate changed"
+ },
+ {
+  "name": "standard-untouched",
+  "id": "standard-untouched",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [],
+  "note": "control: standard invoices skip the QR and SIGNATURE stages in the SDK"
+ },
+ {
+  "name": "standard-signature-tampered",
+  "id": "standard-signature-tampered",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "//ds:SignatureValue",
+    "value": "MEUCIQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   }
+  ],
+  "note": "SDK does not verify the signature of standard invoices"
+ },
+ {
+  "name": "standard-pih-wrong",
+  "id": "standard-pih-wrong",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+    "value": "QUJDREVGRyBHSElKSktMTU5PUFFSU1RVVldYWVo="
+   }
+  ]
+ }
+]

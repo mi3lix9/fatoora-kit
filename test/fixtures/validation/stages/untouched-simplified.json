@@ -1,0 +1,44 @@
+{
+ "name": "untouched-simplified",
+ "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+ "note": "control: the signed sample as shipped",
+ "edits": [],
+ "global": "PASSED",
+ "stages": {
+  "XSD": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "EN": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": [
+    {
+     "code": "BR-KSA-98",
+     "message": "[BR-KSA-98] - The simplified invoice should be submitted within 24 hours of issuing the invoice."
+    }
+   ]
+  },
+  "QR": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "SIGNATURE": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  }
+ }
+}

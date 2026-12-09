@@ -1,0 +1,2483 @@
+[
+ {
+  "id": "BR-02",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cbc:ID"
+   }
+  ]
+ },
+ {
+  "id": "BR-03",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cbc:IssueDate"
+   }
+  ]
+ },
+ {
+  "id": "BR-04",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cbc:InvoiceTypeCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-05",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cbc:DocumentCurrencyCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-06",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+   }
+  ]
+ },
+ {
+  "id": "BR-08",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress"
+   }
+  ]
+ },
+ {
+  "id": "BR-09",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-13",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-14",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-15",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-16",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine"
+   }
+  ]
+ },
+ {
+  "id": "BR-21",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[1]/cbc:ID"
+   }
+  ]
+ },
+ {
+  "id": "BR-22",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[1]/cbc:InvoicedQuantity"
+   }
+  ]
+ },
+ {
+  "id": "BR-24",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-25",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cbc:Name"
+   }
+  ]
+ },
+ {
+  "id": "BR-26",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Price/cbc:PriceAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-31",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AllowanceCharge[1]/cbc:Amount"
+   }
+  ]
+ },
+ {
+  "id": "BR-32",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AllowanceCharge[1]/cac:TaxCategory/cbc:ID"
+   }
+  ]
+ },
+ {
+  "id": "BR-36",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:Amount"
+   }
+  ]
+ },
+ {
+  "id": "BR-37",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cac:TaxCategory/cbc:ID"
+   }
+  ]
+ },
+ {
+  "id": "BR-41",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-43",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-45",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cbc:TaxableAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-46",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cbc:TaxAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-47",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cac:TaxCategory/cbc:ID"
+   }
+  ]
+ },
+ {
+  "id": "BR-48",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cac:TaxCategory/cbc:Percent"
+   }
+  ]
+ },
+ {
+  "id": "BR-49",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-52",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='QR']",
+    "xml": "<cac:AdditionalDocumentReference><cbc:UUID>x</cbc:UUID></cac:AdditionalDocumentReference>"
+   }
+  ]
+ },
+ {
+  "id": "BR-53",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cac:TaxTotal[not(cac:TaxSubtotal)]/cbc:TaxAmount",
+    "name": "currencyID",
+    "value": "USD"
+   }
+  ]
+ },
+ {
+  "id": "BR-54",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item",
+    "xml": "<cac:AdditionalItemProperty><cbc:Value>blue</cbc:Value></cac:AdditionalItemProperty>"
+   }
+  ]
+ },
+ {
+  "id": "BR-55",
+  "sample": "Standard/Credit/Standard_Credit_Note.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID"
+   }
+  ]
+ },
+ {
+  "id": "BR-CL-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "value": "999"
+   }
+  ]
+ },
+ {
+  "id": "BR-CL-03",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount",
+    "name": "currencyID",
+    "value": "ZZZ"
+   }
+  ]
+ },
+ {
+  "id": "BR-CL-04",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:DocumentCurrencyCode",
+    "value": "ZZZ"
+   }
+  ]
+ },
+ {
+  "id": "BR-CL-05",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:TaxCurrencyCode",
+    "value": "ZZZ"
+   }
+  ]
+ },
+ {
+  "id": "BR-CL-14",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+    "value": "ZZ"
+   }
+  ]
+ },
+ {
+  "id": "BR-CL-16",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode",
+    "value": "999"
+   }
+  ]
+ },
+ {
+  "id": "BR-CL-18",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cac:TaxCategory/cbc:ID",
+    "value": "X"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-04",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cac:ClassifiedTaxCategory/cbc:ID"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-10",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount",
+    "value": "5.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-11",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount",
+    "value": "7.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-12",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount",
+    "value": "70.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-13",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount",
+    "value": "9.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-14",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cbc:TaxAmount",
+    "value": "9.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-15",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+    "value": "9.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-16",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount",
+    "value": "9.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-17",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cbc:TaxAmount",
+    "value": "0.70"
+   }
+  ]
+ },
+ {
+  "id": "BR-CO-18",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AllowanceCharge[1]/cbc:Amount",
+    "value": "0.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-02",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:AllowanceCharge[1]/cbc:Amount",
+    "xml": "<cbc:BaseAmount currencyID=\"SAR\">1.001</cbc:BaseAmount>"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-05",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:Amount",
+    "value": "60.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-06",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:Amount",
+    "xml": "<cbc:BaseAmount currencyID=\"SAR\">1.001</cbc:BaseAmount>"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-09",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:LineExtensionAmount",
+    "value": "4.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-10",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:AllowanceTotalAmount",
+    "value": "0.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-11",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:ChargeTotalAmount",
+    "value": "60.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-12",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount",
+    "value": "4.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-13",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cbc:TaxAmount",
+    "value": "0.601"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-14",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount",
+    "value": "4.601"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-15",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[not(cac:TaxSubtotal)]/cbc:TaxAmount",
+    "value": "0.601"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-16",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount",
+    "value": "0.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-17",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount",
+    "xml": "<cbc:PayableRoundingAmount currencyID=\"SAR\">0.001</cbc:PayableRoundingAmount>"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-18",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount",
+    "value": "4.601"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-19",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cbc:TaxableAmount",
+    "value": "4.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-20",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cbc:TaxAmount",
+    "value": "0.601"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-23",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount",
+    "value": "4.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-24",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">0.001</cbc:Amount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-25",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cbc:BaseAmount currencyID=\"SAR\">1.001</cbc:BaseAmount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-27",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">0.001</cbc:Amount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-DEC-28",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cbc:BaseAmount currencyID=\"SAR\">1.001</cbc:BaseAmount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-E-01",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='E']"
+   }
+  ]
+ },
+ {
+  "id": "BR-E-05",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/cbc:ID='E'][1]/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+    "value": "5"
+   }
+  ]
+ },
+ {
+  "id": "BR-E-06",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cac:TaxCategory><cbc:ID>E</cbc:ID><cbc:Percent>5</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-E-07",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:AllowanceChargeReasonCode>LF</cbc:AllowanceChargeReasonCode><cbc:AllowanceChargeReason>x</cbc:AllowanceChargeReason><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cac:TaxCategory><cbc:ID>E</cbc:ID><cbc:Percent>5</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-E-08",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='E']/cbc:TaxableAmount",
+    "value": "1.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-E-09",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='E']/cbc:TaxAmount",
+    "value": "1.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-Z-01",
+  "sample": "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='Z']"
+   }
+  ]
+ },
+ {
+  "id": "BR-Z-05",
+  "sample": "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/cbc:ID='Z'][1]/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+    "value": "5"
+   }
+  ]
+ },
+ {
+  "id": "BR-Z-06",
+  "sample": "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cac:TaxCategory><cbc:ID>Z</cbc:ID><cbc:Percent>5</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-Z-07",
+  "sample": "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:AllowanceChargeReasonCode>LF</cbc:AllowanceChargeReasonCode><cbc:AllowanceChargeReason>x</cbc:AllowanceChargeReason><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cac:TaxCategory><cbc:ID>Z</cbc:ID><cbc:Percent>5</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-Z-08",
+  "sample": "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='Z']/cbc:TaxableAmount",
+    "value": "1.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-Z-09",
+  "sample": "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='Z']/cbc:TaxAmount",
+    "value": "1.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-O-01",
+  "sample": "Standard/Invoice/Out of Scope Standard Tax Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='O']"
+   }
+  ]
+ },
+ {
+  "id": "BR-O-08",
+  "sample": "Standard/Invoice/Out of Scope Standard Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='O']/cbc:TaxableAmount",
+    "value": "1.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-O-09",
+  "sample": "Standard/Invoice/Out of Scope Standard Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='O']/cbc:TaxAmount",
+    "value": "1.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-S-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]"
+   }
+  ]
+ },
+ {
+  "id": "BR-S-05",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "BR-S-06",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AllowanceCharge[1]/cac:TaxCategory/cbc:Percent",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "BR-S-07",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cac:TaxCategory/cbc:Percent",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "BR-S-08",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cbc:TaxableAmount",
+    "value": "1.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-S-09",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cbc:TaxAmount",
+    "value": "1.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-S-10",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cac:TaxCategory/cbc:Percent",
+    "xml": "<cbc:TaxExemptionReasonCode>VATEX-SA-32</cbc:TaxExemptionReasonCode>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C1",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:ID",
+    "value": "$repeat:1:128"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C10",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C17",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cbc:ID",
+    "value": "1234567"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C18",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cac:InvoiceLine[1]/cbc:InvoicedQuantity",
+    "name": "unitCode",
+    "value": "$repeat:P:128"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C19",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cbc:Name",
+    "value": "ab"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C2",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:Note",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C20",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item",
+    "xml": "<cac:StandardItemIdentification><cbc:ID>$repeat:9:128</cbc:ID></cac:StandardItemIdentification>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C27",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+    "xml": "<cbc:CountrySubentity>$repeat:n:128</cbc:CountrySubentity>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C30",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cbc:Name",
+    "xml": "<cac:BuyersItemIdentification><cbc:ID>$repeat:9:128</cbc:ID></cac:BuyersItemIdentification>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C31",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cbc:Name",
+    "xml": "<cac:SellersItemIdentification><cbc:ID>$repeat:9:128</cbc:ID></cac:SellersItemIdentification>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C8",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress",
+    "xml": "<cbc:CountrySubentity>$repeat:n:128</cbc:CountrySubentity>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-C-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cbc:Name",
+    "value": "12345"
+   }
+  ]
+ },
+ {
+  "id": "BR-CL-KSA-14",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='QR']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+    "value": "$repeat:A:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-CUSTOM-VALIDATION-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+    "value": "399999999900003"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-03",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:UUID",
+    "value": "###"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-04",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:IssueDate",
+    "value": "2999-01-01"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-05",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "value": "999"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-06",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "name": "name",
+    "value": "ABC"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-07",
+  "sample": "Standard/Invoice/Export invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "name": "name",
+    "value": "0100101"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-08",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "name": "schemeID",
+    "value": "XXX"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-09",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-10",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode",
+    "value": "AE"
+   },
+   {
+    "remove": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-11",
+  "sample": "Standard/Invoice/Out of Scope Standard Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[cac:Item/cac:ClassifiedTaxCategory/cbc:ID='O'][1]/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent",
+    "value": "5"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-12",
+  "sample": "Standard/Invoice/Out of Scope Standard Tax Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cac:TaxCategory><cbc:ID>O</cbc:ID><cbc:Percent>5</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-13",
+  "sample": "Standard/Invoice/Out of Scope Standard Tax Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:AllowanceChargeReasonCode>LF</cbc:AllowanceChargeReasonCode><cbc:AllowanceChargeReason>x</cbc:AllowanceChargeReason><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cac:TaxCategory><cbc:ID>O</cbc:ID><cbc:Percent>5</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-14",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme"
+   },
+   {
+    "insertBefore": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+    "xml": "<cac:PartyIdentification><cbc:ID schemeID=\"XXX\">123</cbc:ID></cac:PartyIdentification>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-15",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:Delivery/cbc:ActualDeliveryDate"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-16",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode",
+    "value": "999"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-17",
+  "sample": "Standard/Credit/Standard_Credit_Note.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:PaymentMeans/cbc:InstructionNote"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-18",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Item/cac:ClassifiedTaxCategory/cbc:ID",
+    "value": "X"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-19",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReasonCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-20",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:AllowanceChargeReason>x</cbc:AllowanceChargeReason><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-21",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReason"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-22",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:AllowanceChargeReasonCode>LF</cbc:AllowanceChargeReasonCode><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-23",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='E']/cac:TaxCategory/cbc:TaxExemptionReasonCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-24",
+  "sample": "Standard/Invoice/Out of Scope Standard Tax Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='O']/cac:TaxCategory/cbc:TaxExemptionReasonCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-25",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cac:TaxCategory/cbc:Percent",
+    "xml": "<cbc:TaxExemptionReasonCode>VATEX-SA-EDU</cbc:TaxExemptionReasonCode>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-26",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+    "name": "mimeCode",
+    "value": null
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-27",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='QR']"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-28",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//sac:SignatureInformation/cbc:ID",
+    "value": "urn:x"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-29",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "//sbc:ReferencedSignatureID",
+    "value": "urn:x"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-29",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:Signature/cbc:ID",
+    "value": "urn:x"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-30",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:Signature/cbc:SignatureMethod",
+    "value": "urn:x"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-31",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "name": "name",
+    "value": "0200001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-33",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='ICV']"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-34",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='ICV']/cbc:UUID",
+    "value": "12a"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-35",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:Delivery/cbc:ActualDeliveryDate"
+   },
+   {
+    "append": "/ubl:Invoice/cac:Delivery",
+    "xml": "<cbc:LatestDeliveryDate>2022-09-08</cbc:LatestDeliveryDate>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-36",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:Delivery/cbc:LatestDeliveryDate",
+    "value": "2020-01-01"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-37",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:BuildingNumber",
+    "value": "12"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-39",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-40",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+    "value": "123"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-42",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-44",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+    "value": "123"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-49",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='E']/cac:TaxCategory/cbc:TaxExemptionReasonCode",
+    "value": "VATEX-SA-EDU"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-51",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal/cbc:RoundingAmount",
+    "value": "5.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-52",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal/cbc:TaxAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-53",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal/cbc:RoundingAmount"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-56",
+  "sample": "Standard/Credit/Standard_Credit_Note.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:BillingReference"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-60",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:Signature"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-61",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='PIH']"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-63",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-66",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+    "value": "123"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-67",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone",
+    "value": "123"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-68",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cbc:TaxCurrencyCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-69",
+  "sample": "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='Z']/cac:TaxCategory/cbc:TaxExemptionReasonCode"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-70",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:IssueTime",
+    "value": "25:00:00"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-71",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "name": "name",
+    "value": "0200010"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-72",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "name": "name",
+    "value": "0200010"
+   },
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty",
+    "xml": "<cac:Party><cac:PostalAddress><cac:Country><cbc:IdentificationCode>SA</cbc:IdentificationCode></cac:Country></cac:PostalAddress></cac:Party>"
+   },
+   {
+    "insertAfter": "/ubl:Invoice/cac:AccountingCustomerParty",
+    "xml": "<cac:Delivery><cbc:ActualDeliveryDate>2022-08-17</cbc:ActualDeliveryDate></cac:Delivery>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-73",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[2]"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-74",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:DocumentReference/cbc:DocumentTypeCode",
+    "value": "385"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-75",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-76",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "Z"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-77",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "E"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-78",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "O"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-79",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount",
+    "value": "100"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-80",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PrepaidAmount",
+    "value": "1000"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-81",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-82",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:Price/cbc:PriceAmount",
+    "value": "5.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-83",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='E']/cac:TaxCategory/cbc:TaxExemptionReason"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-84",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cac:TaxCategory/cbc:Percent",
+    "value": "10"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-85",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party",
+    "xml": "<cac:Contact><cbc:Telephone>123</cbc:Telephone></cac:Contact>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-87",
+  "sample": "Standard/Invoice/Advance Payment adjustments with foreign currency invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:TaxExchangeRate><cbc:SourceCurrencyCode>USD</cbc:SourceCurrencyCode></cac:TaxExchangeRate>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-88",
+  "sample": "Standard/Invoice/Advance Payment adjustments with foreign currency invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:TaxExchangeRate><cbc:SourceCurrencyCode>EUR</cbc:SourceCurrencyCode><cbc:TargetCurrencyCode>SAR</cbc:TargetCurrencyCode><cbc:CalculationRate>3.75</cbc:CalculationRate></cac:TaxExchangeRate>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-89",
+  "sample": "Standard/Invoice/Advance Payment adjustments with foreign currency invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:TaxExchangeRate><cbc:SourceCurrencyCode>USD</cbc:SourceCurrencyCode><cbc:TargetCurrencyCode>EUR</cbc:TargetCurrencyCode><cbc:CalculationRate>3.75</cbc:CalculationRate></cac:TaxExchangeRate>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-90",
+  "sample": "Standard/Invoice/Advance Payment adjustments with foreign currency invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:TaxExchangeRate><cbc:SourceCurrencyCode>USD</cbc:SourceCurrencyCode><cbc:TargetCurrencyCode>SAR</cbc:TargetCurrencyCode><cbc:CalculationRate>3.123456789012345</cbc:CalculationRate></cac:TaxExchangeRate>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-92",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "name": "name",
+    "value": "010000001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-93",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "Z"
+   },
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-94",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "E"
+   },
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-95",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "O"
+   },
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-96",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "E"
+   },
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+    "value": "0"
+   },
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+    "xml": "<cbc:TaxExemptionReasonCode>VATEX-SA-29</cbc:TaxExemptionReasonCode>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-97",
+  "sample": "Standard/Invoice/Advance Payment adjustments with foreign currency invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[not(cac:TaxSubtotal)]/cbc:TaxAmount",
+    "value": "285"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-98",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": []
+ },
+ {
+  "id": "BR-KSA-99",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyTaxScheme/cbc:CompanyID",
+    "value": ""
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-CL-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:DocumentCurrencyCode",
+    "value": "ZZZ"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-CL-02",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount",
+    "name": "currencyID",
+    "value": "USD"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-CL-03",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+    "name": "mimeCode",
+    "value": "text/foo"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-CL-04",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='E']/cac:TaxCategory/cbc:TaxExemptionReasonCode",
+    "value": "FOO"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-CL-06",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReasonCode",
+    "value": "QQQ"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-CL-07",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "Z"
+   },
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+    "value": "0"
+   },
+   {
+    "append": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory",
+    "xml": "<cbc:TaxExemptionReasonCode>FOO</cbc:TaxExemptionReasonCode>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-DEC-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:AllowanceCharge[1]/cbc:Amount",
+    "xml": "<cbc:MultiplierFactorNumeric>100.001</cbc:MultiplierFactorNumeric>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-DEC-02",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]/cac:TaxSubtotal[1]/cac:TaxCategory/cbc:Percent",
+    "value": "15.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-DEC-03",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal/cbc:TaxAmount",
+    "value": "0.601"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-DEC-04",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal/cbc:RoundingAmount",
+    "value": "4.601"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-DEC-06",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount",
+    "value": "1000.001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:ProfileID",
+    "value": "reporting:2.0"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-02",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:TaxCurrencyCode",
+    "value": "USD"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-03",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:TaxTotal[1]",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:MultiplierFactorNumeric>10</cbc:MultiplierFactorNumeric><cbc:Amount currencyID=\"SAR\">5.00</cbc:Amount><cbc:BaseAmount currencyID=\"SAR\">100.00</cbc:BaseAmount><cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>15</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory></cac:AllowanceCharge>"
+   }
+  ],
+  "note": "amount != base*pct"
+ },
+ {
+  "id": "BR-KSA-EN16931-04",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:AllowanceCharge[1]/cbc:Amount",
+    "xml": "<cbc:MultiplierFactorNumeric>10</cbc:MultiplierFactorNumeric>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-05",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:AllowanceCharge[1]/cbc:Amount",
+    "xml": "<cbc:BaseAmount currencyID=\"SAR\">1.00</cbc:BaseAmount>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-06",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Price/cbc:PriceAmount",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-07",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Price/cbc:PriceAmount",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount><cbc:BaseAmount currencyID=\"SAR\">5.00</cbc:BaseAmount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-08",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "clone": "/ubl:Invoice/cac:TaxTotal[cac:TaxSubtotal]"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-09",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "clone": "/ubl:Invoice/cac:TaxTotal[not(cac:TaxSubtotal)]"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-11",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cbc:LineExtensionAmount",
+    "value": "5.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-12",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Price/cbc:PriceAmount",
+    "xml": "<cbc:BaseQuantity unitCode=\"PCE\">-1</cbc:BaseQuantity>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-EN16931-12",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Price/cbc:PriceAmount",
+    "xml": "<cbc:BaseQuantity unitCode=\"PCE\">0</cbc:BaseQuantity>"
+   }
+  ],
+  "note": "zero base quantity: the SDK fails the whole KSA stage with SaxonApiException (decimal division by zero in BR-KSA-EN16931-11)"
+ },
+ {
+  "id": "BR-KSA-F-01",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cbc:IssueDate",
+    "value": "2022/09/07"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-02",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AllowanceCharge[1]/cbc:ChargeIndicator",
+    "value": "maybe"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-04",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Price/cbc:PriceAmount",
+    "value": "-2.00"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-05",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:DocumentReference/cbc:IssueTime",
+    "value": "99"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C11",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+    "xml": "<cbc:AdditionalStreetName>$repeat:n:128</cbc:AdditionalStreetName>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C12",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C13",
+  "sample": "Standard/Credit/Standard_Credit_Note.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:PaymentMeans/cbc:InstructionNote",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C14",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:PaymentMeans",
+    "xml": "<cac:PayeeFinancialAccount><cbc:PaymentNote>$repeat:n:1001</cbc:PaymentNote></cac:PayeeFinancialAccount>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C15",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:PaymentMeans",
+    "xml": "<cac:PayeeFinancialAccount><cbc:ID>$repeat:9:128</cbc:ID></cac:PayeeFinancialAccount>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C16",
+  "sample": "Standard/Invoice/Exempt Tax Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:TaxTotal/cac:TaxSubtotal[cac:TaxCategory/cbc:ID='E']/cac:TaxCategory/cbc:TaxExemptionReason",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C21",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[1]/cac:Price/cbc:PriceAmount",
+    "xml": "<cbc:BaseQuantity unitCode=\"$repeat:P:128\">1</cbc:BaseQuantity>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C22",
+  "sample": "Standard/Credit/Standard_Credit_Note.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID",
+    "value": "$repeat:9:5001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C23",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C24",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty",
+    "xml": "<cac:Party><cac:PostalAddress><cbc:StreetName>$repeat:n:1001</cbc:StreetName></cac:PostalAddress></cac:Party>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C25",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C26",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty",
+    "xml": "<cac:Party><cac:PostalAddress><cbc:CityName>$repeat:n:128</cbc:CityName></cac:PostalAddress></cac:Party>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C28",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "remove": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C29",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName",
+    "value": "$repeat:n:128"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C3",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cbc:DocumentCurrencyCode",
+    "xml": "<cac:OrderReference><cbc:ID>$repeat:9:128</cbc:ID></cac:OrderReference>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C32",
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty",
+    "xml": "<cac:Party><cac:PartyLegalEntity><cbc:RegistrationName>$repeat:n:1001</cbc:RegistrationName></cac:PartyLegalEntity></cac:Party>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C33",
+  "sample": "Standard/Invoice/Standard Invoice with Document Level Charge.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AllowanceCharge[cbc:ChargeIndicator='true']/cbc:AllowanceChargeReason",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C34",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>true</cbc:ChargeIndicator><cbc:AllowanceChargeReasonCode>LF</cbc:AllowanceChargeReasonCode><cbc:AllowanceChargeReason>$repeat:n:1001</cbc:AllowanceChargeReason><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C35",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AllowanceCharge[1]/cbc:AllowanceChargeReason",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C36",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:InvoiceLine[1]/cac:TaxTotal",
+    "xml": "<cac:AllowanceCharge><cbc:ChargeIndicator>false</cbc:ChargeIndicator><cbc:AllowanceChargeReason>$repeat:n:1001</cbc:AllowanceChargeReason><cbc:Amount currencyID=\"SAR\">1.00</cbc:Amount></cac:AllowanceCharge>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C37",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party",
+    "xml": "<cac:Contact><cbc:Name>$repeat:n:1001</cbc:Name></cac:Contact>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C38",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party",
+    "xml": "<cac:Contact><cbc:Note>$repeat:n:1001</cbc:Note></cac:Contact>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C39",
+  "sample": "Standard/Invoice/Advance Payment adjustments.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:ID",
+    "value": "E"
+   },
+   {
+    "text": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+    "value": "0"
+   },
+   {
+    "insertAfter": "/ubl:Invoice/cac:InvoiceLine[2]/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent",
+    "xml": "<cbc:TaxExemptionReasonCode>VATEX-SA-29</cbc:TaxExemptionReasonCode><cbc:TaxExemptionReason>$repeat:n:1001</cbc:TaxExemptionReason>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C4",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName",
+    "value": "$repeat:n:1001"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C40",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cbc:InvoiceTypeCode",
+    "name": "name",
+    "value": "01000"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C5",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertAfter": "/ubl:Invoice/cbc:DocumentCurrencyCode",
+    "xml": "<cac:ContractDocumentReference><cbc:ID>$repeat:9:128</cbc:ID></cac:ContractDocumentReference>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C6",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "append": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress",
+    "xml": "<cbc:AdditionalStreetName>$repeat:n:128</cbc:AdditionalStreetName>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C7",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName",
+    "value": "$repeat:n:128"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-06-C9",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CitySubdivisionName",
+    "value": "$repeat:n:128"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-07",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+    "xml": "<cac:PartyIdentification><cbc:ID schemeID=\"TIN\">123</cbc:ID></cac:PartyIdentification>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-08",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "value": "123"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-09",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "value": "123"
+   },
+   {
+    "attr": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "name": "schemeID",
+    "value": "700"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-10",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+    "xml": "<cac:PartyIdentification><cbc:ID schemeID=\"NAT\">123</cbc:ID></cac:PartyIdentification>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-11",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "insertBefore": "/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress",
+    "xml": "<cac:PartyIdentification><cbc:ID schemeID=\"IQA\">123</cbc:ID></cac:PartyIdentification>"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-12",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "attr": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "name": "schemeID",
+    "value": " CRN"
+   }
+  ]
+ },
+ {
+  "id": "BR-KSA-F-13",
+  "sample": "Standard/Invoice/Standard_Invoice.xml",
+  "edits": [
+   {
+    "text": "/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID",
+    "value": "1111111111"
+   }
+  ]
+ }
+]

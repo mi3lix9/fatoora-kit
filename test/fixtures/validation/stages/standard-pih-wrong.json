@@ -1,0 +1,38 @@
+{
+ "name": "standard-pih-wrong",
+ "sample": "Standard/Invoice/Standard_Invoice.xml",
+ "edits": [
+  {
+   "text": "/ubl:Invoice/cac:AdditionalDocumentReference[cbc:ID='PIH']/cac:Attachment/cbc:EmbeddedDocumentBinaryObject",
+   "value": "QUJDREVGRyBHSElKSktMTU5PUFFSU1RVVldYWVo="
+  }
+ ],
+ "global": "FAILED",
+ "stages": {
+  "XSD": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "EN": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "KSA": {
+   "result": "PASSED",
+   "errors": [],
+   "warnings": []
+  },
+  "PIH": {
+   "result": "FAILED",
+   "errors": [
+    {
+     "code": "KSA-13",
+     "message": "PIH is inValid"
+    }
+   ],
+   "warnings": []
+  }
+ }
+}
