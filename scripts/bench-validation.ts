@@ -5,7 +5,9 @@
  */
 import { readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
-import { validateSync } from "../src/Validation/index.js"
+import { load, validateSync } from "../src/Validation/index.js"
+
+await load()
 
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>

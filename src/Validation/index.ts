@@ -142,6 +142,9 @@ export const validate = (xml: string, options: ValidateOptions = {}): Effect.Eff
  * Extra stages must complete synchronously (`Effect.runSync`).
  */
 export const validateSync = (xml: string, options: ValidateOptions = {}): ValidationReport => {
+  if (!xsdLoaded() && selectStages(options).some((s) => s.name === "XSD")) {
+    throw new Error("The XSD validator is not loaded yet: await Validation.load() once before validateSync")
+  }
   const doc = parseDocument(xml)
   const issues = selectStages(options).flatMap((s) => Effect.runSync(s.run(doc, xml)))
   return toReport(issues)

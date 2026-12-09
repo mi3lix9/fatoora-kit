@@ -24,7 +24,7 @@ Before any ZATCA work, load the `zatca-fatoora` skill (`.agents/skills/zatca-fat
 | Official ZATCA PDFs, Excel, API specs, SDK fixtures (with `.txt`/`.csv` extractions to grep) | `internal/zatca/official/` (index: `README.md`) |
 | Developer forum archive: real errors and ZATCA staff answers | `internal/zatca/forum/` (index: `README.md`, codes: `errors-index.md`) |
 | Other ZATCA implementations (all languages) to use as references | `internal/zatca/packages/` (index: `README.md`) |
-| Our previous Effect implementation (an earlier internal implementation) | `internal/references/` (index: `README.md`) |
+| An earlier internal implementation, for reference only | `internal/references/` (index: `README.md`) |
 | Official Java SDK R3.4.8 (`fatoora` CLI): oracle + sample invoices, schematrons, XSDs | `internal/zatca/official/sdk/` (index: `README-java-sdk.md`). Needs **Java 11**; Java 16+ can't verify secp256k1 signatures |
 | Agent-first API research and the DX proposal | `internal/research/agent-first-sdk.md`, `internal/design/dx-proposal.html` |
 

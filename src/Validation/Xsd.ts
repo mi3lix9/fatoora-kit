@@ -23,7 +23,10 @@ let cached: Libxml2.XsdValidator | undefined
 export const loadXsd = (): Promise<Lib | Error> =>
   loading ??= import("libxml2-wasm").then(
     (lib) => (loaded = lib),
-    (cause: unknown) => (loaded = cause instanceof Error ? cause : new Error(String(cause)))
+    (cause: unknown) => {
+      loading = undefined // try again next time; where WASM can't run, the runtime fails fast again
+      return (loaded = cause instanceof Error ? cause : new Error(String(cause)))
+    }
   )
 
 /** Whether `loadXsd` has finished, so `validateXsdSync` can run. */

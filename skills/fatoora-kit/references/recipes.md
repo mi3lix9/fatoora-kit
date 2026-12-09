@@ -110,7 +110,7 @@ With Promises: `Zatca.create({ env: "sandbox", signer: { sandboxKey: readFileSyn
 
 ## POS: build on the device, sign on the server
 
-The device (React Native, browser) imports only `fatoora-kit/invoice`; the key and the hash chain stay on the server. Print the receipt with the server's `signed.qr`: `previewQr` has tags 1-5 only (no signature), for the screen.
+The device (React Native, browser) imports only `fatoora-kit/invoice`; the key and the hash chain stay on the server. The device sends its input with the `uuid`, `issueDate` and `issueTime` it used; the server rebuilds the invoice (its own totals and rule checks) and signs. Print the receipt with the server's `signed.qr`: `previewQr` has tags 1-5 only (no signature), for the screen.
 
 On the device:
 
@@ -121,13 +121,15 @@ import { Invoice } from "fatoora-kit/invoice"
 declare const seller: Invoice.Seller
 
 export const checkout = Effect.gen(function*() {
-  const info = yield* Invoice.simplified({
+  const input: Invoice.SimplifiedInput = {
     number: "POS-1001",
     lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }],
     payment: { means: "cash" }
-  })
+  }
+  const info = yield* Invoice.simplified(input)
   const preview = yield* Invoice.previewQr(info, seller) // tags 1-5, for the screen
-  const body = JSON.stringify(Invoice.toJson(info)) // send this to your server
+  // Send this to your server: the same input, with the uuid and time the device used.
+  const body = JSON.stringify({ ...input, uuid: info.uuid, issueDate: info.issueDate, issueTime: info.issueTime })
   return { info, preview, body }
 })
 ```
@@ -138,10 +140,11 @@ On the server:
 import { Effect } from "effect"
 import { Egs, Invoice } from "fatoora-kit"
 
-export const signAndSubmit = (egsId: string, body: unknown) =>
+export const signAndSubmit = (egsId: string, body: Invoice.SimplifiedInput) =>
   Effect.gen(function*() {
     const egs = yield* Egs.load(egsId)
-    const signed = yield* egs.sign(yield* Invoice.fromJson(body))
+    const invoice = yield* Invoice.simplified(body) // rebuilt here: totals and rules checked on the server
+    const signed = yield* egs.sign(invoice)
     const submitted = yield* egs.submit(signed)
     return { qr: signed.qr, xml: signed.xml, status: submitted.status }
   })

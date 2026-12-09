@@ -151,7 +151,7 @@ flowchart LR
 | `fatoora-kit/promise` | The same API with Promises; failures throw `ZatcaError` |
 | `fatoora-kit/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` |
 | `fatoora-kit/testing` | `ZatcaTest`: a fake FATOORA, no network |
-| `fatoora-kit/invoice` | Lightweight, for POS apps and React Native: build invoices, unsigned XML, preview QR, `toJson` to send to your server |
+| `fatoora-kit/invoice` | Lightweight, for POS apps and React Native: build invoices, unsigned XML, preview QR; your server signs |
 | `fatoora-kit/advanced` | Low-level building blocks: `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Validation` |
 
 ## 🔌 Bring your own infrastructure

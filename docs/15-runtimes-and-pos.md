@@ -29,7 +29,7 @@ Import `fatoora-kit/invoice`. The full `fatoora-kit` bundles the XSD validator (
 
 ## 🧾 The POS flow: build on the device, sign on the server
 
-The private key and the hash chain stay on the server. The device builds the invoice (number, lines, totals, uuid, time), shows a preview, and sends it.
+The private key and the hash chain stay on the server. The device builds the invoice and shows a preview; it sends the input, with the uuid and time it used. The server builds the invoice again from that input, so the totals it signs are its own, then signs and submits.
 
 ```mermaid
 sequenceDiagram
@@ -37,8 +37,8 @@ sequenceDiagram
   participant S as 🖥️ Server (fatoora-kit)
   participant Z as 🏛️ ZATCA
   POS->>POS: Invoice.simplified(...), Invoice.previewQr(...)
-  POS->>S: Invoice.toJson(info)
-  S->>S: Invoice.fromJson, egs.sign
+  POS->>S: input + uuid, issueDate, issueTime
+  S->>S: Invoice.simplified(body), egs.sign
   S->>Z: egs.submit (report)
   S-->>POS: signed.qr, signed.xml
   POS->>POS: print the receipt with signed.qr
@@ -53,13 +53,15 @@ import { Invoice } from "fatoora-kit/invoice"
 declare const seller: Invoice.Seller
 
 export const checkout = Effect.gen(function*() {
-  const info = yield* Invoice.simplified({
+  const input: Invoice.SimplifiedInput = {
     number: "POS-1001",
     lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }],
     payment: { means: "cash" }
-  })
+  }
+  const info = yield* Invoice.simplified(input)
   const preview = yield* Invoice.previewQr(info, seller) // tags 1-5, for the screen
-  const body = JSON.stringify(Invoice.toJson(info)) // send this to your server
+  // Send this to your server: the same input, with the uuid and time the device used.
+  const body = JSON.stringify({ ...input, uuid: info.uuid, issueDate: info.issueDate, issueTime: info.issueTime })
   return { info, preview, body }
 })
 ```
@@ -70,10 +72,11 @@ On the server:
 import { Effect } from "effect"
 import { Egs, Invoice } from "fatoora-kit"
 
-export const signAndSubmit = (egsId: string, body: unknown) =>
+export const signAndSubmit = (egsId: string, body: Invoice.SimplifiedInput) =>
   Effect.gen(function*() {
     const egs = yield* Egs.load(egsId)
-    const signed = yield* egs.sign(yield* Invoice.fromJson(body))
+    const invoice = yield* Invoice.simplified(body) // rebuilt here: totals and rules checked on the server
+    const signed = yield* egs.sign(invoice)
     const submitted = yield* egs.submit(signed)
     return { qr: signed.qr, xml: signed.xml, status: submitted.status }
   })
@@ -83,7 +86,7 @@ What to know:
 
 - **Print the signed QR.** `previewQr` has tags 1-5 (seller, VAT number, time, total, VAT) because there is no signature yet. A simplified invoice handed to the customer must carry the signed QR (`signed.qr`, tags 1-9), so print after the server answers. The preview is for the screen.
 - **No signal?** Keep the JSON on the device and send it when you are back online. The invoice keeps its uuid and time; the server signs it then. Simplified invoices must reach ZATCA within 24 hours.
-- **`Invoice.fromJson`** checks the shape. The server should still check what it accepts from devices (seller, prices, numbering), as with any client input.
+- **The server rebuilds the invoice,** so totals and ZATCA rules are checked there. It should still check what it accepts from devices (prices, numbering), as with any client input. Parse the JSON body before passing it on (the builders treat `undefined` as absent).
 - **Peer dependency:** install `effect` next to `fatoora-kit`; both sides must use one copy of it.
 
 Next: [Invoices](04-invoices.md), [Submitting](05-submitting.md), [Environments](14-environments.md)

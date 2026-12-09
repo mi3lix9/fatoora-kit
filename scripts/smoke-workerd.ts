@@ -27,7 +27,7 @@ const fonts = {
   arabicBold: font("NotoNaskhArabic-Bold.ttf")
 }
 
-// Listed by hand: Miniflare refuses to trace libxml2-wasm's dynamic `import(m)` (Node-only branch).
+// One prebundled module: Miniflare's own module tracing rejects libxml2-wasm's dynamic `import(m)` (a Node-only branch).
 const mf = new Miniflare({ modules: [{ type: "ESModule", path: "worker.mjs", contents: script }], compatibilityDate: "2026-06-01" })
 try {
   const response = await mf.dispatchFetch("http://smoke/", { method: "POST", body: JSON.stringify(fonts) })
