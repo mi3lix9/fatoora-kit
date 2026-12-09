@@ -6,7 +6,7 @@
  *
  * await using zatca = await Zatca.create({ env: "sandbox", store: { path: "./.zatca" } })
  * const egs = await zatca.egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
- * await egs.onboard({ otp: "123345" })
+ * await egs.onboard({ otp: "<OTP>" })
  * const signed = await egs.sign(await zatca.invoice.simplified({ number: "INV-1", lines }))
  * await egs.submit(signed)
  * ```

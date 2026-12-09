@@ -37,8 +37,8 @@ Details: [references/01-zatca-basics.md](references/01-zatca-basics.md).
 
 ## Journey, step by step
 
-1. **Pick the environment.** Start in the sandbox (no real OTP), then simulation, then production. [references/02-getting-access.md](references/02-getting-access.md)
-2. **Get an OTP** (simulation and production): the taxpayer logs into https://fatoora.zatca.gov.sa/ with its ERAD credentials, opens "Onboard new solution unit/device", generates one OTP per device. Valid **1 hour**, single use. Sandbox accepts any value (`"123345"` is the usual one).
+1. **Pick the environment.** Start in the sandbox, then simulation, then production. [references/02-getting-access.md](references/02-getting-access.md)
+2. **Get an OTP** (simulation and production): only the taxpayer's **main account** can generate it: log into https://fatoora.zatca.gov.sa/ with the main ERAD credentials, opens "Onboard new solution unit/device", generates one OTP per device. Valid **1 hour**, single use. Sandbox OTPs come from the Integration Sandbox page of the developer portal, https://sandbox.zatca.gov.sa/ (free developer account).
 3. **Create and onboard the EGS** with `Egs.make` then `egs.onboard({ otp })`. It builds the CSR, gets the compliance CSID, sends the sample invoices, gets the production CSID.
 4. **Build, sign, submit.** `Invoice.simplified` / `Invoice.standard` then `egs.sign` then `egs.submit`.
 5. **Export.** Keep `Signed.xml` (simplified) or `submitted.clearedXml` (standard). Make PDF with `fatoora-kit/pdf`.
@@ -64,7 +64,7 @@ const egs = await zatca.egs.make({
   branch: { name: "Riyadh Main", industry: "Retail" },
   issues: ["simplified"] // the certificate fixes which kinds this device may sign
 })
-await egs.onboard({ otp: "123345" }) // sandbox: any OTP. Simulation / production: a real one
+await egs.onboard({ otp: "<OTP>" }) // sandbox: from the developer portal. Simulation / production: from the FATOORA portal
 const info = await zatca.invoice.simplified({ number: "INV-1001", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }], payment: { means: "cash" } })
 const signed = await egs.sign(info)
 try {

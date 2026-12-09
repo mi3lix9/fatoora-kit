@@ -49,8 +49,8 @@ const program = Effect.gen(function*() {
     branch: { name: "Riyadh Main", industry: "Retail" },
     issues: ["simplified", "standard"] // kinds this device may sign; fixes the certificate
   })
-  // 2. OTP from the Fatoora portal (sandbox accepts any). Resumable if it fails midway.
-  yield* egs.onboard({ otp: "123345" })
+  // 2. OTP: sandbox from the developer portal (sandbox.zatca.gov.sa), simulation and production from the FATOORA portal. Resumable if it fails midway.
+  yield* egs.onboard({ otp: "<OTP>" })
 
   // 3. Build (validates, computes every amount) -> sign (fills seller, ICV, PIH, QR) -> check -> submit.
   const info = yield* Invoice.simplified({
@@ -102,7 +102,7 @@ import { Zatca, ZatcaError } from "fatoora-kit/promise"
 
 await using zatca = await Zatca.create({ env: "sandbox", store: { path: "./.zatca" } }) // or `await zatca.dispose()`
 const egs = await zatca.egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
-await egs.onboard({ otp: "123345" })
+await egs.onboard({ otp: "<OTP>" })
 const signed = await egs.sign(await zatca.invoice.simplified({ number: "INV-1", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }] }))
 try {
   await egs.submit(signed)

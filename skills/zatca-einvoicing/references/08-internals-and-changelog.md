@@ -159,9 +159,7 @@ Everything below is **not confirmed by a ZATCA document in our archive**, or con
 | Topic | State |
 |---|---|
 | Wave table (which taxpayers, which dates) | image on the roll-out page, not captured |
-| Which person or role in the company may generate OTPs | manuals say "the taxpayer with ERAD credentials"; finer roles not documented |
 | Whether solution providers can generate OTPs on behalf of customers; whether foreign providers need a Saudi VAT number | forum questions 8558, 8651 unanswered |
-| Sandbox OTP `123345` | community-confirmed ("any value works"); not in ZATCA manuals |
 | Whether simulation/production accept the sandbox OTP | no (forum 2337, 6974), but ZATCA has changed OTP validation before |
 | Whether an OTP can onboard several devices | manuals: one OTP per EGS unit (you request N OTPs); not stated as a rule |
 | Renewal response (new production CSID vs compliance CSID needing repeated onboarding steps) | kit assumes the former; ZATCA moderators describe the latter (forum 524, 3905) |

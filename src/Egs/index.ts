@@ -3,7 +3,7 @@
  *
  * ```ts
  * const egs = yield* Egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
- * yield* egs.onboard({ otp: "123345" })
+ * yield* egs.onboard({ otp: "<OTP>" })
  * const signed = yield* egs.sign(yield* Invoice.simplified({ number: "INV-1", lines }))
  * yield* egs.submit(signed)
  * ```

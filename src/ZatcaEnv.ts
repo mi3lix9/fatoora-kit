@@ -39,7 +39,7 @@ export const production: Interface = {
 
 export const byName: Record<Environment, Interface> = { sandbox, simulation, production }
 
-/** Developer portal: open sandbox, any OTP, test certificates. */
+/** Developer portal: sandbox with test certificates; OTPs from sandbox.zatca.gov.sa. */
 export const Sandbox = Layer.succeed(ZatcaEnv, sandbox)
 /** Pre-production simulation portal: real OTPs, test-signed certificates. */
 export const Simulation = Layer.succeed(ZatcaEnv, simulation)

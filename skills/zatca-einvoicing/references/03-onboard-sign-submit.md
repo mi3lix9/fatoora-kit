@@ -88,7 +88,7 @@ import { Egs } from "fatoora-kit"
 export const onboard = (otp: string) =>
   Effect.gen(function* () {
     const egs = yield* Egs.load("riyadh-pos-1")
-    const status = yield* egs.onboard({ otp }) // sandbox: any OTP. Simulation/production: real, fresh (1 hour)
+    const status = yield* egs.onboard({ otp }) // sandbox: developer portal; simulation/production: FATOORA portal. Fresh, 1 hour
     return { stage: status.stage, expires: status.certificate?.expiresAt }
   })
 ```
@@ -236,7 +236,7 @@ const program = Effect.gen(function* () {
     branch: { name: "Riyadh Main", industry: "Retail" },
     issues: ["simplified"]
   })
-  yield* egs.onboard({ otp: "123345" })
+  yield* egs.onboard({ otp: "<OTP>" })
   const signed = yield* egs.sign(
     yield* Invoice.simplified({ number: "INV-1", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }], payment: { means: "cash" } })
   )
@@ -282,7 +282,7 @@ const egs = await zatca.egs.make({
   branch: { name: "Riyadh Main", industry: "Retail" },
   issues: ["simplified", "standard"]
 })
-await egs.onboard({ otp: "123345" })
+await egs.onboard({ otp: "<OTP>" })
 
 const simplified = await egs.sign(
   await zatca.invoice.simplified({ number: "INV-1", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }], payment: { means: "cash" } })
@@ -376,7 +376,7 @@ export const run = <A, E>(program: Effect.Effect<A, E, Zatca.Services>) => Effec
 
 Promotion procedure (details and OTP sources: [02-getting-access.md](02-getting-access.md)):
 
-1. Sandbox: dummy seller, OTP `"123345"`. All flows work.
+1. Sandbox: dummy seller, OTP from the developer portal (sandbox.zatca.gov.sa). All flows work.
 2. Simulation: `ZATCA_ENV=simulation`, a separate store, the taxpayer's real seller data, a real simulation OTP per device. `Egs.make` again (new ids), `onboard`, issue test invoices, test `renew` and outbox.
 3. Production: `ZATCA_ENV=production`, a production store (SQL or file with `encryptionKey`, or KMS), new `Egs.make`, a real production OTP per device, `onboard`, issue the first invoice and check the FATOORA portal statistics.
 4. Never carry sandbox or simulation EGS records, keys or chain heads into production (they fail with `EgsNotReady`, and keys must be fresh).

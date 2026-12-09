@@ -14,7 +14,7 @@ const egs = await zatca.egs.make({
   branch: { name: "Riyadh Main", industry: "Retail" },
   issues: ["simplified"]
 })
-await egs.onboard({ otp: "123345" })
+await egs.onboard({ otp: "<OTP>" })
 
 try {
   const invoice = await zatca.invoice.simplified({ number: "INV-1", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }] })

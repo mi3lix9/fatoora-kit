@@ -31,7 +31,7 @@ Order: compliance CSID (CSR + OTP), compliance sample invoices (invoice, credit 
 
 | Failure | Cause | Fix |
 |---|---|---|
-| `Unauthorized` on step 1, fix mentions OTP (`Invalid-OTP`) | OTP wrong, expired (about 1 h), already used, or from another environment | new OTP from the Fatoora portal for this environment (sandbox accepts any, e.g. `123345`; simulation and production need real ones) |
+| `Unauthorized` on step 1, fix mentions OTP (`Invalid-OTP`) | OTP wrong, expired (about 1 h), already used, or from another environment | a fresh OTP for this environment: sandbox from the developer portal (sandbox.zatca.gov.sa), simulation and production from the FATOORA portal (main account only) |
 | `InvoiceRejected` on a sample, message `Compliance check of the <kind> <type> sample failed` | a compliance sample failed ZATCA validation | read `errors`; usually seller data (address, CRN, VAT number) or device data |
 | `InvoiceRejected` `certificate-permissions` | seller VAT number differs from the certificate's | `seller.vatNumber` must equal the one in the CSID certificate (sandbox: `399999999900003`) |
 | `InvoiceRejected` with `Missing-ComplianceRequestId` on renew | renewal called with the compliance credentials | renew uses the production CSID: `egs.renew` does this; check the EGS reached `production` |
@@ -45,7 +45,7 @@ After success `yield* egs.status` is `stage: "production"`. A certificate has an
 
 | Layer | Base | Use |
 |---|---|---|
-| `ZatcaEnv.Sandbox` | `.../e-invoicing/developer-portal` | open sandbox, any OTP, dummy VAT `399999999900003` |
+| `ZatcaEnv.Sandbox` | `.../e-invoicing/developer-portal` | sandbox; OTP from the developer portal (sandbox.zatca.gov.sa), dummy VAT `399999999900003` |
 | `ZatcaEnv.Simulation` | `.../e-invoicing/simulation` | real OTPs, test certificates |
 | `ZatcaEnv.Production` | `.../e-invoicing/core` | legally binding |
 

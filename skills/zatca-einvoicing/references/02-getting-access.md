@@ -21,9 +21,9 @@ Status of the URLs below: the portal URLs come from ZATCA's own manuals. The res
 
 | Environment | fatoora-kit | Purpose | Real taxpayer data? | OTP | Legal effect |
 |---|---|---|---|---|---|
-| Developer portal / Integration Sandbox | `ZatcaEnv.Sandbox`, `env: "sandbox"` | Build and test the integration, dummy data | No: dummy VAT numbers (`399999999900003`) | Any value works (community-confirmed); `123345` is the usual | None. Test CSIDs cannot be used in production |
-| Simulation (pre-production, FATOORA Simulation Portal) | `ZatcaEnv.Simulation` | End-to-end functional rehearsal with the taxpayer's own data. Not for load testing | Yes: the taxpayer's own VAT number and data | Real, from the simulation portal | None |
-| Production (core) | `ZatcaEnv.Production` | Live | Yes | Real, from the FATOORA portal | Legally binding |
+| Developer portal / Integration Sandbox | `ZatcaEnv.Sandbox`, `env: "sandbox"` | Build and test the integration, dummy data | No: dummy VAT numbers (`399999999900003`) | From the Integration Sandbox page of https://sandbox.zatca.gov.sa/ (developer account) | None. Test CSIDs cannot be used in production |
+| Simulation (pre-production, FATOORA Simulation Portal) | `ZatcaEnv.Simulation` | End-to-end functional rehearsal with the taxpayer's own data. Not for load testing | Yes: the taxpayer's own VAT number and data | From the FATOORA portal's simulation mode, main account only | None |
+| Production (core) | `ZatcaEnv.Production` | Live | Yes | From the FATOORA portal, main account only | Legally binding |
 
 Official statements: "In the developer portal (sandbox), there are only dummy values. If you want to make sure your solution is compliant with the onboarding process, use your own values and credentials in the simulation environment" (ZATCA moderator, forum 668). The simulation portal is "an additional optional tool for end-to-end functional testing ... not intended for load testing" (Fatoora Portal Manual 2). The Fatoora portal and the simulation portal are **two independent environments**: devices are onboarded to each separately.
 
@@ -76,7 +76,7 @@ Bulk provisioning: generate N OTPs, download the file, feed one OTP to each EGS 
 |---|---|---|
 | Who may log in? | Taxpayers registered on the main portal (ERAD) for VAT with TRN status **Active** or **Reactive** | Detailed Technical Guideline 3.3.1.1 |
 | Deregistered or suspended taxpayers | No access (90 days read-only after a status change, no OTP generation) | same |
-| Which person inside the company? | The person who holds the taxpayer's ERAD login (TIN or registered email + password). The manuals do not define finer roles | Fatoora Portal Manual 1.A |
+| Which person inside the company? | Only the taxpayer's **main account** (the primary ERAD login: TIN or registered email + password) can generate OTPs. Sub-users cannot | Fatoora Portal Manual 1.A; confirmed by practitioners |
 | Can a software vendor do it for the customer? | The portal is for taxpayers. A forum question from a foreign provider (forum 8558) is unanswered. Practical flow: the **taxpayer** generates the OTPs and gives them to the integrator, who completes onboarding. **Verify on zatca.gov.sa** whether delegated access exists | forum 8558 (unanswered) |
 | Do solution providers need their own Saudi VAT number? | Not answered in the archive: **verify on zatca.gov.sa** | forum 8558, 8651 |
 | Can a customer's VAT number be on someone else's EGS? | The certificate's VAT number is the only one allowed on invoices signed with it (`certificate-permissions`, forum 668) | forum 668 |
@@ -113,7 +113,7 @@ Notes from the forum:
 Sandbox facts:
 
 - It uses test CSIDs and **dummy data**. Anything submitted is not acknowledged or approved by ZATCA. Test CSIDs cannot be used in the core solution.
-- **OTP**: the community answer in forum 2337 says "we can use any number as OTP in the Developer Portal to get a CCSID", and many posts and the kit docs use **`123345`**. The official manuals do not mention a fixed value. Use `"123345"`; if it is refused, try another value and **verify on zatca.gov.sa**. Do not use the sandbox OTP against simulation or production.
+- **OTP**: generate it on the Integration Sandbox page of the developer portal (https://sandbox.zatca.gov.sa/, after creating a free developer account). There is no fixed sandbox OTP: older forum posts (e.g. 2337) and samples that use `123345` are outdated. Do not use a sandbox OTP against simulation or production.
 - The VAT number used for a test CSID must equal the one in every later test invoice, note, QR and renewal CSR done with it. A new VAT number needs a new CSID. Official sample numbers: seller `399999999900003`, buyer `399999999800003`. Any 15-digit `3…3` dummy works.
 - Behaviour switches: clearance-enabled and clearance-disabled variants of reporting/clearance exist in the sandbox; the clearance API answers **303** when clearance is disabled (Developer Portal Manual 2.3.11).
 - A seller-address non-compliance is accepted as a warning in the sandbox (Manual table 2) while core stricter validations (referential checks, security features) apply later: pass sandbox does not guarantee pass in production.
@@ -161,7 +161,7 @@ Rules:
 | Item | Who | Done when |
 |---|---|---|
 | Developer Portal account (optional but useful: Swagger, SDK, validator) | Developer | Can log in to https://sandbox.zatca.gov.sa/ |
-| Sandbox onboarding works | Developer | `egs.onboard({ otp: "123345" })` returns `stage: "production"` |
+| Sandbox onboarding works | Developer | `egs.onboard({ otp: "<OTP>" })` returns `stage: "production"` |
 | Taxpayer ERAD access | Taxpayer | Can open https://fatoora.zatca.gov.sa/ with TRN Active/Reactive |
 | Simulation OTPs | Taxpayer | Developer holds fresh OTPs (1 hour) |
 | Production OTPs | Taxpayer | Fresh OTP per device at go-live time |

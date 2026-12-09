@@ -49,7 +49,7 @@ await using zatca = await Zatca.create({ env: "sandbox", store: { path: "./.zatc
 
 // 1. Register a device (EGS) once: CSR, compliance checks, production CSID
 const egs = await zatca.egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
-await egs.onboard({ otp: "123345" }) // OTP from the FATOORA portal
+await egs.onboard({ otp: "<OTP>" }) // sandbox: ZATCA developer portal; simulation and production: FATOORA portal
 
 // 2. Build, sign and submit an invoice
 const invoice = await zatca.invoice.simplified({
@@ -72,7 +72,7 @@ import { Egs, Invoice, Zatca, ZatcaEnv } from "fatoora-kit"
 
 const program = Effect.gen(function* () {
   const egs = yield* Egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
-  yield* egs.onboard({ otp: "123345" })
+  yield* egs.onboard({ otp: "<OTP>" })
   const invoice = yield* Invoice.simplified({ number: "INV-1001", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }] })
   const signed = yield* egs.sign(invoice)
   yield* egs.submit(signed)

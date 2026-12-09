@@ -42,7 +42,7 @@ export interface Options {
   readonly fatoora?: ReadonlyArray<Outcome>
   /** Outcomes for the compliance invoice checks during `onboard`, consumed in order. */
   readonly compliance?: ReadonlyArray<Outcome>
-  /** Only this OTP is accepted (default: any, like the sandbox). A wrong one is `Unauthorized`. */
+  /** Only this OTP is accepted (default: any). A wrong one is `Unauthorized`. */
   readonly otp?: string
   /** The environment `ZatcaEnv` reports. Default `"sandbox"`. */
   readonly env?: Environment

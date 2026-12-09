@@ -15,7 +15,7 @@ const program = Effect.gen(function* () {
     branch: { name: "Main", industry: "Retail" },
     issues: ["simplified"]
   })
-  yield* egs.onboard({ otp: "123345" })
+  yield* egs.onboard({ otp: "123345" }) // ZatcaTest accepts any OTP
   const signed = yield* egs.sign(yield* Invoice.simplified({ number: "INV-1", lines: [{ name: "Latte", quantity: 1, unitPrice: "14.00" }] }))
   return yield* egs.submit(signed).pipe(Effect.flip) // the first report is scripted to be rejected
 })

@@ -32,7 +32,7 @@ Run all three before opening a pull request.
 | Suite | How to run |
 |---|---|
 | 🐘 PostgreSQL store | `docker run -d -e POSTGRES_PASSWORD=pg -p 5432:5432 postgres:16-alpine`, then `ZATCA_TEST_PG_URL=postgres://postgres:pg@localhost:5432/postgres bun run test test/io` |
-| 🌐 Live sandbox | `ZATCA_LIVE=1 bunx vitest run test/live` (calls ZATCA's developer-portal sandbox) |
+| 🌐 Live sandbox | `ZATCA_LIVE=1 ZATCA_OTP=<OTP> bunx vitest run test/live`, with an OTP from the Integration Sandbox page of [sandbox.zatca.gov.sa](https://sandbox.zatca.gov.sa/) |
 | ☕ SDK oracle | Download ZATCA's Java SDK (R3.4.8), install **Java 11** (newer Java cannot verify secp256k1 signatures), then `ZATCA_SDK_DIR=<unpacked SDK> JAVA11_HOME=<java 11> bun scripts/oracle-e2e.ts` |
 | 🖨️ PDF/A | `bun scripts/verapdf.ts` (needs veraPDF) |
 

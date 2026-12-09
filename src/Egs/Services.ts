@@ -143,7 +143,7 @@ export type OutboxError = OutboxModule.OutboxError
  * it is a compile error. It is read when the `Zatca` layer is built.
  */
 export const ZatcaEnv = Object.assign(ZatcaEnvTag, {
-  /** Developer portal: open sandbox, any OTP, test certificates. */
+  /** Developer portal: sandbox with test certificates; OTPs from sandbox.zatca.gov.sa. */
   Sandbox: ZatcaEnvModule.Sandbox,
   /** Pre-production simulation portal: real OTPs, test-signed certificates. */
   Simulation: ZatcaEnvModule.Simulation,

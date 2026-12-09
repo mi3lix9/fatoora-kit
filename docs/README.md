@@ -14,7 +14,7 @@ declare const branch: { readonly name: string; readonly industry: string }
 
 const program = Effect.gen(function* () {
   const egs = yield* Egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
-  yield* egs.onboard({ otp: "123345" })
+  yield* egs.onboard({ otp: "<OTP>" })
   const invoice = yield* Invoice.simplified({ number: "INV-1001", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }] })
   const signed = yield* egs.sign(invoice)
   yield* egs.submit(signed)

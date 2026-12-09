@@ -40,7 +40,7 @@ How to read the tables: the **Forum** column lists threads where the symptom app
 | Symptom (code, message) | Cause | Fix | Forum |
 |---|---|---|---|
 | `Invalid-OTP` "The provided OTP is invalid" on `POST /compliance` | OTP wrong, older than 1 hour, already used, generated for another environment, or a sandbox value used on simulation/production | Get a fresh OTP from https://fatoora.zatca.gov.sa/ (simulation: switch to "FATOORA Portal Simulation") for **this** environment; `onboard({ otp, restart: true })` | 2337, 4028, 6974, 10311 |
-| Invalid-OTP only on simulation while sandbox works | Sandbox accepts any OTP; simulation needs a real one and the taxpayer's real data | real simulation OTP; same VAT number in CSR | 6974, 2337 |
+| Invalid-OTP only on simulation while sandbox works | Sandbox and simulation OTPs are separate; simulation needs one from the FATOORA portal and the taxpayer's real data | real simulation OTP; same VAT number in CSR | 6974, 2337 |
 | Invalid-OTP in production | reported repeatedly with no staff root cause in the archive; likely the same causes as above (expired, reused, wrong tile, wrong environment) | generate a fresh OTP of the right type, one per device, use it within the hour; if it persists contact ZATCA support | 7402, 8652, 9506 |
 | `Invalid-CSR` / `CSR_VALIDATION` / `NOT_COMPLIANT` "provided CSR is invalid" | wrong certificate template for the environment, wrong curve, VAT number format, bad subject fields | use kit (`egs.onboard` picks template and secp256k1); check `seller.vatNumber` (15 digits `3…3`) | 960, 6071, 5626 |
 | `EXCEED_CHARACTER_LIMIT` "Maximum number of characters for Serial Number / Location Address ... should be less than or equal to 64" | CSR fields have a **64-character limit** since Nov 2025 (common name, serial number, organization identifier, organization unit, organization name, country, invoice type, location address, industry/business category) | shorten `device.solution/model/serial`, `branch.name`, `branch.industry`, `seller.name` (name in one language only if needed: CSR text is back-end only, invoices allow 1000 characters), seller address | 9188, 9184, 9208, 960 |
@@ -49,7 +49,7 @@ How to read the tables: the **Forum** column lists threads where the symptom app
 | HTTP 406 "already submitted" on a compliance sample | the sample was accepted earlier | treated as done by the kit | 8432, 8996, 8219 |
 | `Missing-ComplianceRequestId` on renew | wrong credentials used for the call | `egs.renew` uses the production CSID; make sure the EGS reached `production` | |
 | HTTP 428 after renewal | CSID renewed but not compliant yet | run the compliance checks with the returned compliance CSID, then the production CSID call (or onboard a new EGS) | 524, 3905 |
-| Cannot find "Onboard new solution" in the Developer Portal | no OTP generation there: sandbox takes any OTP | use `"123345"` | 2337 |
+| Cannot find "Onboard new solution" in the Developer Portal | sandbox OTPs are on the Integration Sandbox page, not under "Onboard new solution" (that is the FATOORA portal, for simulation and production) | log into https://sandbox.zatca.gov.sa/ and open Integration Sandbox | 2337 |
 | `EgsNotReady` "created in X but runs against Y" | `ZatcaEnv` differs from the EGS's | provide the layer of the EGS's environment | |
 | No access to the FATOORA portal | TRN not Active/Reactive, or no ERAD login | taxpayer fixes registration (**verify on zatca.gov.sa**) | 4796 |
 

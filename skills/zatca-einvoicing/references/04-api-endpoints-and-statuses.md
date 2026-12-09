@@ -140,7 +140,7 @@ For debugging only (the kit does this). Replace placeholders; never paste real c
 ```bash
 # 1. Compliance CSID (sandbox)
 curl -sS -X POST "https://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal/compliance" \
-  -H "Accept-Version: V2" -H "Content-Type: application/json" -H "OTP: 123345" \
+  -H "Accept-Version: V2" -H "Content-Type: application/json" -H "OTP: $OTP" \
   -d '{"csr":"<base64 CSR>"}'
 
 # 6. Clearance

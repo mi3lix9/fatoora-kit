@@ -12,7 +12,7 @@ Install `@effect/platform-node` too if you want the file store or a file Outbox 
 
 ## 🧪 Your first invoice with Effect
 
-The sandbox (developer portal) accepts any OTP and issues test certificates, so nothing here is legally binding.
+The sandbox issues test certificates, so nothing here is legally binding. Get its OTP from the Integration Sandbox page of ZATCA's [developer portal](https://sandbox.zatca.gov.sa/) (free developer account).
 
 ```ts
 import { Effect } from "effect"
@@ -36,7 +36,7 @@ const program = Effect.gen(function* () {
   })
 
   // 2. Onboard: CSR, compliance CSID, compliance checks, production CSID.
-  yield* egs.onboard({ otp: "123345" })
+  yield* egs.onboard({ otp: "<OTP>" })
 
   // 3. Build and sign. ICV and PIH are filled in for you.
   const invoice = yield* Invoice.simplified({
@@ -81,7 +81,7 @@ const egs = await zatca.egs.make({
   branch: { name: "Riyadh Main", industry: "Retail" },
   issues: ["simplified"]
 })
-await egs.onboard({ otp: "123345" })
+await egs.onboard({ otp: "<OTP>" })
 
 const invoice = await zatca.invoice.simplified({
   number: "INV-1001",
