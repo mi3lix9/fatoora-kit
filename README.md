@@ -1,86 +1,187 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<div align="center">
 
-# zatca-effect
+<img src="assets/icon.svg" width="96" height="96" alt="fatoora-kit">
 
-ZATCA (Saudi e-invoicing / FATOORA, Phase 2) on [Effect](https://effect.website): invoices, XAdES signing, QR, PDF/A-3, onboarding, reporting and clearance. Pure JS, no Java or OpenSSL at runtime.
+# fatoora-kit
+
+**Saudi e-invoicing (ZATCA / FATOORA Phase 2) for TypeScript.**<br>
+Onboard devices, build and sign invoices, validate them like ZATCA does, submit them, and export XML, QR and PDF/A-3.
+
+[![npm](https://img.shields.io/npm/v/fatoora-kit?color=0b7)](https://www.npmjs.com/package/fatoora-kit)
+[![license](https://img.shields.io/badge/license-MIT-blue)](#-license)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)](https://www.typescriptlang.org)
+[![Effect](https://img.shields.io/badge/built%20on-Effect%20v4-black)](https://effect.website)
+
+[📚 Docs](docs/README.md) · [🚀 Getting started](docs/getting-started.md) · [🤖 Agent skills](#-agent-skills) · [🤝 Contributing](CONTRIBUTING.md)
+
+</div>
+
+> [!NOTE]
+> **Unofficial.** fatoora-kit is a community project. It is not affiliated with, or endorsed by, ZATCA.
+
+## ✨ Why fatoora-kit
+
+- 🧾 **The whole FATOORA API**: compliance CSID, compliance checks, production CSID, renewal, reporting and clearance.
+- 🌍 **Every environment**: developer-portal sandbox, simulation and production, picked with one layer or one option.
+- ✅ **Validates before it sends**: XSD, EN 16931 and KSA business rules, QR, signature and hash chain, with the same issue codes as ZATCA's official SDK, plus a fix hint for each.
+- 📤 **Exports everything**: signed UBL XML, the QR payload (PNG or SVG), and bilingual (Arabic and English) PDF/A-3b invoices and thermal receipts with the XML embedded.
+- 🔗 **Hash chain handled for you**: invoice counter and previous-invoice hash advance atomically per device, even with concurrent signers.
+- 🔌 **Adapters and DI**: storage (memory, file, SQL, or yours), signer (local key or your KMS/HSM), HTTP client and retry queue are all swappable.
+- 🧪 **Testable offline**: a fake FATOORA that you script per call (`"reported"`, `"rejected:BR-KSA-17"`, outages...).
+- ⚡ **Effect or Promises**: a full [Effect](https://effect.website) API, and the same API with `async`/`await` for apps that don't use Effect.
+- 🪶 **Pure JavaScript**: no Java, no OpenSSL, no native modules at runtime.
+
+## 📦 Install
+
+```sh
+npm install fatoora-kit
+# or: bun add fatoora-kit · pnpm add fatoora-kit
+```
+
+## 🚀 Quick start
+
+### With Promises
+
+```ts
+import { Zatca } from "fatoora-kit/promise"
+
+await using zatca = await Zatca.create({ env: "sandbox", store: { path: "./.zatca" } })
+
+// 1. Register a device (EGS) once: CSR, compliance checks, production CSID
+const egs = await zatca.egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
+await egs.onboard({ otp: "123345" }) // OTP from the FATOORA portal
+
+// 2. Build, sign and submit an invoice
+const invoice = await zatca.invoice.simplified({
+  number: "INV-1001",
+  lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }],
+})
+const signed = await egs.sign(invoice) // counter + previous hash, XAdES signature, QR
+await egs.submit(signed)               // validated locally first, then reported to ZATCA
+
+// 3. Export
+const pdf = await zatca.pdf(signed)    // PDF/A-3b with the XML embedded
+const qrPng = zatca.qr.png(signed.qr)
+```
+
+### With Effect
 
 ```ts
 import { Effect } from "effect"
-import { Egs, Invoice, Zatca, ZatcaEnv } from "zatca-effect"
+import { Egs, Invoice, Zatca, ZatcaEnv } from "fatoora-kit"
 
 const program = Effect.gen(function* () {
   const egs = yield* Egs.make({ id: "riyadh-pos-1", seller, device, branch, issues: ["simplified"] })
-  yield* egs.onboard({ otp: "123345" })                       // CSR, compliance CSID, compliance checks, production CSID
+  yield* egs.onboard({ otp: "123345" })
   const invoice = yield* Invoice.simplified({ number: "INV-1001", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }] })
-  const signed = yield* egs.sign(invoice)                     // ICV + PIH chain, XAdES, QR
-  yield* egs.submit(signed)                                   // check locally, then report (simplified) or clear (standard)
+  const signed = yield* egs.sign(invoice)
+  yield* egs.submit(signed)
   return signed.qr
 })
 
-program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox))   // .Simulation, .Production
+program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox)) // or .Simulation, .Production
 ```
 
-Forget `ZatcaEnv` and the program does not compile. `ZatcaEnv` is read when the layer is built: to use another environment provide another `Zatca` layer.
+<details>
+<summary>What are <code>seller</code>, <code>device</code> and <code>branch</code>?</summary>
 
-## Entry points
+```ts
+const seller = {
+  name: "Maximum Speed Tech Supply LTD",
+  vatNumber: "399999999900003",
+  crn: "1010010000",
+  address: { street: "Prince Sultan", building: "2322", district: "Al-Murabba", city: "Riyadh", postalCode: "23333" },
+}
+const device = { solution: "Acme POS", model: "X1", serial: "0001" }
+const branch = { name: "Riyadh Main", industry: "Retail" }
+```
 
-| Import | What |
+</details>
+
+## 🧭 How it fits together
+
+```mermaid
+flowchart LR
+  A[Egs.make] --> B[onboard<br/>CSR · compliance · CSID]
+  B --> C[Invoice.simplified / standard]
+  C --> D[egs.sign<br/>ICV · PIH · XAdES · QR]
+  D --> E{egs.check<br/>XSD · EN · KSA · QR · SIG · PIH}
+  E -- issues --> F[ValidationFailed<br/>nothing sent]
+  E -- ok --> G{type}
+  G -- simplified --> H[report]
+  G -- standard --> I[clear]
+  H & I --> J[XML · QR · PDF/A-3]
+```
+
+## 📥 Entry points
+
+| Import | What you get |
 |---|---|
-| `zatca-effect` | `Egs`, `Invoice`, `Vat`, `Zatca`, `ZatcaEnv`, services (`EgsStore`, `Signer`, `Fatoora`, `Outbox`), all errors |
-| `zatca-effect/promise` | the same API with Promises: `await using zatca = await Zatca.create({ env: "sandbox" })`; `conformance(store)` proves your own store |
-| `zatca-effect/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` (PDF/A-3b with the XML embedded) |
-| `zatca-effect/testing` | `ZatcaTest.layer({ fatoora: ["reported", "rejected:BR-KSA-17"] })`: a fake ZATCA, no network |
-| `zatca-effect/advanced` | `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, local `Checks` |
+| `fatoora-kit` | `Egs`, `Invoice`, `Vat`, `Zatca`, `ZatcaEnv`, the services (`EgsStore`, `Signer`, `Fatoora`, `Outbox`) and every error |
+| `fatoora-kit/promise` | The same API with Promises; failures throw `ZatcaError` |
+| `fatoora-kit/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` |
+| `fatoora-kit/testing` | `ZatcaTest`: a fake FATOORA, no network |
+| `fatoora-kit/advanced` | Low-level building blocks: `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Validation` |
 
-## The EGS handle
-
-`Egs.make` / `Egs.load(id)` / `Egs.list(filter?)` / `Egs.remove(id)` return a handle:
-
-| Method | Does |
-|---|---|
-| `onboard({ otp })` | CSR, compliance CSID, an invoice + credit + debit note per declared kind, production CSID. Resumable; samples use a throwaway chain |
-| `renew({ otp, rotateKey? })` | new production CSID |
-| `status` | `{ id, env, stage, certificate, chain, warnings }` (warns 30 days before expiry) |
-| `sign(info)` | seller from the EGS, `icv = head + 1`, `pih = head.hash`, atomic in `EgsStore.advance` |
-| `check(signed)` | local checks: XSD, EN 16931 and KSA rules, QR, signature, PIH, with the SDK's issue codes; nothing is sent. QR and signature are verified on standard invoices too (the SDK skips them) |
-| `report` / `clear` | the two endpoints, 208/409 are successes |
-| `submit(signed)` | `check`, then report or clear; `ValidationFailed` sends nothing; queues in the `Outbox` on an outage |
-
-## Swap what you need (layers)
-
-`Zatca.make({ store, signer, outbox, fatoora, http })`:
+## 🔌 Bring your own infrastructure
 
 | Service | Default | Swap in |
 |---|---|---|
-| `EgsStore` | `layerMemory` | `layerFile({ dir, encryptionKey })`, `layerSql()`, your own (prove it with `conformance`) |
-| `Signer` | `layerLocal` | `Signer.make(kms)`: the key never leaves the vault |
-| `Fatoora` | `Fatoora.layer` over `Zatca.defaultHttp` (fetch with `redirect: "manual"`, so a 303 "clearance off" reaches it) | `Fatoora.layerWith({ retry })`, `ZatcaTest.fatoora()`, your own client (keep `redirect: "manual"`; a followed redirect on clearance fails with `UnexpectedResponse`) |
-| `Outbox` | none | `Outbox.layerFile({ dir })` (survives restarts), `Outbox.layerSql()`, `Outbox.layerMemory` (lost on restart) |
+| 💾 `EgsStore` | in memory | file (encrypted), SQL (Postgres, MySQL, SQLite, SQL Server), or your own |
+| 🔐 `Signer` | local key | your KMS or HSM: the private key never leaves the vault |
+| 🌐 `Fatoora` | fetch-based client | custom retry policy, proxy, recorder, or the test fake |
+| 📮 `Outbox` | none | file or SQL: invoices queued during an outage survive restarts |
 
-## Your own storage (Promise API)
+Your own store has to pass the same `conformance` suite as the built-in ones. See [Storage and adapters](docs/storage.md).
 
-`Zatca.create({ store })` takes five async callbacks (`get`, `save`, `list`, `remove`, `advance`). The contract:
-`save` rejects a stale `version` and stores `version + 1`; **`advance` stores the new chain head together with `version + 1`**
-(a renewal that read the record before a signature must not be able to write the old ICV/PIH chain back); concurrent `advance`
-calls for one id are serialized. Prove it, in your test suite or at startup:
+## 📚 Documentation
 
-```ts
-import { conformance } from "zatca-effect/promise"
-await conformance(myStore)   // rejects with ZatcaError "ConformanceError": "<step>: <what is wrong>"
+| | |
+|---|---|
+| 🚀 [Getting started](docs/getting-started.md) | Install, onboard a sandbox device, send your first invoice |
+| 🧠 [Concepts](docs/concepts.md) | EGS, CSIDs, the hash chain, reporting vs clearance, environments |
+| 🪪 [Onboarding](docs/onboarding.md) | OTP, compliance checks, production CSID, renewal |
+| 🧾 [Invoices](docs/invoices.md) | Lines, VAT categories, allowances, prepayments, credit and debit notes |
+| 📤 [Submitting](docs/submitting.md) | Report, clear, warnings, retries, the outbox |
+| ✅ [Validation](docs/validation.md) | Pre-submit checks, issue codes, fix hints |
+| 🖨️ [Exports](docs/exports.md) | XML, QR, PDF/A-3 invoices and receipts |
+| 🔌 [Storage and adapters](docs/storage.md) | Stores, signers, HTTP, dependency injection |
+| ⏳ [Promise API](docs/promise-api.md) | Using fatoora-kit without Effect |
+| 🧪 [Testing](docs/testing.md) | The fake FATOORA |
+| 🚨 [Errors](docs/errors.md) | Every error, and what to do about it |
+| 🛠️ [Advanced](docs/advanced.md) | Hashing, signing, QR and CSR by hand |
+
+## 🤖 Agent skills
+
+fatoora-kit ships [agent skills](skills/) so coding agents (Claude Code, Cursor, Codex and others) use it correctly:
+
+| Skill | Teaches |
+|---|---|
+| `fatoora-kit` | The golden path: onboard, sign, validate, submit, export |
+| `fatoora-kit-adapters` | Plugging in your database, KMS, HTTP client and outbox |
+| `fatoora-kit-troubleshooting` | Reading validation issues and ZATCA rejections, and fixing them |
+
+```sh
+# from the npm package you installed (skills stay in step with the package version)
+npx skills sync
+
+# or straight from GitHub, via skills.sh
+npx skills add mi3lix9/zatca-effect
 ```
 
-The Effect equivalent is `EgsStore.conformance(layer)`.
+## 🛡️ Correctness
 
-## Queued invoices survive restarts
+fatoora-kit is checked against ZATCA's official Java SDK (R3.4.8):
 
-A simplified invoice that could not be reported is already signed and with the customer, so the queue must be durable.
-`Zatca.create({ outbox: { path: "./.zatca-outbox" } })` (Promise API) or `Outbox.layerFile({ dir })` keep one JSON file per
-invoice; `outbox: true` / `Outbox.layerMemory` lose them on restart, so `outbox: true` combined with a persistent `store` fails at `Zatca.create`.
+- 🔏 Hashes and QR codes match the SDK on its own sample invoices.
+- ✅ Generated invoices pass the SDK validator, and the local validator gives the same verdicts as the SDK on 266 invoices, plus 21 with a tampered QR, signature or hash.
+- 🖨️ PDFs pass veraPDF as PDF/A-3b.
+- 💾 The SQL store is tested against a real PostgreSQL database.
 
-## Verification
+## 🤝 Contributing
 
-`bunx vitest run` (unit, end-to-end on `ZatcaTest`, SDK goldens), `bun run typecheck`, `bun run build && bun run smoke`.
-`bun scripts/oracle-e2e.ts` re-runs ten `egs.sign` invoices through the official Java SDK (Java 11) and records the output.
-`ZATCA_LIVE=1 bunx vitest run test/live` tries the real developer-portal sandbox.
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the checks to run and how the ZATCA SDK oracle works.
 
-For coding agents: [docs/AGENTS.package.md](docs/AGENTS.package.md).
+## 📄 License
+
+[MIT](package.json). ZATCA, FATOORA and the related names are used only to describe compatibility.
