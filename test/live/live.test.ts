@@ -1,18 +1,28 @@
 /**
- * Opt-in test against the real FATOORA developer-portal sandbox:
+ * Opt-in test against the real FATOORA gateway:
  *
  *   ZATCA_LIVE=1 ZATCA_OTP=<OTP> bunx vitest run test/live
+ *   ZATCA_LIVE=1 ZATCA_ENV=simulation ZATCA_SELLER='<seller JSON>' ZATCA_OTP=<OTP> bunx vitest run test/live
  *
- * ZATCA_OTP comes from the Integration Sandbox page of https://sandbox.zatca.gov.sa/.
+ * Sandbox (default): ZATCA_OTP from the Integration Sandbox page of https://sandbox.zatca.gov.sa/, dummy seller.
+ * Simulation: ZATCA_OTP from the FATOORA portal (main account), ZATCA_SELLER = the taxpayer's real
+ * `Invoice.Seller` as JSON. Production is refused: it would make legally binding invoices.
  * Onboards a fresh EGS, reports a simplified invoice and clears a standard one. Needs network access to
- * gw-fatoora.zatca.gov.sa (not reachable from every network).
+ * gw-fatoora.zatca.gov.sa (not reachable from every network, e.g. through Cloudflare WARP).
  */
 import { assert, describe, it } from "@effect/vitest"
-import { Effect } from "effect"
+import { Effect, Schema } from "effect"
 import { Egs, Invoice, Zatca, ZatcaEnv } from "../../src/index.js"
-import { branch, buyer, device, seller } from "../e2e/helpers.js"
+import { branch, buyer, device, seller as sandboxSeller } from "../e2e/helpers.js"
 
-describe.skipIf(process.env.ZATCA_LIVE === undefined || process.env.ZATCA_OTP === undefined)("live sandbox", () => {
+const envName = process.env.ZATCA_ENV ?? "sandbox"
+if (envName !== "sandbox" && envName !== "simulation") throw new Error(`ZATCA_ENV must be sandbox or simulation, got ${envName}`)
+const env = envName === "simulation" ? ZatcaEnv.Simulation : ZatcaEnv.Sandbox
+const seller = envName === "simulation"
+  ? Schema.decodeUnknownSync(Schema.fromJsonString(Invoice.Seller))(process.env.ZATCA_SELLER ?? "")
+  : sandboxSeller
+
+describe.skipIf(process.env.ZATCA_LIVE === undefined || process.env.ZATCA_OTP === undefined)(`live ${envName}`, () => {
   it.live("onboard, report a simplified invoice, clear a standard one", () =>
     Effect.gen(function*() {
       const egs = yield* Egs.make({ id: `live-${Date.now()}`, seller, device, branch, issues: ["standard", "simplified"] })
@@ -36,5 +46,5 @@ describe.skipIf(process.env.ZATCA_LIVE === undefined || process.env.ZATCA_OTP ==
       const cleared = yield* egs.submit(standard)
       console.log("cleared", JSON.stringify({ ...cleared, clearedXml: undefined }))
       assert.include(["CLEARED", "ACCEPTED_WITH_WARNINGS", "ALREADY_SUBMITTED", "REPORTED"], cleared.status)
-    }).pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox)), { timeout: 180_000 })
+    }).pipe(Effect.provide(Zatca.layer), Effect.provide(env)), { timeout: 180_000 })
 })

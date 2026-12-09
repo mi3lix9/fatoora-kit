@@ -79,7 +79,7 @@ export class InvoiceRejected extends Schema.TaggedError<InvoiceRejected>()("Invo
   retryable: Schema.Literal(false)
 }) {}
 
-/** Credentials (CSID / secret / OTP) were refused: HTTP 401. */
+/** Credentials (CSID / secret / OTP) were refused: HTTP 401/403, or 400 `Invalid-OTP`. */
 export class Unauthorized extends Schema.TaggedError<Unauthorized>()("Unauthorized", {
   message: Schema.String,
   fix: Schema.String,

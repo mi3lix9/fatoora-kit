@@ -234,7 +234,8 @@ export const layerWith = (options: Options = {}): Layer.Layer<Fatoora, never, Za
         const first = wireErrors[0] ?? (body?.code != null ? body : undefined)
         const serverMessage = first?.message ?? ""
 
-        if (status === 401 || status === 403) {
+        // ZATCA answers a refused OTP with 400 Invalid-OTP; it is a credential failure like a 401.
+        if (status === 401 || status === 403 || (op.otp && first?.code === "Invalid-OTP")) {
           const hint = op.otp
             ? "The OTP is wrong or expired (single use, about 1 hour), or this environment does not match the OTP. Generate a new OTP in the Fatoora portal for this environment"
             : op.kind === "csid"

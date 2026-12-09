@@ -174,14 +174,14 @@ describe("Fatoora responses", () => {
       assert.include(e.message, "certificate-permissions")
     }))
 
-  it.effect("400 with the { errors: [...] } envelope (Invalid-OTP) carries a fix", () =>
+  it.effect("400 Invalid-OTP is Unauthorized, like the fake and a 401", () =>
     Effect.gen(function*() {
       const { effect } = run(() => ({ status: 400, body: fixture("errors-invalid-otp") }), (f) => expectError(f.complianceCsid({ csr: "c", otp: "1" })))
       const e = yield* effect
-      assert.strictEqual(e._tag, "InvoiceRejected")
-      if (e._tag !== "InvoiceRejected") return
-      assert.strictEqual(e.errors[0]?.code, "Invalid-OTP")
-      assert.include(e.errors[0]?.fix ?? "", "new OTP")
+      assert.strictEqual(e._tag, "Unauthorized")
+      if (e._tag !== "Unauthorized") return
+      assert.include(e.message, "Invalid-OTP")
+      assert.include(e.fix, "OTP")
     }))
 
   it.effect("400 with a flat { code, message } body", () =>

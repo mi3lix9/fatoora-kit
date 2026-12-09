@@ -81,7 +81,7 @@ Every error is a tagged class with a `_tag`. Catch by tag with `Effect.catchTag`
 | | |
 |---|---|
 | Fields | `message`, `fix`, `retryable: false` |
-| When | HTTP 401 or 403: the CSID, its secret or the OTP was refused |
+| When | HTTP 401 or 403, or 400 `Invalid-OTP`: the CSID, its secret or the OTP was refused |
 | Do | Onboarding: get a fresh OTP and run `onboard({ otp, restart: true })`. Later: the production CSID is invalid or expired, `renew` or onboard again |
 
 ## `FatooraUnavailable`
