@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import type { Issue } from "../../src/Errors.js"
 import { XmlError } from "../../src/Errors.js"
 import { fixFor } from "../../src/Validation/Fixes.js"
-import { validate, validateSync, type Stage } from "../../src/Validation/index.js"
+import { load, validate, validateSync, type Stage } from "../../src/Validation/index.js"
 import { ksaRules } from "../../src/Validation/rules/ksa.generated.js"
 import { formatNumber } from "../../src/Validation/rules/Engine.js"
 import { mutationCases, sampleCases } from "./corpus.js"
@@ -54,7 +54,8 @@ describe("validate", () => {
       expect(filtered.valid).toBe(true)
     }))
 
-  it("validateSync agrees with validate", () => {
+  it("validateSync agrees with validate", async () => {
+    await load()
     expect(validateSync(broken).errors.map((e) => e.code)).toEqual(["BR-KSA-17"])
   })
 })

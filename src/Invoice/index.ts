@@ -6,10 +6,12 @@
  */
 import { Clock, DateTime, Effect, Random, Schema } from "effect"
 import { schemaIssues } from "../internal/schemaIssues.js"
-import { InvalidInput, type Issue } from "../Errors.js"
+import { InvalidInput, type Issue, type XmlError } from "../Errors.js"
+import * as Qr from "../Qr/index.js"
+import { parse as parseXml } from "../Xml/index.js"
 import { build, type Resolved } from "./Calc.js"
 import { check } from "./Check.js"
-import { type Flags, type Info, Input, type Kind } from "./Model.js"
+import { type Flags, Info, Input, type Kind, type Seller } from "./Model.js"
 import { toXml as writeXml } from "./Xml.js"
 
 export * from "./Model.js"
@@ -138,3 +140,23 @@ export const make = (input: MakeInput): Effect.Effect<Info, InvalidInput> => {
  * @returns the XML document
  */
 export const toXml = (info: Info): string => writeXml(info)
+
+/**
+ * The invoice as plain JSON, to send it to the server that signs it (for example from a POS that does
+ * not hold the signing key). `fromJson` reads it back.
+ */
+export const toJson = (info: Info): unknown => Schema.encodeSync(Info)(info)
+
+/** Read an invoice sent as `toJson`. Fails with `InvalidInput` when it is not one. */
+export const fromJson = (json: unknown): Effect.Effect<Info, InvalidInput> =>
+  Schema.decodeUnknownEffect(Info, { errors: "all" })(json).pipe(
+    Effect.mapError((error) => invalid(schemaIssues(error, "Invoice.Info")))
+  )
+
+/**
+ * QR tags 1-5 (seller name, VAT number, time, total, VAT) of an invoice that is not signed yet, as base64
+ * TLV for `Qr.svg` / `Qr.png`. For a preview on the device before the server signs it: the QR for the
+ * customer must be the signed one (`signed.qr`, tags 1-9 on simplified invoices).
+ */
+export const previewQr = (info: Info, seller: Seller): Effect.Effect<string, XmlError> =>
+  Effect.map(parseXml(writeXml(new Info({ ...info, seller }))), (doc) => Qr.encode(Qr.invoiceFields(doc)))

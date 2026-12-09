@@ -14,9 +14,16 @@ import { fixFor } from "./Fixes.js"
 import { compileRules, toIssue, type CompiledRules } from "./rules/Engine.js"
 import { enRules } from "./rules/en.generated.js"
 import { ksaRules } from "./rules/ksa.generated.js"
-import { validateXsd } from "./Xsd.js"
+import { loadXsd, validateXsd, validateXsdSync, xsdLoaded } from "./Xsd.js"
 
 export { formatNumber } from "./rules/Engine.js"
+
+/**
+ * Loads the XSD validator (libxml2-wasm). `validate` does this by itself; await it once before
+ * `validateSync`. Where WebAssembly cannot run (workerd, React Native) the XSD stage then gives one
+ * `XSD-UNAVAILABLE` warning and the other stages still run.
+ */
+export const load = (): Promise<void> => loadXsd().then(() => undefined)
 
 /** Names of the SDK validation stages, in the order the SDK runs them. */
 export type StageName = "XSD" | "EN" | "KSA" | "QR" | "SIGNATURE" | "PIH"
@@ -68,7 +75,10 @@ const schematron = (which: "en" | "ksa", doc: Document): ReadonlyArray<Issue> =>
 }
 
 const builtin: Readonly<Record<"XSD" | "EN" | "KSA", Stage>> = {
-  XSD: { name: "XSD", run: (_doc, xml) => Effect.sync(() => validateXsd(xml)) },
+  XSD: {
+    name: "XSD",
+    run: (_doc, xml) => xsdLoaded() ? Effect.sync(() => validateXsdSync(xml)) : Effect.promise(() => validateXsd(xml))
+  },
   EN: { name: "EN", run: (doc) => Effect.sync(() => schematron("en", doc)) },
   KSA: { name: "KSA", run: (doc) => Effect.sync(() => schematron("ksa", doc)) }
 }
@@ -128,6 +138,7 @@ export const validate = (xml: string, options: ValidateOptions = {}): Effect.Eff
 
 /**
  * Synchronous {@link validate}. Throws `XmlError` for unparseable input.
+ * Await {@link load} once first when the XSD stage runs (it does by default).
  * Extra stages must complete synchronously (`Effect.runSync`).
  */
 export const validateSync = (xml: string, options: ValidateOptions = {}): ValidationReport => {

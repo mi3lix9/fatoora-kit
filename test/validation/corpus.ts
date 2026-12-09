@@ -2,7 +2,9 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { applyEdits, type Mutation } from "../../scripts/lib/mutate.js"
-import { validateSync } from "../../src/Validation/index.js"
+import { load, validateSync } from "../../src/Validation/index.js"
+
+await load()
 
 const fixtures = join(import.meta.dirname, "..", "fixtures")
 const readText = (path: string) => readFileSync(join(fixtures, path), "utf8")

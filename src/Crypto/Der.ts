@@ -90,7 +90,7 @@ export const explicit = (n: number, ...c: ReadonlyArray<Uint8Array>): Uint8Array
 export const integer = (n: bigint): Uint8Array => {
   let hex = n.toString(16)
   if (hex.length % 2 === 1) hex = `0${hex}`
-  let bytes: Uint8Array = Uint8Array.from(Buffer.from(hex, "hex"))
+  let bytes = fromHex(hex)
   if ((bytes[0] ?? 0) >= 0x80) bytes = concat(Uint8Array.of(0), bytes)
   return tlv(0x02, bytes)
 }
@@ -135,14 +135,45 @@ export const bytesToBigInt = (b: Uint8Array): bigint => {
   return n
 }
 
+// Plain helpers instead of Node's Buffer, so the package runs on workerd and React Native.
+const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+const B64_INDEX = new Map([...B64].map((c, i) => [c, i] as const))
+
 /** Lowercase hex of bytes. */
-export const toHex = (b: Uint8Array): string => Buffer.from(b).toString("hex")
+export const toHex = (b: Uint8Array): string => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("")
+
+/** Bytes of an even-length hex string. */
+export const fromHex = (hex: string): Uint8Array =>
+  Uint8Array.from({ length: hex.length >> 1 }, (_, i) => parseInt(hex.slice(i * 2, i * 2 + 2), 16))
 
 /** Standard base64 of bytes. */
-export const toBase64 = (b: Uint8Array): string => Buffer.from(b).toString("base64")
+export const toBase64 = (b: Uint8Array): string => {
+  let out = ""
+  for (let i = 0; i < b.length; i += 3) {
+    const n = (b[i]! << 16) | ((b[i + 1] ?? 0) << 8) | (b[i + 2] ?? 0)
+    out += B64[(n >> 18) & 63]! + B64[(n >> 12) & 63]! +
+      (i + 1 < b.length ? B64[(n >> 6) & 63]! : "=") + (i + 2 < b.length ? B64[n & 63]! : "=")
+  }
+  return out
+}
 
-/** Bytes of a base64 string (whitespace tolerated). */
-export const fromBase64 = (s: string): Uint8Array => Uint8Array.from(Buffer.from(s.replace(/\s+/g, ""), "base64"))
+/** Bytes of a base64 (or base64url) string. Like Node's Buffer, it skips characters outside the alphabet. */
+export const fromBase64 = (s: string): Uint8Array => {
+  const out: Array<number> = []
+  let acc = 0
+  let bits = 0
+  for (const c of s.replace(/=.*$/s, "")) {
+    const v = B64_INDEX.get(c === "-" ? "+" : c === "_" ? "/" : c)
+    if (v === undefined) continue
+    acc = (acc << 6) | v
+    bits += 6
+    if (bits >= 8) {
+      bits -= 8
+      out.push((acc >> bits) & 0xff)
+    }
+  }
+  return Uint8Array.from(out)
+}
 
 /** Wrap DER bytes as a PEM block with 64-column lines. */
 export const toPem = (label: string, der: Uint8Array): string => {

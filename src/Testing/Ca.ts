@@ -11,6 +11,7 @@ import {
   bytesToBigInt,
   concat,
   explicit,
+  fromBase64,
   fromPem,
   integer,
   oid,
@@ -57,7 +58,7 @@ export interface ParsedCsr {
 
 /** Read what the CA needs from `csr` (the base64 of the PEM text, as FATOORA receives it). */
 export const readCsr = (csr: string): ParsedCsr => {
-  const pem = Buffer.from(csr, "base64").toString("utf8")
+  const pem = new TextDecoder().decode(fromBase64(csr))
   const der = fromPem(pem).der
   const request = readTlv(der).tlv
   const [info, , signature] = readChildren(request.value)
@@ -122,5 +123,5 @@ export const issueCertificate = (input: {
 export const serialFrom = (seed: string): bigint => bytesToBigInt(concat(Uint8Array.of(0x11), sha256(utf8(seed)).subarray(0, 15)))
 
 /** FATOORA's `binarySecurityToken`: base64 of the base64 DER certificate. */
-export const tokenOf = (der: Uint8Array): string => Buffer.from(toBase64(der)).toString("base64")
+export const tokenOf = (der: Uint8Array): string => toBase64(new TextEncoder().encode(toBase64(der)))
 

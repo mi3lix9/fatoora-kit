@@ -10,7 +10,6 @@
     "@xmldom/xmldom": "0.9.12",
     "arabic-persian-reshaper": "1.0.1",
     "bidi-js": "1.1.0",
-    "effect": "4.2.1",
     "fontoxpath": "^3.34.0",
     "libxml2-wasm": "^0.7.2",
     "pdf-lib": "1.17.1",
@@ -22,6 +21,8 @@
     "@effect/sql-sqlite-node": "4.2.1",
     "@effect/vitest": "4.2.1",
     "@types/node": "^26.6.11",
+    "effect": "4.2.1",
+    "miniflare": "4",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
@@ -36,6 +37,10 @@
     "./advanced": {
       "types": "./dist/advanced.d.ts",
       "default": "./dist/advanced.js"
+    },
+    "./invoice": {
+      "types": "./dist/invoice.d.ts",
+      "default": "./dist/invoice.js"
     },
     "./pdf": {
       "types": "./dist/pdf.d.ts",
@@ -62,9 +67,12 @@
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run",
     "oracle": "node --experimental-strip-types scripts/oracle.ts",
-    "smoke": "node scripts/smoke-dist.mjs"
+    "smoke": "node scripts/smoke-dist.mjs",
+    "smoke:workerd": "bun scripts/smoke-workerd.ts",
+    "smoke:hermes": "bun scripts/smoke-hermes.ts"
   },
   "peerDependencies": {
+    "effect": "^4.2.1",
     "@effect/platform-node": "4.2.1"
   },
   "peerDependenciesMeta": {
