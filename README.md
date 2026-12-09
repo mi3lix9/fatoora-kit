@@ -167,7 +167,7 @@ fatoora-kit ships [agent skills](skills/) so coding agents (Claude Code, Cursor,
 npx skills sync
 
 # or straight from GitHub, via skills.sh
-npx skills add mi3lix9/zatca-effect
+npx skills add mi3lix9/fatoora-kit
 ```
 
 ## 🛡️ Correctness

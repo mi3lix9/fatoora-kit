@@ -14,8 +14,8 @@ Open an issue with:
 ## 🛠️ Setup
 
 ```sh
-git clone https://github.com/mi3lix9/zatca-effect.git
-cd zatca-effect
+git clone https://github.com/mi3lix9/fatoora-kit.git
+cd fatoora-kit
 bun install
 ```
 
