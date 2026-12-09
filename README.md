@@ -184,4 +184,4 @@ Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) fo
 
 ## 📄 License
 
-[MIT](package.json). ZATCA, FATOORA and the related names are used only to describe compatibility.
+[MIT](LICENSE). ZATCA, FATOORA and the related names are used only to describe compatibility.

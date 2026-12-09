@@ -66,4 +66,4 @@ Run all three before opening a pull request.
 2. Keep each pull request to one topic.
 3. Describe what changed and why, and paste the output of the three checks.
 
-By contributing you agree that your work is released under the [MIT license](package.json).
+By contributing you agree that your work is released under the [MIT license](LICENSE).
