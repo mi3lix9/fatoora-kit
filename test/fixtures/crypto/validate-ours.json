@@ -1,0 +1,206 @@
+{
+  "signingTime": "2026-01-01T00:00:00",
+  "note": "SDK -validate on our Signature.sign output. The SDK skips the QR and SIGNATURE stages for standard invoices.",
+  "samples": {
+    "Simplified/Credit/Simplified_Credit_Note.xml": {
+      "sha256": "eaeed8ee70b5e91e3a762b35d9e4067546b7709283933c99bd4de58ae8ada926",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "QR": "PASSED",
+        "SIGNATURE": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Simplified/Debit/Simplified_Debit_Note.xml": {
+      "sha256": "8af698d33667090b44918e2f16fb0462f591a8473622dbc574c7dd9af0466e39",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "QR": "PASSED",
+        "SIGNATURE": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Simplified/Invoice/Nominal supply invoice.xml": {
+      "sha256": "f6e64835877edd7f8ae28fdb76b7fa4d00595a6ae791aa42710a4ec270810314",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "QR": "PASSED",
+        "SIGNATURE": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Simplified/Invoice/Simplified Tax Invoice with Zero Rated Item.xml": {
+      "sha256": "77d7281729c7660ebfe0050f90fae30aa744026041d17b9a02839c12105e753e",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "QR": "PASSED",
+        "SIGNATURE": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Simplified/Invoice/Simplified_Invoice.xml": {
+      "sha256": "000b460965a49d63a38299abe46a31b3ff8151e3fa5bd2f23f9ac379d8416d16",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "QR": "PASSED",
+        "SIGNATURE": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Credit/Standard_Credit_Note.xml": {
+      "sha256": "ba3a5c444418beec9fd027963ab7318b8d912919896701a1c7bf3c6fddbe8eb7",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Debit/Standard_Debit_Note.xml": {
+      "sha256": "0264d008818e3a9b283031b28203b9bcda205b5bcfb5d848151c85f8e64ceeb7",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Advance Payment adjustments with foreign currency invoice.xml": {
+      "sha256": "d1fe4056b423f8855da64becdd1217d502f9a3026c62155dd9c6ba8f8f0f9ff5",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Advance Payment adjustments with rate change scenarios.xml": {
+      "sha256": "b135034a2eb0d489141a77335414cda6ef7730cbe43d994c82a154ee60c877d1",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Advance Payment adjustments.xml": {
+      "sha256": "a3f794afe0337bd5d6341085056c8c4612a9c3a009ec3b9a41717464e1c85b6a",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Exempt Tax Invoice.xml": {
+      "sha256": "f59309868289a63fb3369a4e4ec59d6068abf70e9b0e3d44271591257047aaa9",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Export invoice.xml": {
+      "sha256": "8de42089bf6e026b373fb951a1b1653c0338e3f49ee39e1ac4e12e6cf22bf327",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Out of Scope Standard Tax Invoice.xml": {
+      "sha256": "6aa72922b94eb35379ea5d285d4b1bb3cee9d6dc874c3f858990a577e50905a3",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Self-billing invoice.xml": {
+      "sha256": "526016d8c38d67e5168de0cffc32d36fe7205559d2af8e9b48bda303c774ba99",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Standard Invoice with Document Level Charge.xml": {
+      "sha256": "3552312190d90f105529c6f2750cad78d537f1281ce95d9a5bab352b2857a8b0",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Standard Invoice with Payable Rounding Adjustment.xml": {
+      "sha256": "fbd149e05fc4cf3ab20b266265467ba991b1f40f67843a9129df954db8921786",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Standard_Invoice.xml": {
+      "sha256": "457c6c78c328f2ec9b885400f2b6c3b567e07de8e5c5fa34afc8762606823912",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Summary Invoice.xml": {
+      "sha256": "5256bac9afa17dbabf5594846ad2206f7bd57f2989a2b3a249df3a00490b4f71",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    },
+    "Standard/Invoice/Third party billing.xml": {
+      "sha256": "e16ff6d68491f5f8d3286faa1a910c7b9ed005a15d08f2ff3c49661380038492",
+      "stages": {
+        "XSD": "PASSED",
+        "EN": "PASSED",
+        "KSA": "PASSED",
+        "PIH": "PASSED",
+        "GLOBAL": "PASSED"
+      }
+    }
+  }
+}

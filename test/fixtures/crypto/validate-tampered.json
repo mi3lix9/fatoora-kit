@@ -1,0 +1,12 @@
+{
+  "sample": "Simplified/Invoice/Simplified_Invoice.xml",
+  "stages": {
+    "XSD": "PASSED",
+    "EN": "FAILED",
+    "KSA": "PASSED",
+    "QR": "FAILED",
+    "SIGNATURE": "FAILED",
+    "PIH": "PASSED",
+    "GLOBAL": "FAILED"
+  }
+}
