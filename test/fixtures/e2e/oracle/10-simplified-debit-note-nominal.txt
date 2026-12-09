@@ -1,0 +1,9 @@
+case: 10-simplified-debit-note-nominal
+[INFO] ValidationProcessorImpl - [XSD] validation result : PASSED
+[INFO] ValidationProcessorImpl - [EN] validation result : PASSED
+[INFO] ValidationProcessorImpl - [KSA] validation result : PASSED
+[INFO] ValidationProcessorImpl - [QR] validation result : PASSED
+[INFO] ValidationProcessorImpl - [SIGNATURE] validation result : PASSED
+[INFO] ValidationProcessorImpl - [PIH] validation result : PASSED
+[INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED
+RESULT: PASSED

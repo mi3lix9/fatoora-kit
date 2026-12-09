@@ -52,12 +52,22 @@
     "dist",
     "src",
     "assets/fonts",
-    "AGENTS.md"
+    "assets/icc",
+    "docs/AGENTS.package.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run",
-    "oracle": "node --experimental-strip-types scripts/oracle.ts"
+    "oracle": "node --experimental-strip-types scripts/oracle.ts",
+    "smoke": "node scripts/smoke-dist.mjs"
+  },
+  "peerDependencies": {
+    "@effect/platform-node": "4.2.1"
+  },
+  "peerDependenciesMeta": {
+    "@effect/platform-node": {
+      "optional": true
+    }
   }
 }

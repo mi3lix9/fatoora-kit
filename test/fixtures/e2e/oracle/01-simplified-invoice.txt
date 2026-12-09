@@ -1,0 +1,9 @@
+case: 01-simplified-invoice
+[INFO] ValidationProcessorImpl - [XSD] validation result : PASSED
+[INFO] ValidationProcessorImpl - [EN] validation result : PASSED
+[INFO] ValidationProcessorImpl - [KSA] validation result : PASSED
+[INFO] ValidationProcessorImpl - [QR] validation result : PASSED
+[INFO] ValidationProcessorImpl - [SIGNATURE] validation result : PASSED
+[INFO] ValidationProcessorImpl - [PIH] validation result : PASSED
+[INFO] InvoiceValidationService -  *** GLOBAL VALIDATION RESULT = PASSED
+RESULT: PASSED
