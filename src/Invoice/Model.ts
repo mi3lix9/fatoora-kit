@@ -32,12 +32,13 @@ export const IsoDate = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$
 /** `HH:mm:ss`, local Saudi time. */
 export const IsoTime = Schema.String.check(Schema.isPattern(/^\d{2}:\d{2}:\d{2}$/))
 
+/** Every part is optional: ZATCA only warns (BR-KSA-09/37/66) when the seller address is partial. */
 export const Address = Schema.Struct({
-  street: Schema.String,
-  building: Schema.String, // BR-KSA-37: 4 digits for Saudi addresses
-  district: Schema.String,
-  city: Schema.String,
-  postalCode: Schema.String, // BR-KSA-66: 5 digits for Saudi addresses
+  street: Schema.optionalKey(Schema.String),
+  building: Schema.optionalKey(Schema.String), // BR-KSA-37: 4 digits
+  district: Schema.optionalKey(Schema.String),
+  city: Schema.optionalKey(Schema.String),
+  postalCode: Schema.optionalKey(Schema.String), // BR-KSA-66: 5 digits
   additionalNumber: Schema.optionalKey(Schema.String),
   province: Schema.optionalKey(Schema.String),
   /** ISO 3166-1 alpha-2, default "SA". */
@@ -173,6 +174,24 @@ export type PrepaymentInput = typeof PrepaymentInput.Type
 export const PaymentMeans = Schema.Literals(["cash", "credit", "bank-transfer", "card", "other"])
 export type PaymentMeans = typeof PaymentMeans.Type
 
+/** `means` as callers write it: a name, or the UNTDID 4461 code itself (10, 30, 42, 48 or 1 for other; BR-KSA-16). */
+export const PaymentMeansInput = Schema.Literals([...PaymentMeans.literals, "10", "30", "42", "48", "1"])
+
+/** One tender. `terms` (PaymentTerms) is invoice-wide: the first one given is written. */
+export const PaymentInput = Schema.Struct({
+  means: PaymentMeansInput,
+  terms: Schema.optionalKey(Schema.String),
+  account: Schema.optionalKey(Schema.String)
+})
+export type PaymentInput = typeof PaymentInput.Type
+
+export const Payment = Schema.Struct({
+  means: PaymentMeans,
+  terms: Schema.optionalKey(Schema.String),
+  account: Schema.optionalKey(Schema.String)
+})
+export type Payment = typeof Payment.Type
+
 export const Flags = Schema.Struct({
   thirdParty: Schema.optionalKey(Schema.Boolean),
   nominal: Schema.optionalKey(Schema.Boolean),
@@ -218,11 +237,10 @@ export const Input = Schema.Struct({
   paid: Schema.optionalKey(AmountInput),
   /** Payable rounding amount (BT-114). */
   rounding: Schema.optionalKey(AmountInput),
-  payment: Schema.optionalKey(Schema.Struct({
-    means: PaymentMeans,
-    terms: Schema.optionalKey(Schema.String),
-    account: Schema.optionalKey(Schema.String)
-  })),
+  /** One tender; the same as `payments: [payment]`. Give at most one of `payment` and `payments`. */
+  payment: Schema.optionalKey(PaymentInput),
+  /** A sale paid several ways: one PaymentMeans per distinct `means`, in this order. */
+  payments: Schema.optionalKey(Schema.NonEmptyArray(PaymentInput)),
   /** Free text notes (BT-22). */
   notes: Schema.optionalKey(Schema.Array(Schema.String)),
   /** Purchase order (BT-13) and contract (BT-12) references. */
@@ -328,11 +346,8 @@ export class Info extends Schema.Class<Info>("fatoora-kit/Invoice/Info")({
   charges: Schema.Array(Adjustment),
   vatBreakdown: Schema.Array(VatBreakdown),
   totals: Totals,
-  payment: Schema.optionalKey(Schema.Struct({
-    means: PaymentMeans,
-    terms: Schema.optionalKey(Schema.String),
-    account: Schema.optionalKey(Schema.String)
-  })),
+  /** Distinct tenders in payment order; empty when none was given. */
+  payments: Schema.Array(Payment),
   notes: Schema.Array(Schema.String),
   orderReference: Schema.optionalKey(Schema.String),
   contractReference: Schema.optionalKey(Schema.String),

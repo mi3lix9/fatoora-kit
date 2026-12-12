@@ -67,7 +67,7 @@ export const flagLabels = (info: Info, labels: Labels): Array<Label> => {
   return out
 }
 
-export const paymentLabel = (means: NonNullable<Info["payment"]>["means"], labels: Labels): Label => {
+export const paymentLabel = (means: Info["payments"][number]["means"], labels: Labels): Label => {
   switch (means) {
     case "cash":
       return labels.cash

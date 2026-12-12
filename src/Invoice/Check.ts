@@ -233,21 +233,13 @@ export const check = (kind: Kind, input: Input): Array<Issue> => {
     }
   }
 
-  // Seller (BR-KSA-08, BR-KSA-37, BR-KSA-66)
+  // Seller (BR-KSA-08). BR-KSA-09/37/66 are warnings in ZATCA: PreSubmit reports them from the XML.
   const seller = input.seller
   if (seller !== undefined) {
     if (seller.crn === undefined && seller.otherId === undefined) {
       issues.push(issue("BR-KSA-08", ["seller", "crn"], "The seller needs an identification (CRN, MOM, MLS, 700, SAG or OTH)", "Set seller.crn or seller.otherId"))
     } else if (seller.crn !== undefined && seller.otherId !== undefined) {
       issues.push(issue("BR-KSA-08", ["seller", "otherId"], "Give exactly one seller identification", "Remove seller.crn or seller.otherId"))
-    }
-    if (isSaudi(seller.address.country)) {
-      if (!/^\d{4}$/.test(seller.address.building)) {
-        issues.push(issue("BR-KSA-37", ["seller", "address", "building"], "The seller building number must be 4 digits", "Use the 4 digit building number of the national address"))
-      }
-      if (!/^\d{5}$/.test(seller.address.postalCode)) {
-        issues.push(issue("BR-KSA-66", ["seller", "address", "postalCode"], "The seller postal code must be 5 digits", "Use the 5 digit postal code of the national address"))
-      }
     }
   }
 

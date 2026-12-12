@@ -41,6 +41,7 @@ export const signedInvoice = (input: { readonly uuid: string; readonly issueDate
         rounding: "0.00",
         payable: "115.00"
       },
+      payments: [],
       notes: [],
       icv: 1,
       pih: "x"

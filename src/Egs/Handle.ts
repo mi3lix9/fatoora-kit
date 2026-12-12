@@ -269,7 +269,7 @@ const makeCsr = (record: Record, env: ZatcaEnv["Service"], key: KeyRef) => {
     device: record.device,
     branch: record.branch,
     issues: record.issues,
-    address: `${a.building} ${a.street}, ${a.district}, ${a.city} ${a.postalCode}`,
+    address: [a.building, a.street, a.district, a.city, a.postalCode].filter((part) => part !== undefined && part !== "").join(" "),
     key
   })
 }
@@ -471,7 +471,7 @@ export const handle = (id: string): Handle => {
       })
     }
     const store = yield* EgsStore
-    const withSeller = new Info({ ...info, seller: current.seller })
+    const withSeller = yield* Invoice.decode({ ...info, seller: current.seller })
     return yield* store.advance(id, (head) =>
       Effect.map(
         signChained({ info: withSeller, certificate, key: current.key, egsId: id, head }),

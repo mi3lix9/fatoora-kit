@@ -225,7 +225,7 @@ describe("price discount and normalisation", () => {
   it.effect("credit and debit notes default the payment means to cash", () =>
     Effect.gen(function*() {
       const info = yield* simple({ type: "credit-note", original: { number: "INV-0" }, reason: "Returned", lines: [{ name: "x", quantity: 1, unitPrice: 1 }] })
-      expect(info.payment).toEqual({ means: "cash" })
+      expect(info.payments).toEqual([{ means: "cash" }])
       expect(info.original).toEqual([{ number: "INV-0" }])
     }))
 

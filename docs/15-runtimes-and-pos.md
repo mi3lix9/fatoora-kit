@@ -115,7 +115,7 @@ export const checkout = Effect.gen(function*() {
 - **The chain is yours.** `counter` is this invoice's ICV (previous + 1, starting at 1) and `previousHash` the previous invoice's `hash` (the first one uses `NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==`). Store the new head before showing the receipt, and never sign two invoices with one counter on one device.
 - **The server reports, it does not sign.** Check the XML there before sending it on (`Validation` / `PreSubmit.validate(xml, { previousHash })` from `fatoora-kit/advanced`; the XSD check needs Node). The EGS record's own chain head on the server is not advanced by device signing.
 - **The key is on the device.** Fetch it over a protected channel at onboarding and keep it in the platform secure store; one EGS belongs to one device.
-- `Device.signPromise(info, options)` is the same call for plain Promises. Errors: `CryptoError` (unreadable key or certificate), `XmlError` (no seller).
+- `Device.signPromise(info, options)` is the same call for plain Promises. Errors: `CryptoError` (unreadable key or certificate), `InvalidInput` (the invoice or `seller` is not a valid `Info`: rule id, path, fix), `XmlError` (no seller). A seller address with only some parts signs; ZATCA reports BR-KSA-09/37/66 as warnings. A sale paid several ways: `payments: [{ means: "cash" }, { means: "card" }]` (see [Invoices](04-invoices.md)).
 
 ## 🧱 Consuming the source in a monorepo
 

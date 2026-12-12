@@ -84,7 +84,7 @@ export const layoutReceipt = (sheet: Sheet, input: ReceiptInput): number => {
     centered(`${labels.vatShort.en} ${seller.vatNumber}`)
     centered(`${labels.vatShort.ar} ${seller.vatNumber}`)
     const a = seller.address
-    centered([a.street, a.building, a.district, a.city, a.postalCode].filter((p) => p.length > 0).join(", "), { color: GREY })
+    centered([a.street, a.building, a.district, a.city, a.postalCode].filter((p): p is string => p !== undefined && p.length > 0).join(", "), { color: GREY })
     const arAddress = arabicAddressText(arabic.seller?.address)
     if (arAddress !== undefined) centered(arAddress.replace(/\n/g, "، "), { color: GREY })
   }
@@ -138,9 +138,8 @@ export const layoutReceipt = (sheet: Sheet, input: ReceiptInput): number => {
   if (!isZero(t.rounding)) row(labels.rounding, t.rounding)
   row(labels.payable, `${t.payable} ${info.currency}`, { bold: true, size: size + 1.4 })
   if (info.currency !== "SAR") row(labels.vatTotalSar, t.vatInSar)
-  if (info.payment !== undefined) {
-    const p = paymentLabel(info.payment.means, labels)
-    row(labels.paymentMeans, p.en, { arabicLabel: false })
+  if (info.payments.length > 0) {
+    row(labels.paymentMeans, info.payments.map((payment) => paymentLabel(payment.means, labels).en).join(", "), { arabicLabel: false })
   }
   rule()
 

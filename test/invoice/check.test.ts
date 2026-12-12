@@ -51,8 +51,6 @@ const rows: ReadonlyArray<Row> = [
   // seller
   ["seller without an id", "standard", { ...std, seller: { ...seller, crn: undefined } }, "BR-KSA-08", ["seller", "crn"]],
   ["seller with two ids", "standard", { ...std, seller: { ...seller, otherId: { scheme: "MOM", value: "1" } } }, "BR-KSA-08", ["seller", "otherId"]],
-  ["seller building with 3 digits", "standard", { ...std, seller: { ...seller, address: { ...seller.address, building: "123" } } }, "BR-KSA-37", ["seller", "address", "building"]],
-  ["seller postal code with 4 digits", "standard", { ...std, seller: { ...seller, address: { ...seller.address, postalCode: "2333" } } }, "BR-KSA-66", ["seller", "address", "postalCode"]],
   ["seller VAT number not starting with 3", "standard", { ...std, seller: { ...seller, vatNumber: "199999999900003" } }, "BR-KSA-39", ["seller", "vatNumber"]],
   ["buyer VAT number not ending with 3", "standard", { ...std, buyer: { ...buyer, vatNumber: "399999999800001" } }, "BR-KSA-44", ["buyer", "vatNumber"]],
   // VAT

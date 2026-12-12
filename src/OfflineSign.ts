@@ -8,9 +8,8 @@ import { Effect } from "effect"
 import { parse as parseCertificate } from "./Crypto/Certificate.js"
 import { layerLocal } from "./Crypto/LocalSigner.js"
 import { localRef, parsePem } from "./Crypto/Keys.js"
-import type { CryptoError, XmlError } from "./Errors.js"
-import { Info } from "./Invoice/Model.js"
-import type { Seller } from "./Invoice/Model.js"
+import type { CryptoError, InvalidInput, XmlError } from "./Errors.js"
+import type { Info, Seller } from "./Invoice/Model.js"
 import * as Invoice from "./Invoice/index.js"
 import * as Signature from "./Signature.js"
 
@@ -44,13 +43,13 @@ export interface Signed {
 
 /**
  * Sign a built invoice (`Invoice.simplified` / `Invoice.standard`) on the device. Fails with
- * `CryptoError` for an unreadable key or certificate and `XmlError` when the invoice has no seller.
+ * `CryptoError` for an unreadable key or certificate, `InvalidInput` (rule id, path, fix) when the invoice or seller is not a valid `Info`, and `XmlError` when the invoice has no seller.
  */
-export const sign = (invoice: Info, options: SignOptions): Effect.Effect<Signed, CryptoError | XmlError> =>
+export const sign = (invoice: Info, options: SignOptions): Effect.Effect<Signed, CryptoError | InvalidInput | XmlError> =>
   Effect.gen(function*() {
     const scalar = yield* parsePem(options.privateKey)
     const certificate = yield* parseCertificate(options.certificate)
-    const chained = new Info({
+    const chained = yield* Invoice.decode({
       ...invoice,
       ...(options.seller === undefined ? {} : { seller: options.seller }),
       icv: options.counter,
