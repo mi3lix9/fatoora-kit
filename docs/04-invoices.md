@@ -47,7 +47,8 @@ Amounts are decimal strings (`"14.00"`) or finite numbers. Strings are exact.
 | `prepayments` | array | See [Prepayments](#-prepayments) |
 | `paid` | amount | Already paid, excluding prepayment invoices (BT-113) |
 | `rounding` | amount | Payable rounding (BT-114) |
-| `payment` | `{ means, terms?, account? }` | `means`: `cash`, `credit`, `bank-transfer`, `card`, `other` |
+| `payment` | `{ means, terms?, account? }` | `means`: `cash`, `credit`, `bank-transfer`, `card`, `other`, or the UNTDID 4461 code itself (`"10"`, `"30"`, `"42"`, `"48"`, `"1"`; BR-KSA-16) |
+| `payments` | array of `payment` | A sale paid several ways: one `PaymentMeans` per distinct `means`, in this order. Not together with `payment`. `terms` is invoice-wide: the first one given is written |
 | `flags` | object | `thirdParty`, `nominal`, `summary`; standard also `export`, `selfBilled` |
 | `notes` | string[] | Free text (BT-22) |
 | `orderReference`, `contractReference` | string | BT-13, BT-12 |
@@ -74,12 +75,21 @@ export const buyer: Invoice.Buyer = {
 
 | Field | Rule |
 |---|---|
-| `building` | 4 digits for Saudi addresses |
-| `postalCode` | 5 digits for Saudi addresses |
+| Seller `address` parts | All optional: `street`, `building`, `district`, `city`, `postalCode`. ZATCA only warns (BR-KSA-09/37/66), so the invoice builds and signs, and `PreSubmit.validate` / `egs.check` list those warnings. Fill all of them when you have them |
+| `building` | 4 digits for Saudi addresses (BR-KSA-37, a warning on the seller) |
+| `postalCode` | 5 digits for Saudi addresses (BR-KSA-66, a warning on the seller) |
 | `address.country` | ISO alpha-2, default `SA` |
 | Seller ID | `crn`, or `otherId` with scheme `CRN`, `MOM`, `MLS`, `700`, `SAG`, `OTH` |
 | Buyer ID | `vatNumber`, or `otherId` with scheme `TIN`, `CRN`, `MOM`, `MLS`, `700`, `SAG`, `NAT`, `GCC`, `IQA`, `PAS`, `OTH` |
 | `groupVatNumber` | VAT groups: the group number goes in the certificate |
+
+Paid with cash and card:
+
+```ts
+Invoice.simplified({ number: "POS-1", lines, payments: [{ means: "cash" }, { means: "card" }] }) // codes 10 and 48
+```
+
+`Invoice.decode(plain)` turns a plain object (an `Info` that went through JSON) back into an `Info`, failing with `InvalidInput` instead of throwing.
 
 ## 🧱 Lines
 
@@ -225,7 +235,7 @@ export const creditNote = Effect.gen(function* () {
 |---|---|
 | BR-KSA-17 | `reason` is required |
 | BR-KSA-56 | `original` is required |
-| Payment means | Default `cash` on notes |
+| Payment means | Default `cash` on notes; with `payments`, each `PaymentMeans` carries the reason (`InstructionNote`) |
 
 Notes take part in the PIH chain like any invoice: sign them with `egs.sign`.
 

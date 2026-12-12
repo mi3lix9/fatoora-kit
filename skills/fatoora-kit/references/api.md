@@ -29,7 +29,7 @@ Egs.remove(id)          // deletes key, credentials and chain
 
 Input shapes are Effect Schemas: `Invoice.Seller`, `Egs.Device`, `Egs.Branch` (types also exported from `fatoora-kit/promise` as `Seller`, `Device`, `Branch`).
 
-`seller`: `{ name, vatNumber, crn? | otherId?: { scheme, value }, address: { street, building (4 digits), district, city, postalCode (5 digits), additionalNumber?, province?, country? = "SA" }, groupVatNumber? }`. `branch.name` is the CSR organizational unit.
+`seller`: `{ name, vatNumber, crn? | otherId?: { scheme, value }, address: { street?, building? (4 digits), district?, city?, postalCode? (5 digits), additionalNumber?, province?, country? = "SA" } (every part optional: ZATCA only warns BR-KSA-09/37/66; the CSR address joins the parts given), groupVatNumber? }`. `branch.name` is the CSR organizational unit.
 
 Handle (`egs`):
 
@@ -50,7 +50,7 @@ Handle (`egs`):
 
 ## `Invoice`
 
-`Invoice.simplified(input)`, `Invoice.standard(input)`, `Invoice.make({ kind, ...input })` (JSON/CLI entry), each `Effect<Info, InvalidInput>`. `Invoice.toXml(info)` (unsigned UBL), `Invoice.parse(xml)`.
+`Invoice.simplified(input)`, `Invoice.standard(input)`, `Invoice.make({ kind, ...input })` (JSON/CLI entry), each `Effect<Info, InvalidInput>`. `Invoice.toXml(info)` (unsigned UBL), `Invoice.parse(xml)`, `Invoice.decode(plain)` (plain object or JSON back to `Info`, `Effect<Info, InvalidInput>`).
 
 Input fields (`number` and `lines` required):
 
@@ -67,7 +67,8 @@ Input fields (`number` and `lines` required):
 | `allowances?`, `charges?` | `{ amount, reason?, reasonCode?, vat? }`; charges need `reasonCode` (UNTDID 7161, e.g. `"CG"`) |
 | `prepayments?` | `{ invoice: InvoiceRef, amount, vat?, name? }` |
 | `paid?`, `rounding?` | BT-113, BT-114 |
-| `payment?` | `{ means: "cash" \| "credit" \| "bank-transfer" \| "card" \| "other", terms?, account? }` |
+| `payment?` | `{ means: "cash" \| "credit" \| "bank-transfer" \| "card" \| "other" \| "10" \| "30" \| "42" \| "48" \| "1", terms?, account? }` (a code is the UNTDID 4461 value, BR-KSA-16) |
+| `payments?` | non-empty array of `payment`: split tender, one PaymentMeans per distinct means in order; not with `payment`. `Info.payments` is always an array |
 | `notes?`, `orderReference?`, `contractReference?` | free text and references |
 
 `Vat`: `Vat.standard`, `Vat.zero(code, reason?)`, `Vat.exempt(code, reason?)`, `Vat.outOfScope(reason)`; codes are `VATEX-SA-*` (`Vat.reasonText`, `Vat.categoryOfCode`).
@@ -109,7 +110,7 @@ Device.sign(info: Invoice.Info, options: {
   previousHash: string    // previous invoice's hash (first: INITIAL_PIH)
   seller?: Invoice.Seller // when info.seller is not set
   signingTime?: string    // YYYY-MM-DDThh:mm:ss UTC, default now
-}): Effect<Device.Signed, CryptoError | XmlError>
+}): Effect<Device.Signed, CryptoError | InvalidInput | XmlError>
 Device.signPromise(info, options): Promise<Device.Signed>
 // Device.Signed = { invoice: Info (icv, pih set), xml, hash, qr }   qr = base64 TLV, tags 1-9
 ```

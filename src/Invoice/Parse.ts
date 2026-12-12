@@ -126,11 +126,11 @@ const readSeller = (wrapper: Element | undefined): Seller | undefined => {
   if (party === undefined || (party.name === undefined && party.vatNumber === undefined && party.address === undefined)) return undefined
   const a = party.address
   const address = {
-    street: required(a?.street, "seller street"),
-    building: required(a?.building, "seller building number"),
-    district: required(a?.district, "seller district"),
-    city: required(a?.city, "seller city"),
-    postalCode: required(a?.postalCode, "seller postal code"),
+    ...maybe("street", a?.street),
+    ...maybe("building", a?.building),
+    ...maybe("district", a?.district),
+    ...maybe("city", a?.city),
+    ...maybe("postalCode", a?.postalCode),
     ...maybe("additionalNumber", a?.additionalNumber),
     ...maybe("province", a?.province),
     ...maybe("country", a?.country)
@@ -289,9 +289,12 @@ const parseDocument = (xml: string): Info => {
   const pih = text(cbc(cac(reference("PIH"), "Attachment"), "EmbeddedDocumentBinaryObject"))
 
   const paymentMeans = cac(invoice, "PaymentMeans")
-  const meansCode = textOf(paymentMeans, "PaymentMeansCode")
   const terms = textOf(cac(invoice, "PaymentTerms"), "Note")
-  const account = textOf(cac(paymentMeans, "PayeeFinancialAccount"), "ID")
+  const payments = kids(invoice, CAC, "PaymentMeans").flatMap((element, index) => {
+    const code = textOf(element, "PaymentMeansCode")
+    const account = textOf(cac(element, "PayeeFinancialAccount"), "ID")
+    return code === undefined ? [] : [{ means: PAYMENT_MEANS[code] ?? "other", ...(index === 0 ? maybe("terms", terms) : {}), ...maybe("account", account) }]
+  })
   const delivery = cac(invoice, "Delivery")
   const supplyStart = textOf(delivery, "ActualDeliveryDate")
   const supplyEnd = textOf(delivery, "LatestDeliveryDate")
@@ -331,9 +334,7 @@ const parseDocument = (xml: string): Info => {
       rounding: optionalAmount("PayableRoundingAmount"),
       payable: amountText(textOf(monetary, "PayableAmount"), "PayableAmount")
     },
-    ...(meansCode === undefined
-      ? {}
-      : { payment: { means: PAYMENT_MEANS[meansCode] ?? "other", ...maybe("terms", terms), ...maybe("account", account) } }),
+    payments,
     notes: kids(invoice, CBC, "Note").flatMap((note) => text(note) ?? []),
     ...maybe("orderReference", textOf(cac(invoice, "OrderReference"), "ID")),
     ...maybe("contractReference", textOf(cac(invoice, "ContractDocumentReference"), "ID")),

@@ -17,6 +17,9 @@ import {
   type Kind,
   type Line,
   type LineInput,
+  type Payment,
+  type PaymentInput,
+  type PaymentMeans,
   type PrepaymentInput,
   type Seller,
   type Vat,
@@ -139,6 +142,21 @@ const buildBreakdown = (
 
 const withCountry = <A extends { readonly country?: string }>(address: A): A => ({ ...address, country: address.country ?? "SA" })
 
+const MEANS_BY_CODE: Record<string, PaymentMeans> = { "10": "cash", "30": "credit", "42": "bank-transfer", "48": "card", "1": "other" }
+
+/** Names for codes, then one entry per distinct means: the first wins. */
+const buildPayments = (list: ReadonlyArray<PaymentInput>): Array<Payment> => {
+  const seen = new Set<PaymentMeans>()
+  const out: Array<Payment> = []
+  for (const entry of list) {
+    const means = MEANS_BY_CODE[entry.means] ?? (entry.means as PaymentMeans)
+    if (seen.has(means)) continue
+    seen.add(means)
+    out.push({ ...entry, means })
+  }
+  return out
+}
+
 const normalizeSeller = (seller: Seller): Seller => {
   const { otherId, crn, ...rest } = seller
   const isCrn = otherId?.scheme === "CRN"
@@ -189,7 +207,7 @@ export const build = (kind: Kind, input: Input, resolved: Resolved): Info => {
 
   const isNote = type === "credit-note" || type === "debit-note"
   const original = input.original === undefined ? [] : Array.isArray(input.original) ? input.original : [input.original]
-  const payment = input.payment ?? (isNote ? { means: "cash" as const } : undefined)
+  const payments = buildPayments(input.payments ?? (input.payment !== undefined ? [input.payment] : isNote ? [{ means: "cash" as const }] : []))
   const buyerAddress = input.buyer?.address
 
   return new Info({
@@ -232,7 +250,7 @@ export const build = (kind: Kind, input: Input, resolved: Resolved): Info => {
       rounding: money(rounding),
       payable: money(payable)
     },
-    ...(payment === undefined ? {} : { payment }),
+    payments,
     notes: input.notes ?? [],
     ...(input.orderReference === undefined ? {} : { orderReference: input.orderReference }),
     ...(input.contractReference === undefined ? {} : { contractReference: input.contractReference })

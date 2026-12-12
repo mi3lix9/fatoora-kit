@@ -85,7 +85,7 @@ const info = yield* Invoice.standard({
   buyer: { name: "Buyer Co", vatNumber: "399999999800003", address: { street: "Salah Al-Din", building: "1111", district: "Al-Murooj", city: "Riyadh", postalCode: "12222" } },
   supplyDate: "2026-12-09", // required on standard invoices
   lines: [{ name: "Consulting", quantity: 10, unitPrice: "500.00", unitCode: "HUR" }],
-  payment: { means: "bank-transfer", terms: "Net 30" }
+  payment: { means: "bank-transfer", terms: "Net 30" } // split tender: payments: [{ means: "cash" }, { means: "card" }]
 })
 const signed = yield* egs.sign(info)
 const result = yield* egs.submit(signed)

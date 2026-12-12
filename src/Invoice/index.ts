@@ -84,6 +84,15 @@ const construct = Effect.fnUntraced(function*(kind: Kind, raw: unknown): Effect.
 })
 
 /**
+ * Read a plain object (an `Info` that went through JSON or was edited by hand) back into an `Info`.
+ * Fails with `InvalidInput`, with the path of each bad field, instead of throwing.
+ */
+export const decode = (raw: unknown): Effect.Effect<Info, InvalidInput> =>
+  Schema.decodeUnknownEffect(Info, { errors: "all" })(dropUndefined(raw)).pipe(
+    Effect.mapError((error) => invalid(schemaIssues(error, "Invoice.Info")))
+  )
+
+/**
  * Build a simplified (B2C, reporting) invoice, credit note, debit note or
  * prepayment. Fails with `InvalidInput` listing every problem with its rule
  * id, path and fix. The uuid defaults to a random v4, the issue date and time

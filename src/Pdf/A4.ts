@@ -170,9 +170,12 @@ export const layoutA4 = (sheet: Sheet, input: A4Input): void => {
     add(labels.originalInvoice, info.original.map((r) => joinPresent(r.number, r.issueDate !== undefined ? `(${r.issueDate})` : undefined)).join("\n"))
   }
   if (info.reason !== undefined) add(labels.reason, info.reason)
-  if (info.payment !== undefined) add(labels.paymentMeans, undefined, undefined, paymentLabel(info.payment.means, labels))
-  if (info.payment?.terms !== undefined) add(labels.paymentTerms, info.payment.terms)
-  if (info.payment?.account !== undefined) add(labels.paymentAccount, info.payment.account)
+  for (const payment of info.payments) {
+    add(labels.paymentMeans, undefined, undefined, paymentLabel(payment.means, labels))
+    if (payment.account !== undefined) add(labels.paymentAccount, payment.account)
+  }
+  const terms = info.payments.find((payment) => payment.terms !== undefined)?.terms
+  if (terms !== undefined) add(labels.paymentTerms, terms)
   if (info.orderReference !== undefined) add(labels.orderReference, info.orderReference)
   if (info.contractReference !== undefined) add(labels.contractReference, info.contractReference)
 

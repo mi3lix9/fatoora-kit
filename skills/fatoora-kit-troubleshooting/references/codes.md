@@ -26,7 +26,7 @@ When you build with `Invoice.simplified/standard` and sign with `egs.sign`, most
 | Code | Cause | Change |
 |---|---|---|
 | BR-KSA-08 | seller id missing or more than one | exactly one of `seller.crn` / `seller.otherId` |
-| BR-KSA-09, BR-KSA-37, BR-KSA-66 | seller address incomplete; building not 4 digits; postal code not 5 digits | `seller.address` |
+| BR-KSA-09, BR-KSA-37, BR-KSA-66 | seller address incomplete; building not 4 digits; postal code not 5 digits | `seller.address` (ZATCA warns only: the invoice still builds and signs; fill the missing parts to clear the warning) |
 | BR-KSA-39, BR-KSA-40 | seller VAT number missing / not 15 digits starting and ending with 3 | `seller.vatNumber` |
 | BR-KSA-42 | standard buyer without name | `buyer.name` |
 | BR-KSA-14, BR-KSA-81 | buyer without VAT number needs another id | `buyer.vatNumber` or `buyer.otherId: { scheme, value }` |

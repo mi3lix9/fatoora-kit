@@ -52,7 +52,7 @@ In the sandbox, onboarding ends with the SDK's sample certificate, so sign with 
 | `device` | Serial number `1-<solution>\|2-<model>\|3-<serial>` |
 | `branch.name`, `branch.industry` | Organizational unit, business category |
 | `issues` | Title flags: `1000` standard, `0100` simplified, `1100` both |
-| `seller.address` | Registered address |
+| `seller.address` | Registered address: the CSR joins the parts you give (building, street, district, city, postal code); no part is required, but ZATCA's portal may refuse an empty one (not verified) |
 | `ZatcaEnv` | Certificate template (`TSTZATCA-Code-Signing`, `PREZATCA-Code-Signing`, `ZATCA-Code-Signing`) |
 
 The `issues` flags are fixed by the certificate. To issue another kind later, make and onboard another EGS.

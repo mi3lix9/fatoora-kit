@@ -197,8 +197,8 @@ export const toXml = (info: Info): string => {
   const currency = info.currency
   const t = info.totals
   const isNote = info.type === "credit-note" || info.type === "debit-note"
+  const terms = info.payments.find((payment) => payment.terms !== undefined)?.terms
   const hasPrepayment = info.lines.some((line) => line.prepayment !== undefined)
-  const paymentCode = info.payment === undefined ? undefined : PAYMENT_CODES[info.payment.means]
 
   const root: Node = {
     name: "Invoice",
@@ -243,13 +243,14 @@ export const toXml = (info: Info): string => {
           leaf("cbc:ActualDeliveryDate", info.supplyPeriod?.start ?? info.supplyDate ?? ""),
           info.supplyPeriod !== undefined && leaf("cbc:LatestDeliveryDate", info.supplyPeriod.end)
         ]),
-      paymentCode !== undefined &&
+      ...info.payments.map((payment) =>
         group("cac:PaymentMeans", [
-          leaf("cbc:PaymentMeansCode", paymentCode),
+          leaf("cbc:PaymentMeansCode", PAYMENT_CODES[payment.means]),
           isNote && info.reason !== undefined && leaf("cbc:InstructionNote", info.reason),
-          info.payment?.account !== undefined && group("cac:PayeeFinancialAccount", [leaf("cbc:ID", info.payment.account)])
-        ]),
-      info.payment?.terms !== undefined && group("cac:PaymentTerms", [leaf("cbc:Note", info.payment.terms)]),
+          payment.account !== undefined && group("cac:PayeeFinancialAccount", [leaf("cbc:ID", payment.account)])
+        ])
+      ),
+      terms !== undefined && group("cac:PaymentTerms", [leaf("cbc:Note", terms)]),
       ...info.allowances.map((a) => documentAdjustment(false, a, currency)),
       ...info.charges.map((c) => documentAdjustment(true, c, currency)),
       group("cac:TaxTotal", [amount("cbc:TaxAmount", t.vatInSar, "SAR")]),
