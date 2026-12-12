@@ -3,7 +3,7 @@
  * (R3.4.8):
  *
  * - The invoice hash is `Hash.invoice`.
- * - `ds:SignatureValue` is ECDSA secp256k1 over `SHA-256(raw hash bytes)` (not
+ * - `ds:SignatureValue` is ECDSA (secp256k1, or P-256 for a P-256 key) over `SHA-256(raw hash bytes)` (not
  *   over the canonical `SignedInfo`), DER encoded, base64.
  * - The `SignedProperties` digest is `base64(hex(sha256(text)))`, where `text`
  *   is the dom4j-style serialization the SDK hashes: `xmlns:xades` on the
@@ -13,13 +13,13 @@
  *   `cac:Signature` go right before `cac:AccountingSupplierParty`. No
  *   whitespace is added, so the stripped document equals the input.
  */
-import { secp256k1 } from "@noble/curves/secp256k1.js"
 import { sha256 } from "@noble/hashes/sha2.js"
 import { DOMParser } from "@xmldom/xmldom"
 import { Clock, DateTime, Effect } from "effect"
 import type { Certificate } from "./Crypto/Certificate.js"
 import * as CertificateModule from "./Crypto/Certificate.js"
 import { fromBase64, toBase64, toHex } from "./Crypto/Der.js"
+import { ecdsa } from "./Crypto/Keys.js"
 import type { KeyRef } from "./Egs/Record.js"
 import type { CryptoError, Issue } from "./Errors.js"
 import { XmlError } from "./Errors.js"
@@ -340,7 +340,7 @@ export const verify = (xml: string): Effect.Effect<ReadonlyArray<Issue>, XmlErro
     const cert = parsed.success
     const valid = (() => {
       try {
-        return secp256k1.verify(fromBase64(signatureValue), fromBase64(actualHash), cert.publicKey, {
+        return ecdsa(cert.curve).verify(fromBase64(signatureValue), fromBase64(actualHash), cert.publicKey, {
           format: "der",
           prehash: true,
           lowS: false

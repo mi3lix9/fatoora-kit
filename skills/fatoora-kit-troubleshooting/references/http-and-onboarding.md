@@ -37,7 +37,7 @@ Order: compliance CSID (CSR + OTP), compliance sample invoices (invoice, credit 
 | `InvoiceRejected` with `Missing-ComplianceRequestId` on renew | renewal called with the compliance credentials | renew uses the production CSID: `egs.renew` does this; check the EGS reached `production` |
 | CSR rejected (`Invalid-CSR`, `CSR_VALIDATION`, `EXCEED_CHARACTER_LIMIT`, `NOT_COMPLIANT`) | device, branch or seller fields too long or invalid (forum 9188, 9208, 960, 7571) | shorten `device.solution/model/serial`, `branch.name`, `seller.name`; keep VAT number valid |
 | `EgsNotReady` "created in ... against ..." | environment differs from the EGS's | provide the matching `ZatcaEnv` layer |
-| `CryptoError` | key or certificate cannot be used (KMS misconfiguration, key not secp256k1, bad PEM) | check the `Signer`; curve is secp256k1 |
+| `CryptoError` | key or certificate cannot be used (KMS misconfiguration, key neither secp256k1 nor P-256, bad PEM) | check the `Signer`; new keys are secp256k1 |
 
 After success `yield* egs.status` is `stage: "production"`. A certificate has an expiry in `status.certificate.expiresAt`; `status.warnings` appears 30 days before. `egs.renew({ otp })` replaces the production CSID (new CSR; `rotateKey: true` for a new key); nothing is saved unless ZATCA accepts it.
 

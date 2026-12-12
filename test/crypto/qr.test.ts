@@ -83,3 +83,58 @@ it("png and svg render a QR code", () => {
   expect(view.getUint32(16)).toBeGreaterThan(200)
   expect(Qr.svg(qr)).toMatch(/^<svg [^>]*viewBox="0 0 \d+ \d+"/)
 })
+
+/** Raw TLV bytes from `[tag, ...lengthOctets, ...value]` records. */
+const tlv = (...records: Array<Array<number>>): string => Buffer.from(records.flat()).toString("base64")
+const text = (tag: number, value: string): Array<number> => {
+  const bytes = [...new TextEncoder().encode(value)]
+  return [tag, bytes.length, ...bytes]
+}
+const header = [text(1, "Seller"), text(2, "311497191800003"), text(3, "2024-01-15T10:00:00"), text(4, "115.00"), text(5, "15.00")]
+const failure = (base64: string) => Effect.map(Effect.flip(Qr.decode(base64)), (e) => e.message)
+
+it.effect("decode reads 0x81 and 0x82 lengths on tags 1-5", () =>
+  Effect.gen(function*() {
+    const longName = "S".repeat(150)
+    const longVat = "1".repeat(260)
+    const qr = yield* Qr.decode(tlv([1, 0x81, 150, ...new TextEncoder().encode(longName)], [2, 0x82, 0x01, 0x04, ...new TextEncoder().encode(longVat)], ...header.slice(2)))
+    expect(qr.sellerName).toBe(longName)
+    expect(qr.vatNumber).toBe(longVat)
+    expect(qr.timestamp).toBe("2024-01-15T10:00:00")
+    expect(qr.vatTotal).toBe("15.00")
+  }))
+
+for (const size of [127, 128, 129, 130, 200]) {
+  it.effect(`decode reads a ${size}-byte seller name written with a one-byte length`, () =>
+    Effect.gen(function*() {
+      const name = "S".repeat(size)
+      const qr = yield* Qr.decode(tlv(text(1, name), ...header.slice(1)))
+      expect(qr.sellerName).toBe(name)
+      expect(qr.vatNumber).toBe("311497191800003")
+      expect(qr.total).toBe("115.00")
+      expect(qr.vatTotal).toBe("15.00")
+    }))
+}
+
+for (const size of [129, 200, 255]) {
+  it.effect(`decode reads tags 8 and 9 of ${size} bytes in BER form`, () =>
+    Effect.gen(function*() {
+      const key = Array.from({ length: size }, (_, index) => index)
+      const qr = yield* Qr.decode(tlv(...header, [8, 0x81, size, ...key], [9, 0x81, size, ...Array.from({ length: size }, () => 9)]))
+      expect([...(qr.publicKey ?? [])]).toEqual(key)
+      expect(qr.certificateSignature?.length).toBe(size)
+      expect(qr.sellerName).toBe("Seller")
+    }))
+}
+
+it.effect("decode rejects malformed payloads", () =>
+  Effect.gen(function*() {
+    expect(yield* failure("")).toMatch(/tag 1 is missing/)
+    expect(yield* failure(tlv(...header.slice(0, 4), [5, 10, 0x31]))).toMatch(/tag 5 declares 10 bytes but only 1 remain/)
+    expect(yield* failure(tlv(...header, [6]))).toMatch(/tag 6 has no length/)
+    expect(yield* failure(tlv(...header, [8, 0x82, 0x01]))).toMatch(/truncated long-form length/)
+    expect(yield* failure(tlv([1, 0x83, 0, 0, 1, 0x41]))).toMatch(/unsupported length byte 0x83/)
+    expect(yield* failure(tlv(...header.slice(0, 4)))).toMatch(/tag 5 is missing/)
+    expect(yield* failure(tlv(...header, text(1, "Other")))).toMatch(/tag 1 appears twice/)
+    expect(yield* failure(tlv([1, 2, 0xc3, 0x28], ...header.slice(1)))).toBeTruthy()
+  }))

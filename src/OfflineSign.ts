@@ -7,7 +7,7 @@
 import { Effect } from "effect"
 import { parse as parseCertificate } from "./Crypto/Certificate.js"
 import { layerLocal } from "./Crypto/LocalSigner.js"
-import { localRef, parsePem } from "./Crypto/Keys.js"
+import { localRef, parseKey } from "./Crypto/Keys.js"
 import type { CryptoError, InvalidInput, XmlError } from "./Errors.js"
 import type { Info, Seller } from "./Invoice/Model.js"
 import * as Invoice from "./Invoice/index.js"
@@ -15,7 +15,7 @@ import * as Signature from "./Signature.js"
 
 /** What the device holds: its key and certificate, and the chain position of this invoice. */
 export interface SignOptions {
-  /** The EGS private key, SEC1 or PKCS#8 PEM (secp256k1). */
+  /** The EGS private key, SEC1 or PKCS#8 PEM (secp256k1 or P-256). */
   readonly privateKey: string
   /** The production certificate: PEM, base64 DER, or the `binarySecurityToken` as ZATCA returned it. */
   readonly certificate: string
@@ -47,7 +47,7 @@ export interface Signed {
  */
 export const sign = (invoice: Info, options: SignOptions): Effect.Effect<Signed, CryptoError | InvalidInput | XmlError> =>
   Effect.gen(function*() {
-    const scalar = yield* parsePem(options.privateKey)
+    const key = yield* parseKey(options.privateKey)
     const certificate = yield* parseCertificate(options.certificate)
     const chained = yield* Invoice.decode({
       ...invoice,
@@ -58,7 +58,7 @@ export const sign = (invoice: Info, options: SignOptions): Effect.Effect<Signed,
     const result = yield* Signature.sign({
       xml: Invoice.toXml(chained),
       certificate,
-      key: localRef(scalar),
+      key: localRef(key.privateKey, key.curve),
       ...(options.signingTime === undefined ? {} : { signingTime: options.signingTime })
     })
     return { invoice: chained, xml: result.xml, hash: result.hash, qr: result.qr }

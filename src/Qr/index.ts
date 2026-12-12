@@ -70,30 +70,57 @@ export const encode = (tags: Tags): string => {
   return toBase64(concat(...parts))
 }
 
-/** Decode a base64 TLV QR payload (tags 1-9, BER lengths). Fails with `XmlError` when it is malformed or tags 1-5 are missing. */
+/**
+ * Walk TLV records. In `ber` mode a length byte of 0x81 or 0x82 introduces a one or two byte length;
+ * any other byte of 0x80 or more is rejected. Otherwise every length is the single byte as written.
+ */
+const walk = (bytes: Uint8Array, ber: boolean): Map<number, Uint8Array> => {
+  const values = new Map<number, Uint8Array>()
+  let i = 0
+  while (i < bytes.length) {
+    const tag = bytes[i]!
+    let length = bytes[i + 1]
+    if (length === undefined) throw new Error(`tag ${tag} has no length`)
+    i += 2
+    if (ber && length >= 0x80) {
+      const n = length - 0x80
+      if (n < 1 || n > 2) throw new Error(`tag ${tag} has unsupported length byte 0x${length.toString(16)}`)
+      if (i + n > bytes.length) throw new Error(`tag ${tag} has a truncated long-form length`)
+      length = 0
+      for (let k = 0; k < n; k++) length = length * 256 + bytes[i + k]!
+      i += n
+    }
+    if (i + length > bytes.length) throw new Error(`tag ${tag} declares ${length} bytes but only ${bytes.length - i} remain`)
+    if (values.has(tag)) throw new Error(`tag ${tag} appears twice`)
+    values.set(tag, bytes.subarray(i, i + length))
+    i += length
+  }
+  return values
+}
+
+const hasHeaderTags = (values: Map<number, Uint8Array>) => [1, 2, 3, 4, 5].every((tag) => values.has(tag))
+
+/** Tolerant like Phase 1 readers: a payload whose lengths are all single bytes and that holds tags 1-5 is read that way (a 128 to 255 byte seller name has a one-byte length); anything else is read with BER lengths. */
+const walkTolerant = (bytes: Uint8Array): Map<number, Uint8Array> => {
+  try {
+    const literal = walk(bytes, false)
+    if (hasHeaderTags(literal)) return literal
+  } catch {
+    // not single-byte lengths throughout: read it as BER
+  }
+  return walk(bytes, true)
+}
+
+/**
+ * Decode a base64 TLV QR payload (tags 1-9). Lengths below 128 are one byte and 0x81 / 0x82 introduce BER long
+ * form. A payload written with one-byte lengths of 128 or more (a long seller name in a Phase 1 QR) is read too:
+ * it is tried that way first and is used when tags 1-5 are all present. Fails with `XmlError` when it is
+ * malformed or tags 1-5 are missing.
+ */
 export const decode = (base64: string): Effect.Effect<Tags, XmlError> =>
   Effect.try({
     try: () => {
-      const bytes = fromBase64(base64)
-      const values = new Map<number, Uint8Array>()
-      let i = 0
-      while (i < bytes.length) {
-        const tag = bytes[i]!
-        let length = bytes[i + 1]
-        if (length === undefined) throw new Error("truncated TLV")
-        i += 2
-        if ((length & 0x80) !== 0) {
-          const n = length & 0x7f
-          if (n < 1 || n > 2) throw new Error("unsupported TLV length")
-          length = 0
-          for (let k = 0; k < n; k++) length = length * 256 + (bytes[i + k] ?? 0)
-          i += n
-        }
-        if (i + length > bytes.length) throw new Error(`tag ${tag} runs past the end`)
-        if (values.has(tag)) throw new Error(`tag ${tag} appears twice`)
-        values.set(tag, bytes.subarray(i, i + length))
-        i += length
-      }
+      const values = walkTolerant(fromBase64(base64.trim()))
       const text = (tag: number): string => {
         const v = values.get(tag)
         if (v === undefined) throw new Error(`tag ${tag} is missing`)

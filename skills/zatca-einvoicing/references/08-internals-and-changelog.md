@@ -23,7 +23,7 @@ The mandatory pitfall list of the `zatca-fatoora` skill, adapted for package use
 
 | # | Pitfall | fatoora-kit | You still must |
 |---|---|---|---|
-| 1 | Curve is **secp256k1**, not NIST P-256 (the PDF's "P-256" means 256-bit; ZATCA's CA rejects P-256 CSRs) | generates secp256k1 keys and CSRs | create KMS/HSM keys as secp256k1 |
+| 1 | New keys are **secp256k1**, not NIST P-256 (the PDF's "P-256" means 256-bit; ZATCA's CA rejects P-256 CSRs). A P-256 key whose certificate ZATCA's production CA issued does work: its invoices are accepted | generates secp256k1 keys and CSRs; signs and verifies with a P-256 key or certificate when it holds one | create new KMS/HSM keys as secp256k1 |
 | 2 | **C14N 1.1** and remove exactly three nodes before hashing: `ext:UBLExtensions`, `cac:Signature`, the `AdditionalDocumentReference` with `cbc:ID="QR"`; keep ICV and PIH | `Hash.invoice`, `egs.sign` | never re-serialize signed XML |
 | 3 | QR tags 6 and 7 are **copies** of `ds:DigestValue` and `ds:SignatureValue`, not new computations | builds and verifies | never rebuild a QR |
 | 4 | Simplified QR tags 1 to 9, standard 1 to 6 (ZATCA's SDK and the kit sign standard with tags 1 to 8; display the cleared QR) | yes | show `clearedQr` for standard |

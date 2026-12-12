@@ -1,8 +1,7 @@
 /**
- * `Signer.layerLocal`: ECDSA secp256k1 in-process, with the PEM held in the EGS
+ * `Signer.layerLocal`: ECDSA in-process (secp256k1 or P-256, from the key), with the PEM held in the EGS
  * record. Keys that live in a KMS/HSM (`KeyRef` `Ref`) need a custom `Signer`.
  */
-import { secp256k1 } from "@noble/curves/secp256k1.js"
 import { Effect, Layer } from "effect"
 import { CryptoError } from "../Errors.js"
 import { Signer } from "../Signer.js"
@@ -17,11 +16,11 @@ const local = Signer.of({
         const pair = Keys.generate()
         return { key: Keys.localRef(pair.privateKey), publicKey: pair.publicKey }
       }),
-    publicKey: (key) => Effect.map(Keys.scalarOf(key), Keys.publicKey),
+    publicKey: (key) => Effect.map(Keys.keyOf(key), (k) => Keys.publicKey(k.privateKey, k.curve)),
     sign: (key, message) =>
-      Effect.flatMap(Keys.scalarOf(key), (scalar) =>
+      Effect.flatMap(Keys.keyOf(key), (k) =>
         Effect.try({
-          try: () => secp256k1.sign(message, scalar, { format: "der", prehash: true }),
+          try: () => Keys.ecdsa(k.curve).sign(message, k.privateKey, { format: "der", prehash: true }),
           catch: (cause) =>
             new CryptoError({
               message: `ECDSA signing failed: ${cause instanceof Error ? cause.message : String(cause)}`,

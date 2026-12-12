@@ -17,6 +17,8 @@ import {
   toHex
 } from "./Der.js"
 import type { Tlv } from "./Der.js"
+import { curveOfOid } from "./Keys.js"
+import type { Curve } from "./Keys.js"
 
 /** Parsed certificate. All byte fields are plain `Uint8Array`s. */
 export interface Certificate {
@@ -30,6 +32,8 @@ export interface Certificate {
   readonly issuer: string
   /** Subject in the same format. */
   readonly subject: string
+  /** Curve of the public key: secp256k1 or P-256. */
+  readonly curve: Curve
   /** Uncompressed public key point (65 bytes). */
   readonly publicKey: Uint8Array
   /** `SubjectPublicKeyInfo` DER of the public key (QR tag 8). */
@@ -117,8 +121,9 @@ const parseDer = (der: Uint8Array): Certificate => {
   }
   const [alg, keyBits] = readChildren(spkiTlv.value)
   const [algOid, curveOid] = readChildren(alg!.value)
-  if (oidToString(algOid!.value) !== "1.2.840.10045.2.1" || curveOid === undefined || oidToString(curveOid.value) !== "1.3.132.0.10") {
-    throw new Error("certificate key is not secp256k1")
+  const curve = curveOid === undefined ? undefined : curveOfOid(oidToString(curveOid.value))
+  if (oidToString(algOid!.value) !== "1.2.840.10045.2.1" || curve === undefined) {
+    throw new Error("certificate key is neither secp256k1 nor P-256")
   }
   const [notBefore, notAfter] = readChildren(validity.value)
   const base64 = toBase64(der)
@@ -128,6 +133,7 @@ const parseDer = (der: Uint8Array): Certificate => {
     serialNumber: bytesToBigInt(serial.value).toString(10),
     issuer: formatName(issuer),
     subject: formatName(subject),
+    curve,
     publicKey: keyBits!.value.subarray(1),
     publicKeyDer: spkiTlv.raw,
     // BIT STRING content minus the leading "unused bits" octet.
