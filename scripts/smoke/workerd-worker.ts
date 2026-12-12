@@ -5,6 +5,7 @@
 import { Effect } from "effect"
 import { Zatca } from "../../dist/promise.js"
 import { Invoice, Qr } from "../../dist/invoice.js"
+import { Device } from "../../dist/device.js"
 import { Pdf } from "../../dist/pdf.js"
 import { ZatcaTest } from "../../dist/testing.js"
 
@@ -20,9 +21,8 @@ const fromB64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 
 export default {
   async fetch(request: Request): Promise<Response> {
-    const fonts = Object.fromEntries(
-      Object.entries((await request.json()) as Record<string, string>).map(([k, v]) => [k, fromB64(v)])
-    ) as unknown as Pdf.FontBytes
+    const { device, ...encodedFonts } = (await request.json()) as { device: { privateKey: string; certificate: string } } & Record<string, string>
+    const fonts = Object.fromEntries(Object.entries(encodedFonts).map(([k, v]) => [k, fromB64(v)])) as unknown as Pdf.FontBytes
     const results: Array<[string, string]> = []
     const step = async (name: string, f: () => Promise<unknown>) => {
       try {
@@ -48,6 +48,13 @@ export default {
     await step("invoice.previewQr", async () => {
       const info = await Effect.runPromise(Invoice.simplified({ number: "P-1", lines, payment: { means: "cash" } }))
       return (await Effect.runPromise(Qr.decode(await Effect.runPromise(Invoice.previewQr(info, seller))))).total
+    })
+    await step("device.sign", async () => {
+      const info = await Effect.runPromise(Invoice.simplified({ number: "D-1", lines, payment: { means: "cash" } }))
+      const initialPih = "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ=="
+      const out = await Device.signPromise(info, { ...device, counter: 1, previousHash: initialPih, seller })
+      const tags = await Effect.runPromise(Qr.decode(out.qr))
+      return `${out.invoice.icv} ${tags.hash === out.hash && tags.signature && tags.publicKey && tags.certificateSignature ? "1-9" : "missing"}`
     })
     return Response.json(results)
   }

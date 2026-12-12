@@ -152,6 +152,7 @@ flowchart LR
 | `fatoora-kit/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` |
 | `fatoora-kit/testing` | `ZatcaTest`: a fake FATOORA, no network |
 | `fatoora-kit/invoice` | Lightweight, for POS apps and React Native: build invoices, unsigned XML, preview QR; your server signs |
+| `fatoora-kit/device` | Like `invoice`, plus `Device.sign`: sign offline on the device with its own key, certificate and chain, and get the Phase 2 QR |
 | `fatoora-kit/advanced` | Low-level building blocks: `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Validation` |
 
 ## 🔌 Bring your own infrastructure

@@ -13,6 +13,7 @@ Source of truth: `node_modules/fatoora-kit/src/` (types and TSDoc). All Effect f
 | `Fatoora.layer` / `Fatoora.layerWith({ timeout?, retry?: { times, schedule? } })` | The HTTP client for the 6 endpoints. Retry applies to invoice endpoints only, never to CSID calls (OTP is single use) |
 | `Fatoora.make(impl)`, `Signer.make(impl)` | Layers from your own implementation |
 | `fatoora-kit/invoice` | `Invoice.simplified/standard/make`, `Invoice.toXml(info)` (unsigned), `Invoice.previewQr(info, seller)` (tags 1-5, Effect, `InvalidInput | XmlError`), `Qr.*`, `Vat.*`. Runs on Hermes and workerd |
+| `fatoora-kit/device` | everything in `fatoora-kit/invoice` plus `Device.sign` and `Device.signPromise` (offline signing, below). Hermes and workerd safe; no validation, XSD, network or fs |
 | `Validation.load()` | Await once before `Validation.validateSync` (loads the XSD validator; `validate` loads it itself). Without WebAssembly: one `XSD-UNAVAILABLE` warning |
 | `Signer.layerSandbox(sdkKeyPem)` | Sandbox only (fails `CryptoError` elsewhere): every EGS gets the SDK sample key, matching the canned sandbox production certificate. Promise: `signer: { sandboxKey: pem }` |
 
@@ -95,3 +96,22 @@ Input fields (`number` and `lines` required):
 ## Promise API (`fatoora-kit/promise`)
 
 `Zatca.create(options)` returns `zatca` with: `egs.make/load/list/remove`, `invoice.simplified/standard/make`, `validate(xml, { previousHash? })`, `pdf(input, options?)`, `receipt(input, { width })`, `qr.png/svg`, `outbox.pending()/drain()`, `dispose()` (and `await using`). Handles: `id`, `status()`, `onboard`, `renew`, `sign`, `check`, `report`, `clear`, `submit`. `ZatcaError`: `_tag`, `message`, `code`, `issues`, `retryable`, `fix`, `status`, `cause`. `conformance(callbackStore)` proves your own store.
+
+## `Device` (`fatoora-kit/device`)
+
+Offline signing on a device that holds its own EGS key, production certificate and chain.
+
+```ts
+Device.sign(info: Invoice.Info, options: {
+  privateKey: string      // PEM, secp256k1
+  certificate: string     // PEM, base64 DER or binarySecurityToken
+  counter: number         // this invoice's ICV (previous + 1, first = 1)
+  previousHash: string    // previous invoice's hash (first: INITIAL_PIH)
+  seller?: Invoice.Seller // when info.seller is not set
+  signingTime?: string    // YYYY-MM-DDThh:mm:ss UTC, default now
+}): Effect<Device.Signed, CryptoError | XmlError>
+Device.signPromise(info, options): Promise<Device.Signed>
+// Device.Signed = { invoice: Info (icv, pih set), xml, hash, qr }   qr = base64 TLV, tags 1-9
+```
+
+Persist `{ icv: signed.invoice.icv, hash: signed.hash }` as the next head. The server reports `signed.xml`; check it there (`PreSubmit.validate(xml, { previousHash })`): the server EGS record's chain head is not advanced.

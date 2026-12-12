@@ -8,17 +8,20 @@ import { Pdf } from "fatoora-kit/pdf"
 import { Zatca as ZatcaPromise, ZatcaError, conformance as promiseConformance } from "fatoora-kit/promise"
 import { ZatcaTest, conformance } from "fatoora-kit/testing"
 import { Invoice as PosInvoice, Qr as PosQr, Vat as PosVat } from "fatoora-kit/invoice"
+import { Device, Invoice as DeviceInvoice } from "fatoora-kit/device"
 
 const need = (name, value) => {
   if (value === undefined) throw new Error(`missing export ${name}`)
 }
-for (const [name, value] of Object.entries({ Egs, Invoice, Zatca, ZatcaEnv, EgsStore, Signer, Fatoora, Outbox, InvalidInput, Xml, Hash, Signature, Qr, Csr, Keys, Certificate, Pdf, ZatcaPromise, ZatcaError, ZatcaTest, conformance, promiseConformance, PosInvoice, PosQr, PosVat })) {
+for (const [name, value] of Object.entries({ Egs, Invoice, Zatca, ZatcaEnv, EgsStore, Signer, Fatoora, Outbox, InvalidInput, Xml, Hash, Signature, Qr, Csr, Keys, Certificate, Pdf, ZatcaPromise, ZatcaError, ZatcaTest, conformance, promiseConformance, PosInvoice, PosQr, PosVat, Device, DeviceInvoice })) {
   need(name, value)
 }
 need("EgsStore.layerSql", EgsStore.layerSql)
 need("Signer.layerLocal", Signer.layerLocal)
 need("Signer.layerSandbox", Signer.layerSandbox)
 need("Invoice.previewQr", PosInvoice.previewQr)
+need("Device.sign", Device.sign)
+need("Device.signPromise", Device.signPromise)
 need("Fatoora.layer", Fatoora.layer)
 need("ZatcaEnv.Sandbox", ZatcaEnv.Sandbox)
 need("Zatca.layer", Zatca.layer)

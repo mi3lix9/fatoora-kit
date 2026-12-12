@@ -1,7 +1,7 @@
 /**
  * Smoke test on React Native: bundles `scripts/smoke/hermes/` with Metro and Expo's Babel preset (as an
  * Expo app does) against the packed `fatoora-kit`, then runs it on the Hermes CLI. It runs the POS entry,
- * `fatoora-kit/invoice`. Only TextEncoder/TextDecoder are polyfilled, because Hermes 0.13 (the last
+ * `fatoora-kit/invoice`, and the offline-signing entry, `fatoora-kit/device`, including a real signature. Only TextEncoder/TextDecoder are polyfilled, because Hermes 0.13 (the last
  * Linux/macOS CLI release) predates them; there is no Buffer, crypto or WebAssembly.
  *
  *   bun run build && bun scripts/smoke-hermes.ts
@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process"
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs"
 import { homedir, platform } from "node:os"
 import { join } from "node:path"
+import { deviceFixture } from "./smoke/device-fixture.ts"
 
 const root = join(import.meta.dir, "..")
 const os = platform() === "darwin" ? "darwin" : platform() === "linux" ? "linux" : undefined
@@ -44,9 +45,10 @@ const tgz = readdirSync(work).find((f) => f.startsWith("fatoora-kit-") && f.ends
 run("npm", ["i", "--silent", "--no-save", `./${tgz}`, "effect@4.2.1"])
 
 cpSync(join(root, "scripts/smoke/hermes"), work, { recursive: true })
+writeFileSync(join(work, "fixture.js"), `module.exports = ${JSON.stringify(await deviceFixture())}`)
 run("npx", ["metro", "build", "index.js", "--config", "metro.config.js", "--platform", "android", "--minify", "false", "--reset-cache", "--out", "bundle.js"])
 const output = execFileSync(hermes, ["-w", "bundle.js"], { cwd: work }).toString().trim()
 console.log(output)
-const expected = ["OK", "qr 32.20 4.20"]
+const expected = ["OK", "qr 32.20 4.20", "DEVICE OK", "device icv 1 hash 44 tags 1-9", "device xml true"]
 if (!expected.every((line) => output.split("\n").includes(line))) throw new Error("Hermes smoke failed")
 console.log("hermes smoke ok")
