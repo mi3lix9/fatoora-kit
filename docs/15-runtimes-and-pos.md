@@ -119,6 +119,6 @@ export const checkout = Effect.gen(function*() {
 
 ## 🧱 Consuming the source in a monorepo
 
-Every entry in `exports` also has a `source` and a `bun` condition that point at `./src/<entry>.ts`, ahead of the built `dist`. A monorepo that vendors fatoora-kit (a git submodule) can add `source` to its resolver conditions (Metro `unstable_conditionNames`, Vite `resolve.conditions`, TypeScript `customConditions`) and read the TypeScript directly; Bun picks `src` by itself. Other tools use `dist`, so run `bun run build` first.
+Every entry in `exports` also has a `mi3lix9:source` and a `bun` condition that point at `./src/<entry>.ts`, ahead of the built `dist`. A monorepo that vendors fatoora-kit (a git submodule) can add `mi3lix9:source` to its resolver conditions (a unique name, so other packages that ship a plain `source` condition are not switched too) (Metro `unstable_conditionNames`, Vite `resolve.conditions`, TypeScript `customConditions`) and read the TypeScript directly; Bun picks `src` by itself. Other tools use `dist`, so run `bun run build` first.
 
 Next: [Invoices](04-invoices.md), [Submitting](05-submitting.md), [Environments](14-environments.md)
