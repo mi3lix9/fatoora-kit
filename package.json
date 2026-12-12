@@ -31,26 +31,44 @@
   "sideEffects": false,
   "exports": {
     ".": {
+      "source": "./src/index.ts",
+      "bun": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./advanced": {
+      "source": "./src/advanced.ts",
+      "bun": "./src/advanced.ts",
       "types": "./dist/advanced.d.ts",
       "default": "./dist/advanced.js"
     },
+    "./device": {
+      "source": "./src/device.ts",
+      "bun": "./src/device.ts",
+      "types": "./dist/device.d.ts",
+      "default": "./dist/device.js"
+    },
     "./invoice": {
+      "source": "./src/invoice.ts",
+      "bun": "./src/invoice.ts",
       "types": "./dist/invoice.d.ts",
       "default": "./dist/invoice.js"
     },
     "./pdf": {
+      "source": "./src/pdf.ts",
+      "bun": "./src/pdf.ts",
       "types": "./dist/pdf.d.ts",
       "default": "./dist/pdf.js"
     },
     "./promise": {
+      "source": "./src/promise.ts",
+      "bun": "./src/promise.ts",
       "types": "./dist/promise.d.ts",
       "default": "./dist/promise.js"
     },
     "./testing": {
+      "source": "./src/testing.ts",
+      "bun": "./src/testing.ts",
       "types": "./dist/testing.d.ts",
       "default": "./dist/testing.js"
     }

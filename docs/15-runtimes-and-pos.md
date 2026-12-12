@@ -1,14 +1,15 @@
 # 📱 Runtimes and POS apps
 
-fatoora-kit is plain JavaScript. It runs in full on Node, Bun and Deno, and almost in full on Cloudflare Workers. A React Native POS app uses the lightweight `fatoora-kit/invoice` entry to build invoices on the device, and leaves signing to the server.
+fatoora-kit is plain JavaScript. It runs in full on Node, Bun and Deno, and almost in full on Cloudflare Workers. A React Native POS app uses the lightweight `fatoora-kit/invoice` entry to build invoices on the device and leaves signing to the server, or `fatoora-kit/device` to sign offline with its own key.
 
 ## 🧭 What runs where
 
 | | Node, Bun, Deno | Cloudflare Workers (workerd) | React Native (Hermes) |
 |---|---|---|---|
-| Import | `fatoora-kit` and every entry | `fatoora-kit` and every entry | `fatoora-kit/invoice` only |
+| Import | `fatoora-kit` and every entry | `fatoora-kit` and every entry | `fatoora-kit/invoice`, `fatoora-kit/device` only |
 | Build invoices, unsigned XML, preview QR | ✅ | ✅ | ✅ |
-| Onboard, sign, submit | ✅ | ✅ | ❌ do it on your server |
+| Onboard, submit | ✅ | ✅ | ❌ do it on your server |
+| Sign | ✅ | ✅ | ✅ `fatoora-kit/device`, with the device's own key and certificate |
 | Pre-submit checks | ✅ all | ✅ all but the XSD schema check | ❌ on your server |
 | QR SVG / PNG | ✅ | ✅ | ✅ |
 | PDF/A-3 | ✅ | ✅ pass `fonts` | ➖ not tested |
@@ -25,7 +26,7 @@ Checked by `bun run smoke:workerd` (real workerd, through Miniflare) and `bun ru
 
 ### 📱 React Native
 
-Import `fatoora-kit/invoice`. The full `fatoora-kit` bundles the XSD validator (WebAssembly), which Metro and Hermes can't handle.
+Import `fatoora-kit/invoice` (build) or `fatoora-kit/device` (build and sign). The full `fatoora-kit` and `fatoora-kit/advanced` bundle the XSD validator (WebAssembly), which Metro and Hermes can't handle.
 
 ## 🧾 The POS flow: build on the device, sign on the server
 
@@ -88,5 +89,36 @@ What to know:
 - **No signal?** Keep the JSON on the device and send it when you are back online. The invoice keeps its uuid and time; the server signs it then. Simplified invoices must reach ZATCA within 24 hours.
 - **The server rebuilds the invoice,** so totals and ZATCA rules are checked there. It should still check what it accepts from devices (prices, numbering), as with any client input. Parse the JSON body before passing it on (the builders treat `undefined` as absent).
 - **Peer dependency:** install `effect` next to `fatoora-kit`; both sides must use one copy of it.
+
+## 🔐 Offline signing on the device
+
+`fatoora-kit/device` is `fatoora-kit/invoice` plus `Device.sign`. The device keeps the EGS private key (fetched once at onboarding, kept in the secure store), the production certificate, its own ICV counter and the hash of its last invoice. It signs without a network and prints the signed QR at once; the server only receives the already signed invoice and reports it. The entry loads no validation, XSD, network, file system or `node:*` code.
+
+```ts
+import { Effect } from "effect"
+import { Device, Invoice, Qr } from "fatoora-kit/device"
+
+declare const seller: Invoice.Seller
+declare const privateKey: string // PEM, from SecureStore
+declare const certificate: string // production certificate
+declare const chain: { icv: number; hash: string } // last signed invoice; { icv: 0, hash: INITIAL_PIH } at first
+
+export const checkout = Effect.gen(function*() {
+  const info = yield* Invoice.simplified({ number: "POS-1001", lines: [{ name: "Latte", quantity: 2, unitPrice: "14.00" }], payment: { means: "cash" } })
+  const signed = yield* Device.sign(info, { privateKey, certificate, seller, counter: chain.icv + 1, previousHash: chain.hash })
+  // Persist { icv: signed.invoice.icv, hash: signed.hash } before anything else, then print signed.qr (tags 1-9).
+  const svg = Qr.svg(signed.qr)
+  return { signed, svg } // send signed.xml to your server to report
+})
+```
+
+- **The chain is yours.** `counter` is this invoice's ICV (previous + 1, starting at 1) and `previousHash` the previous invoice's `hash` (the first one uses `NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ==`). Store the new head before showing the receipt, and never sign two invoices with one counter on one device.
+- **The server reports, it does not sign.** Check the XML there before sending it on (`Validation` / `PreSubmit.validate(xml, { previousHash })` from `fatoora-kit/advanced`; the XSD check needs Node). The EGS record's own chain head on the server is not advanced by device signing.
+- **The key is on the device.** Fetch it over a protected channel at onboarding and keep it in the platform secure store; one EGS belongs to one device.
+- `Device.signPromise(info, options)` is the same call for plain Promises. Errors: `CryptoError` (unreadable key or certificate), `XmlError` (no seller).
+
+## 🧱 Consuming the source in a monorepo
+
+Every entry in `exports` also has a `source` and a `bun` condition that point at `./src/<entry>.ts`, ahead of the built `dist`. A monorepo that vendors fatoora-kit (a git submodule) can add `source` to its resolver conditions (Metro `unstable_conditionNames`, Vite `resolve.conditions`, TypeScript `customConditions`) and read the TypeScript directly; Bun picks `src` by itself. Other tools use `dist`, so run `bun run build` first.
 
 Next: [Invoices](04-invoices.md), [Submitting](05-submitting.md), [Environments](14-environments.md)

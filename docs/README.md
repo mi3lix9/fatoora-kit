@@ -63,6 +63,7 @@ program.pipe(Effect.provide(Zatca.layer), Effect.provide(ZatcaEnv.Sandbox))
 | `fatoora-kit/pdf` | `Pdf.make`, `Pdf.receipt`, `Pdf.extract`, `Pdf.verify` |
 | `fatoora-kit/testing` | `ZatcaTest` (the fake FATOORA) and `conformance` |
 | `fatoora-kit/invoice` | `Invoice`, `Qr`, `Vat` only: for POS apps and React Native (no signing) |
+| `fatoora-kit/device` | `fatoora-kit/invoice` plus `Device.sign`: devices that sign offline with their own key (React Native) |
 | `fatoora-kit/advanced` | `Xml`, `Hash`, `Signature`, `Qr`, `Csr`, `Keys`, `Certificate`, `Checks`, `PreSubmit`, `Validation` |
 
 Next: [Getting started](01-getting-started.md)
