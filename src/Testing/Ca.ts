@@ -24,6 +24,7 @@ import {
   toBase64
 } from "../Crypto/Der.js"
 import { spki } from "../Crypto/Keys.js"
+import type { Curve } from "../Crypto/Keys.js"
 
 const utf8 = (s: string) => new TextEncoder().encode(s)
 
@@ -104,6 +105,8 @@ export const issueCertificate = (input: {
   readonly serial: bigint
   readonly notBefore: number
   readonly notAfter: number
+  /** Curve of `publicKey`; secp256k1 when left out. */
+  readonly curve?: Curve
 }): Uint8Array => {
   const algorithm = sequence(oid(OID_ECDSA_SHA256))
   const tbs = sequence(
@@ -113,7 +116,7 @@ export const issueCertificate = (input: {
     ISSUER,
     sequence(time(input.notBefore), time(input.notAfter)),
     input.subject,
-    spki(input.publicKey)
+    spki(input.publicKey, input.curve)
   )
   const signature = secp256k1.sign(tbs, CA_PRIVATE_KEY, { format: "der", prehash: true })
   return sequence(tbs, algorithm, bitString(signature))

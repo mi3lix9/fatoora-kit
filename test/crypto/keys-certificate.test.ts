@@ -1,3 +1,4 @@
+import { p256 } from "@noble/curves/nist.js"
 import { secp256k1 } from "@noble/curves/secp256k1.js"
 import { it } from "@effect/vitest"
 import { Effect } from "effect"
@@ -59,8 +60,8 @@ it.effect("Keys reads SEC1 and PKCS#8 PEM, writes SEC1, and refuses other curves
     const inner = sequence(integer(1n), octetString(privateKey), explicit(0, oid("1.3.132.0.10")), explicit(1, bitString(publicKey)))
     const pkcs8 = toPem("PRIVATE KEY", sequence(integer(0n), sequence(oid("1.2.840.10045.2.1"), oid("1.3.132.0.10")), octetString(inner)))
     expect(yield* Keys.parsePem(pkcs8)).toEqual(privateKey)
-    const p256 = toPem("EC PRIVATE KEY", sequence(integer(1n), octetString(privateKey), explicit(0, oid("1.2.840.10045.3.1.7"))))
-    expect((yield* Effect.flip(Keys.parsePem(p256))).message).toContain("not secp256k1")
+    const p384 = toPem("EC PRIVATE KEY", sequence(integer(1n), octetString(privateKey), explicit(0, oid("1.3.132.0.34"))))
+    expect((yield* Effect.flip(Keys.parsePem(p384))).message).toContain("neither secp256k1 nor P-256")
   }))
 
 it.effect("Signer.layerLocal generates Local keys and signs ECDSA over SHA-256(message) in DER", () =>
@@ -82,4 +83,20 @@ it.effect("a Ref key fails with a CryptoError that says a custom Signer is neede
     const error = yield* Effect.flip(signer.sign({ _tag: "Ref", ref: "kms://key-1" }, new Uint8Array([1])))
     expect(error).toBeInstanceOf(CryptoError)
     expect(error.message).toContain("custom Signer")
+  }).pipe(Effect.provide(layerLocal)))
+
+it.effect("Keys reads a P-256 SEC1 and PKCS#8 key and LocalSigner signs with it", () =>
+  Effect.gen(function*() {
+    const privateKey = p256.utils.randomSecretKey()
+    const point = p256.getPublicKey(privateKey, false)
+    const sec1 = Keys.toSec1Pem(privateKey, "p256")
+    expect(yield* Keys.parseKey(sec1)).toEqual({ privateKey, curve: "p256" })
+    const inner = sequence(integer(1n), octetString(privateKey), explicit(1, bitString(point)))
+    const pkcs8 = toPem("PRIVATE KEY", sequence(integer(0n), sequence(oid("1.2.840.10045.2.1"), oid("1.2.840.10045.3.1.7")), octetString(inner)))
+    expect(yield* Keys.parseKey(pkcs8)).toEqual({ privateKey, curve: "p256" })
+    const ref = Keys.localRef(privateKey, "p256")
+    const signer = yield* Signer
+    expect(yield* signer.publicKey(ref)).toEqual(point)
+    const signature = yield* signer.sign(ref, Uint8Array.of(1, 2, 3))
+    expect(p256.verify(signature, Uint8Array.of(1, 2, 3), point, { format: "der", prehash: true })).toBe(true)
   }).pipe(Effect.provide(layerLocal)))

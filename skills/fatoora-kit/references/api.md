@@ -50,7 +50,7 @@ Handle (`egs`):
 
 ## `Invoice`
 
-`Invoice.simplified(input)`, `Invoice.standard(input)`, `Invoice.make({ kind, ...input })` (JSON/CLI entry), each `Effect<Info, InvalidInput>`. `Invoice.toXml(info)` (unsigned UBL), `Invoice.parse(xml)`, `Invoice.decode(plain)` (plain object or JSON back to `Info`, `Effect<Info, InvalidInput>`).
+`Invoice.simplified(input)`, `Invoice.standard(input)`, `Invoice.make({ kind, ...input })` (JSON/CLI entry), each `Effect<Info, InvalidInput>`. `Invoice.toXml(info)` (unsigned UBL), `Invoice.parse(xml)` (keeps an `IssueTime` ending in `Z` as written), `Invoice.decode(plain)` (plain object or JSON back to `Info`, `Effect<Info, InvalidInput>`).
 
 Input fields (`number` and `lines` required):
 
@@ -84,7 +84,7 @@ Input fields (`number` and `lines` required):
 
 ## QR and low level (`fatoora-kit/advanced`)
 
-`Qr.png(qr, { size? })` -> `Uint8Array`, `Qr.svg(qr)` -> string (both sync), `Qr.decode(base64)` -> `Effect<Tags>`, `Qr.verify(qr, xml)` -> `Effect<Issue[]>`. Also `Xml.parse/canonicalize`, `Hash.invoice(xml)`, `Csr.make`, `Keys`, `Certificate.parse`, `Checks`, `PreSubmit.validate(xml, { previousHash? })`, `Validation.validate(xml)`.
+`Qr.png(qr, { size? })` -> `Uint8Array`, `Qr.svg(qr)` -> string (both sync), `Qr.decode(base64)` -> `Effect<Tags>` (also reads Phase 1 QRs with one-byte lengths of 128+), `Qr.verify(qr, xml)` -> `Effect<Issue[]>`. Also `Xml.parse/canonicalize`, `Hash.invoice(xml)`, `Csr.make`, `Keys`, `Certificate.parse`, `Checks`, `PreSubmit.validate(xml, { previousHash? })`, `Validation.validate(xml)`.
 
 ## Services (adapters; see skill `fatoora-kit-adapters`)
 
@@ -104,7 +104,7 @@ Offline signing on a device that holds its own EGS key, production certificate a
 
 ```ts
 Device.sign(info: Invoice.Info, options: {
-  privateKey: string      // PEM, secp256k1
+  privateKey: string      // PEM, secp256k1 or P-256
   certificate: string     // PEM, base64 DER or binarySecurityToken
   counter: number         // this invoice's ICV (previous + 1, first = 1)
   previousHash: string    // previous invoice's hash (first: INITIAL_PIH)

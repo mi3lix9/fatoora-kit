@@ -50,7 +50,7 @@ export const qr = Effect.gen(function* () {
 |---|---|
 | `Qr.svg(qr)` | SVG markup |
 | `Qr.png(qr, { size? })` | PNG bytes |
-| `Qr.decode(base64)` | `Effect<Tags, XmlError>` |
+| `Qr.decode(base64)` | `Effect<Tags, XmlError>`. Reads BER lengths (`0x81`, `0x82`) and Phase 1 QRs that write a 128 to 255 byte value with a one-byte length |
 | `Qr.encode(tags)` | Base64 TLV string |
 | `Qr.fromSignedXml(xml)` | `Effect<Tags>` from signed XML |
 | `Qr.verify(qr, xml)` | `Effect<Issue[]>` (QR issues) |

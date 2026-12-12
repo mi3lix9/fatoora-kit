@@ -30,7 +30,7 @@ export const VatNumber = Schema.String.check(Schema.isPattern(/^3\d{13}3$/))
 /** `YYYY-MM-DD`, Gregorian (BR-KSA-F-01). */
 export const IsoDate = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/))
 /** `HH:mm:ss`, local Saudi time. */
-export const IsoTime = Schema.String.check(Schema.isPattern(/^\d{2}:\d{2}:\d{2}$/))
+export const IsoTime = Schema.String.check(Schema.isPattern(/^\d{2}:\d{2}:\d{2}Z?$/))
 
 /** Every part is optional: ZATCA only warns (BR-KSA-09/37/66) when the seller address is partial. */
 export const Address = Schema.Struct({

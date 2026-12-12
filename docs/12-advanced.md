@@ -24,7 +24,7 @@ export const inspect = Effect.gen(function* () {
 | [`Signature`](#signature) | XAdES signing and verifying |
 | [`Qr`](#qr) | TLV QR encode, decode, verify, SVG, PNG |
 | [`Csr`](#csr) | Certificate signing request |
-| [`Keys`](#keys) | secp256k1 keys and PEM |
+| [`Keys`](#keys) | EC keys (secp256k1 or P-256) and PEM |
 | [`Certificate`](#certificate) | Parse a certificate |
 | [`Checks`](#checks) | The QR, SIGNATURE and PIH validation stages |
 | [`PreSubmit`](#presubmit) | Validate any invoice XML |
@@ -121,12 +121,15 @@ export const csr = Effect.gen(function* () {
 | Function | Does |
 |---|---|
 | `Keys.generate()` | `{ privateKey, publicKey }`: a fresh secp256k1 pair |
-| `Keys.publicKey(privateKey)` | 65-byte uncompressed point |
-| `Keys.spki(point)` | DER `SubjectPublicKeyInfo` |
-| `Keys.toSec1Pem(privateKey)` | PEM text |
-| `Keys.parsePem(pem)` | `Effect<Uint8Array, CryptoError>`: the 32-byte scalar (SEC1 or PKCS#8) |
-| `Keys.scalarOf(keyRef)` | The scalar of a `Local` key |
-| `Keys.localRef(privateKey)` | A `Local` `KeyRef` |
+| `Keys.publicKey(privateKey, curve?)` | 65-byte uncompressed point; `curve` is `"secp256k1"` (default) or `"p256"` |
+| `Keys.spki(point, curve?)` | DER `SubjectPublicKeyInfo` |
+| `Keys.toSec1Pem(privateKey, curve?)` | PEM text |
+| `Keys.parseKey(pem)` | `Effect<{ privateKey, curve }, CryptoError>`: the 32-byte scalar and its curve (SEC1 or PKCS#8; secp256k1 or P-256) |
+| `Keys.parsePem(pem)` | `parseKey`, scalar only |
+| `Keys.keyOf(keyRef)` / `Keys.scalarOf(keyRef)` | `{ privateKey, curve }` / the scalar of a `Local` key |
+| `Keys.localRef(privateKey, curve?)` | A `Local` `KeyRef` |
+
+Signing (`Device.sign`, `egs.sign`, `Signer.layerLocal`) and signature checks follow the curve of the key and the certificate (`Certificate.curve`). A P-256 key and certificate are what some production EGSs already hold; new keys and CSRs stay secp256k1, ZATCA's default.
 
 ## Certificate
 

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { it } from "@effect/vitest"
 import { Effect, Random } from "effect"
 import { TestClock } from "effect/testing"
@@ -22,6 +23,15 @@ describe("parse(toXml(info)) gives back the same Info", () => {
 })
 
 describe("parse", () => {
+  it.effect("reads a historical invoice whose IssueTime ends in Z and keeps the time as written", () =>
+    Effect.gen(function*() {
+      const xml = readFileSync(new URL("../fixtures/e2e/01-simplified-invoice.xml", import.meta.url), "utf8").replace("<cbc:IssueTime>10:01:00</cbc:IssueTime>", "<cbc:IssueTime>12:34:56Z</cbc:IssueTime>")
+      expect(xml).toContain("12:34:56Z")
+      const parsed = yield* Invoice.parse(xml)
+      expect(parsed.issueTime).toBe("12:34:56Z")
+      expect(Invoice.toXml(parsed)).toContain("<cbc:IssueTime>12:34:56Z</cbc:IssueTime>")
+    }))
+
   it.effect("derives the exchange rate from the two VAT totals", () =>
     Effect.gen(function*() {
       const info = yield* standardInvoice({ currency: { code: "USD", rate: "3.75" }, lines: [{ name: "x", quantity: 1, unitPrice: 100 }] })

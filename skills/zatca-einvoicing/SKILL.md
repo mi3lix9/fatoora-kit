@@ -93,7 +93,7 @@ Statuses and the error each maps to: [references/04-api-endpoints-and-statuses.m
 
 ## Rules that cause rejections
 
-1. **Curve is secp256k1**, not P-256. The kit does this; a KMS key must be secp256k1 too.
+1. **New keys and CSRs are secp256k1**, not P-256 (ZATCA's default). Existing P-256 EGS keys with a ZATCA-issued certificate also sign and verify; the kit follows the key's curve. A new KMS key must be secp256k1.
 2. **One chain per EGS.** `egs.sign` takes ICV and PIH atomically from the `EgsStore`. Never sign on two stores for one EGS. Never sign and discard (it advanced the chain).
 3. **Never edit `Signed.xml`, `.hash`, `.qr`** or re-serialize the XML. Store it as text, byte for byte.
 4. **Seller VAT number must equal the certificate's.** 15 digits, starts and ends with `3`. Sandbox: `399999999900003`. Mismatch gives `certificate-permissions`.

@@ -143,7 +143,7 @@ Full rule list and per-input fixes: [05](05-invoice-content-rules.md), skill `fa
 | `PdfError NotSigned` | standard invoice: `Pdf.make({ signed, submitted })`; clearance-off fallback has no `clearedXml` |
 | `EgsStoreError` "stale version" | concurrent save; re-read and retry (kit retries its own updates up to 5 times) |
 | Memory store lost after restart | use a durable store; the EGS must be recreated and onboarded again |
-| `CryptoError` | KMS misconfigured, key not secp256k1, bad PEM, local key with a Ref-only signer |
+| `CryptoError` | KMS misconfigured, key neither secp256k1 nor P-256, bad PEM, local key with a Ref-only signer |
 | Items stuck `rejected` in the outbox | fix the cause, **re-issue**; do not requeue the same invoice |
 | Duplicate ICV across instances | store `advance` not serialized: run `conformance` |
 
